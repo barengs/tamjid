@@ -18,6 +18,8 @@ class ApiEndpoints {
   // Profil & Santri
   static const String smpParentByNik = '$smpBase/api/main/parent/nik/{nik}/cek';
   static const String smpStudentDetail = '$smpBase/api/main/student/{id}';
+  static const String smpStudentEducationHistory =
+      '$smpBase/api/main/student/{id}/education-history';
   static const String smpStudentFinance = '$smpBase/api/main/student/{id}/finance';
   static const String smpStudentPackages =
       '$smpBase/api/main/student/{id}/payment-packages';

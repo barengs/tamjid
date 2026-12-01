@@ -30,7 +30,9 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
     final activeStudent = context.read<StudentProvider>().activeStudent;
     if (activeStudent != null && activeStudent.id > 0 && activeStudent.id != _lastFetchedStudentId) {
       _lastFetchedStudentId = activeStudent.id;
-      context.read<KesantrianProvider>().fetchHostelInfo(activeStudent.id);
+      final kp = context.read<KesantrianProvider>();
+      kp.fetchHostelInfo(activeStudent.id);
+      kp.fetchEducationHistory(activeStudent.id);
     }
   }
 
@@ -41,13 +43,17 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
     final students = studentProvider.students;
     final activeStudent = studentProvider.activeStudent;
     final eduInfo = kesantrianProvider.hostelInfo;
+    final eduHistory = kesantrianProvider.educationHistory;
+    final isLoadingEdu = kesantrianProvider.isLoadingEducation;
 
     // Sinkronkan info kelas dan asrama otomatis jika santri aktif berubah
     if (activeStudent != null && activeStudent.id > 0 && activeStudent.id != _lastFetchedStudentId) {
       _lastFetchedStudentId = activeStudent.id;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
-          context.read<KesantrianProvider>().fetchHostelInfo(activeStudent.id);
+          final kp = context.read<KesantrianProvider>();
+          kp.fetchHostelInfo(activeStudent.id);
+          kp.fetchEducationHistory(activeStudent.id);
         }
       });
     }
@@ -119,6 +125,14 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
 
                     // 3. Detail Biodata Santri
                     _ActiveStudentHeaderCard(student: activeStudent),
+                    const SizedBox(height: 16),
+
+                    // 4. Pendidikan & Riwayat Rapor (Tarbiyah)
+                    _EducationHistorySection(
+                      studentId: activeStudent.id,
+                      historyData: eduHistory,
+                      isLoading: isLoadingEdu,
+                    ),
                     const SizedBox(height: 24),
 
                     // 4. Tab / List Semua Santri
@@ -149,7 +163,9 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                           studentProvider.switchActiveStudent(student);
                           // Muat ulang info pendidikan santri yang baru dipilih
                           if (student.id > 0) {
-                            context.read<KesantrianProvider>().fetchHostelInfo(student.id);
+                            final kp = context.read<KesantrianProvider>();
+                            kp.fetchHostelInfo(student.id);
+                            kp.fetchEducationHistory(student.id);
                           }
                           // Sinkronkan saldo rekening saat berganti kartu santri
                           context.read<FinanceProvider>().refreshAll(
@@ -549,6 +565,279 @@ class _EducationInfoStrip extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _EducationHistorySection extends StatelessWidget {
+  final int studentId;
+  final StudentEducationHistory? historyData;
+  final bool isLoading;
+
+  const _EducationHistorySection({
+    required this.studentId,
+    required this.historyData,
+    required this.isLoading,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isMatching = historyData == null ||
+        historyData!.studentId == null ||
+        historyData!.studentId == studentId;
+    final data = isMatching ? historyData : null;
+
+    if (isLoading && data == null) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppTheme.slate200),
+        ),
+        child: const Row(
+          children: [
+            SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+            SizedBox(width: 12),
+            Text(
+              'Memuat data pendidikan dari Tarbiyah...',
+              style: TextStyle(fontSize: 12, color: AppTheme.slate500),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (data == null) {
+      return const SizedBox.shrink();
+    }
+
+    final current = data.currentClass;
+    final reports = data.reports;
+    final history = data.history;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppTheme.slate200),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.school_rounded, size: 18, color: AppTheme.emerald600),
+              const SizedBox(width: 8),
+              const Expanded(
+                child: Text(
+                  'Pendidikan & Rapor (Tarbiyah)',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: AppTheme.slate900,
+                  ),
+                ),
+              ),
+              if (data.isOffline)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: Colors.amber.shade50,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Text(
+                    'Offline Cache',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.amber.shade800,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+
+          if (current != null) ...[
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppTheme.emerald50,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppTheme.emerald100),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${current.classGroup}${current.gradeLevel != null ? ' (${current.gradeLevel})' : ''}',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: AppTheme.emerald900,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${current.institution} • Ruang ${current.classroom}',
+                    style: const TextStyle(fontSize: 12, color: AppTheme.emerald800),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Wali Kelas: ${current.homeroomTeacher} • TA ${current.academicYear}',
+                    style: const TextStyle(fontSize: 11, color: AppTheme.emerald700),
+                  ),
+                ],
+              ),
+            ),
+          ] else ...[
+            const Text(
+              'Belum ada penempatan rombel aktif pada tahun ajaran ini.',
+              style: TextStyle(fontSize: 12, color: AppTheme.slate500),
+            ),
+          ],
+
+          if (reports.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            const Text(
+              'Rekap Rapor Terakhir',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: AppTheme.slate700,
+              ),
+            ),
+            const SizedBox(height: 8),
+            ...reports.map(
+              (r) => Container(
+                margin: const EdgeInsets.only(bottom: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: AppTheme.slate50,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: AppTheme.slate200),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${r.quarter} • TA ${r.academicYear}',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: AppTheme.slate800,
+                            ),
+                          ),
+                          Text(
+                            r.classGroup,
+                            style: const TextStyle(fontSize: 11, color: AppTheme.slate500),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          'Rata-rata: ${r.averageScore ?? '-'}',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: AppTheme.emerald700,
+                          ),
+                        ),
+                        if (r.rank != null)
+                          Text(
+                            'Peringkat #${r.rank}',
+                            style: const TextStyle(fontSize: 11, color: AppTheme.slate500),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+
+          if (history.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            const Text(
+              'Riwayat Penempatan Kelas',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: AppTheme.slate700,
+              ),
+            ),
+            const SizedBox(height: 8),
+            ...history.map(
+              (h) => Container(
+                margin: const EdgeInsets.only(bottom: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: AppTheme.slate50,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: AppTheme.slate200),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${h.institution} • ${h.classGroup}',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: AppTheme.slate800,
+                            ),
+                          ),
+                          Text(
+                            'TA ${h.academicYear} • Wali: ${h.homeroomTeacher}',
+                            style: const TextStyle(fontSize: 11, color: AppTheme.slate500),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: h.status.toLowerCase() == 'aktif'
+                            ? AppTheme.emerald100
+                            : AppTheme.slate200,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        h.status.toUpperCase(),
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          color: h.status.toLowerCase() == 'aktif'
+                              ? AppTheme.emerald800
+                              : AppTheme.slate700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ],
         ],

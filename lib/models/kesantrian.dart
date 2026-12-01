@@ -318,3 +318,115 @@ class HostelRoomInfo {
     );
   }
 }
+
+class EducationHistoryItem {
+  final int id;
+  final String academicYear;
+  final String institution;
+  final String classGroup;
+  final String? gradeLevel;
+  final String classroom;
+  final String homeroomTeacher;
+  final String? joinedAt;
+  final String? leftAt;
+  final String status;
+  final String? note;
+
+  const EducationHistoryItem({
+    required this.id,
+    required this.academicYear,
+    required this.institution,
+    required this.classGroup,
+    this.gradeLevel,
+    required this.classroom,
+    required this.homeroomTeacher,
+    this.joinedAt,
+    this.leftAt,
+    required this.status,
+    this.note,
+  });
+
+  factory EducationHistoryItem.fromJson(Map<String, dynamic> json) {
+    return EducationHistoryItem(
+      id: json['id'] is num ? (json['id'] as num).toInt() : 0,
+      academicYear: json['academic_year']?.toString() ?? '-',
+      institution: json['institution']?.toString() ?? '-',
+      classGroup: json['class_group']?.toString() ?? '-',
+      gradeLevel: json['grade_level']?.toString(),
+      classroom: json['classroom']?.toString() ?? '-',
+      homeroomTeacher: json['homeroom_teacher']?.toString() ?? '-',
+      joinedAt: json['joined_at']?.toString(),
+      leftAt: json['left_at']?.toString(),
+      status: json['status']?.toString() ?? 'aktif',
+      note: json['note']?.toString(),
+    );
+  }
+}
+
+class EducationReportItem {
+  final int id;
+  final String academicYear;
+  final String quarter;
+  final String classGroup;
+  final num? averageScore;
+  final int? rank;
+
+  const EducationReportItem({
+    required this.id,
+    required this.academicYear,
+    required this.quarter,
+    required this.classGroup,
+    this.averageScore,
+    this.rank,
+  });
+
+  factory EducationReportItem.fromJson(Map<String, dynamic> json) {
+    return EducationReportItem(
+      id: json['id'] is num ? (json['id'] as num).toInt() : 0,
+      academicYear: json['academic_year']?.toString() ?? '-',
+      quarter: json['quarter']?.toString() ?? '-',
+      classGroup: json['class_group']?.toString() ?? '-',
+      averageScore: json['average_score'] is num ? json['average_score'] as num : null,
+      rank: json['rank'] is num ? (json['rank'] as num).toInt() : null,
+    );
+  }
+}
+
+class StudentEducationHistory {
+  final int? studentId;
+  final String? nis;
+  final EducationHistoryItem? currentClass;
+  final List<EducationHistoryItem> history;
+  final List<EducationReportItem> reports;
+  final bool isOffline;
+
+  const StudentEducationHistory({
+    this.studentId,
+    this.nis,
+    this.currentClass,
+    this.history = const [],
+    this.reports = const [],
+    this.isOffline = false,
+  });
+
+  factory StudentEducationHistory.fromJson(Map<String, dynamic> json, {int? studentId}) {
+    final currentRaw = json['current_class'] as Map<String, dynamic>?;
+    final historyRaw = json['history'] is List ? json['history'] as List : [];
+    final reportsRaw = json['reports'] is List ? json['reports'] as List : [];
+
+    return StudentEducationHistory(
+      studentId: studentId,
+      nis: json['nis']?.toString(),
+      currentClass: currentRaw != null ? EducationHistoryItem.fromJson(currentRaw) : null,
+      history: historyRaw
+          .whereType<Map<String, dynamic>>()
+          .map(EducationHistoryItem.fromJson)
+          .toList(),
+      reports: reportsRaw
+          .whereType<Map<String, dynamic>>()
+          .map(EducationReportItem.fromJson)
+          .toList(),
+      isOffline: json['is_offline'] == true,
+    );
+  }
+}

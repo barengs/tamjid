@@ -18,6 +18,7 @@ class KesantrianProvider extends ChangeNotifier {
   bool _isLoadingLeaves = false;
   bool _isLoadingLeaveTypes = false;
   bool _isLoadingPresence = false;
+  bool _isLoadingEducation = false;
   bool _isSubmittingLeave = false;
 
   ViolationReportSummary? _violationReport;
@@ -25,6 +26,7 @@ class KesantrianProvider extends ChangeNotifier {
   List<LeaveTypeItem> _leaveTypes = [];
   List<StudentPresenceItem> _presenceList = [];
   HostelRoomInfo? _hostelInfo;
+  StudentEducationHistory? _educationHistory;
 
   String? _errorMessage;
 
@@ -33,6 +35,7 @@ class KesantrianProvider extends ChangeNotifier {
   bool get isLoadingLeaves => _isLoadingLeaves;
   bool get isLoadingLeaveTypes => _isLoadingLeaveTypes;
   bool get isLoadingPresence => _isLoadingPresence;
+  bool get isLoadingEducation => _isLoadingEducation;
   bool get isSubmittingLeave => _isSubmittingLeave;
 
   ViolationReportSummary? get violationReport => _violationReport;
@@ -40,6 +43,7 @@ class KesantrianProvider extends ChangeNotifier {
   List<LeaveTypeItem> get leaveTypes => _leaveTypes;
   List<StudentPresenceItem> get presenceList => _presenceList;
   HostelRoomInfo? get hostelInfo => _hostelInfo;
+  StudentEducationHistory? get educationHistory => _educationHistory;
   String? get errorMessage => _errorMessage;
 
   /// Ambil laporan pelanggaran santri berdasarkan student ID smpt
@@ -264,6 +268,48 @@ class KesantrianProvider extends ChangeNotifier {
     return false;
   }
 
+  /// Ambil riwayat pendidikan & rapor santri dari Tarbiyah (via api-tamjid)
+  Future<bool> fetchEducationHistory(int studentId) async {
+    if (studentId <= 0) return false;
+
+    if (_educationHistory != null &&
+        _educationHistory!.studentId != null &&
+        _educationHistory!.studentId != studentId) {
+      _educationHistory = null;
+    }
+
+    _isLoadingEducation = true;
+    notifyListeners();
+
+    try {
+      final url = ApiEndpoints.smpStudentEducationHistory
+          .replaceAll('{id}', studentId.toString());
+      final response = await _dio.get(url);
+
+      if (response.statusCode == 200 && response.data != null) {
+        final raw = response.data;
+        final dataNode = (raw is Map<String, dynamic> && raw['data'] is Map<String, dynamic>)
+            ? raw['data'] as Map<String, dynamic>
+            : null;
+        if (dataNode != null) {
+          _educationHistory = StudentEducationHistory.fromJson(
+            dataNode,
+            studentId: studentId,
+          );
+          _isLoadingEducation = false;
+          notifyListeners();
+          return true;
+        }
+      }
+    } catch (e) {
+      debugPrint('Error fetchEducationHistory: $e');
+    }
+
+    _isLoadingEducation = false;
+    notifyListeners();
+    return false;
+  }
+
   /// Refresh seluruh data kesantrian santri secara bersamaan
   Future<void> refreshAll(int studentId) async {
     if (studentId <= 0) return;
@@ -272,6 +318,7 @@ class KesantrianProvider extends ChangeNotifier {
       fetchLeaves(studentId),
       fetchPresences(studentId),
       fetchHostelInfo(studentId),
+      fetchEducationHistory(studentId),
       if (_leaveTypes.isEmpty) fetchLeaveTypes(),
     ]);
   }
@@ -283,6 +330,7 @@ class KesantrianProvider extends ChangeNotifier {
     _leaveTypes = [];
     _presenceList = [];
     _hostelInfo = null;
+    _educationHistory = null;
     _errorMessage = null;
     notifyListeners();
   }
