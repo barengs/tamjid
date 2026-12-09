@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -53,14 +54,60 @@ class _FinanceSummaryScreenState extends State<FinanceSummaryScreen> {
     final financeProvider = context.watch<FinanceProvider>();
     final targetStudent = widget.student ?? studentProvider.activeStudent;
 
+    final navTitle = (targetStudent != null && targetStudent.fullName.isNotEmpty)
+        ? targetStudent.fullName
+        : 'Keuangan Anak';
+
     return Scaffold(
       backgroundColor: AppTheme.slate50,
       appBar: AppBar(
-        title: const Text('Keuangan Anak'),
+        centerTitle: false,
+        title: Row(
+          children: [
+            Image.asset(
+              'assets/logo.png',
+              width: 34,
+              height: 34,
+              fit: BoxFit.contain,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                navTitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ],
+        ),
+        backgroundColor: AppTheme.emerald700,
+        foregroundColor: Colors.white,
+        iconTheme: const IconThemeData(color: Colors.white),
+        titleTextStyle: const TextStyle(
+          color: Colors.white,
+          fontSize: 18,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 0.2,
+        ),
+        systemOverlayStyle: SystemUiOverlayStyle.light,
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [AppTheme.emerald800, AppTheme.emerald600],
+            ),
+          ),
+        ),
         actions: [
           IconButton(
             tooltip: 'Segarkan Data',
-            icon: const Icon(Icons.refresh_rounded),
+            icon: const Icon(Icons.refresh_rounded, color: Colors.white),
             onPressed: _loadFinanceData,
           ),
         ],

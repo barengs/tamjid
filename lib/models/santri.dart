@@ -1,5 +1,7 @@
 import 'package:intl/intl.dart';
 
+import '../core/api/api_endpoints.dart';
+
 /// Model untuk data santri (anak wali).
 /// Berdasarkan response endpoint `GET /api/main/parent/nik/{nik}/cek`
 /// dan `GET /api/main/student/{id}`.
@@ -67,6 +69,19 @@ class Student {
   });
 
   String get fullName => '$firstName ${lastName ?? ''}'.trim();
+
+  String? get photoUrl {
+    if (photo == null || photo!.trim().isEmpty) return null;
+    final trimmed = photo!.trim();
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+      return trimmed;
+    }
+    final clean = trimmed.startsWith('/') ? trimmed.substring(1) : trimmed;
+    if (clean.startsWith('storage/')) {
+      return '${ApiEndpoints.smpBase}/$clean';
+    }
+    return '${ApiEndpoints.smpBase}/storage/$clean';
+  }
 
   String get birthDateFormatted {
     if (bornAt == null || bornAt!.isEmpty) return '-';

@@ -51,6 +51,8 @@ class ApiEndpoints {
       '$smpBase/api/main/student-leave';
   static const String smpPresence =
       '$smpBase/api/main/presence';
+  static const String smpNews =
+      '$smpBase/api/main/news';
 
   // --- bank-santri (Port 8001) ---
   static const String bankBase = 'https://bank.tamjid.or.id';

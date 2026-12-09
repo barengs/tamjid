@@ -137,15 +137,40 @@ class _FamilyCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 alignment: Alignment.center,
-                child: Text(
-                  student.firstName.isNotEmpty
-                      ? student.firstName[0].toUpperCase()
-                      : 'S',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 18,
-                  ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: student.photoUrl != null
+                      ? Image.network(
+                          student.photoUrl!,
+                          width: 44,
+                          height: 44,
+                          fit: BoxFit.cover,
+                          alignment: Alignment.topCenter,
+                          errorBuilder: (_, _, _) => Center(
+                            child: Text(
+                              student.firstName.isNotEmpty
+                                  ? student.firstName[0].toUpperCase()
+                                  : 'S',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 18,
+                              ),
+                            ),
+                          ),
+                        )
+                      : Center(
+                          child: Text(
+                            student.firstName.isNotEmpty
+                                ? student.firstName[0].toUpperCase()
+                                : 'S',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 18,
+                            ),
+                          ),
+                        ),
                 ),
               ),
               const SizedBox(width: 12),

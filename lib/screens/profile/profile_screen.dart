@@ -39,7 +39,7 @@ class ProfileScreen extends StatelessWidget {
             child: Container(
               width: double.infinity,
               padding: EdgeInsets.only(
-                top: MediaQuery.of(context).padding.top + 12,
+                top: MediaQuery.of(context).padding.top + 20,
                 left: 20,
                 right: 20,
                 bottom: 28,
@@ -57,15 +57,6 @@ class ProfileScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  const Text(
-                    'Profil Saya',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 17,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  const SizedBox(height: 18),
                   CircleAvatar(
                     radius: 38,
                     backgroundColor: Colors.white.withValues(alpha: 0.16),
