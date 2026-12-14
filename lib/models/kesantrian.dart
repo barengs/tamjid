@@ -217,6 +217,9 @@ class StudentPresenceItem {
   final String? studyName; // Nama pelajaran / study
   final String? teacherName; // Nama guru / staff pengajar
   final String? academicYear; // Tahun ajaran
+  final String? topic;
+  final String? startTime;
+  final String? endTime;
   final String? notes;
 
   const StudentPresenceItem({
@@ -229,6 +232,9 @@ class StudentPresenceItem {
     this.studyName,
     this.teacherName,
     this.academicYear,
+    this.topic,
+    this.startTime,
+    this.endTime,
     this.notes,
   });
 
@@ -244,15 +250,24 @@ class StudentPresenceItem {
       id: json['id'] is num ? (json['id'] as num).toInt() : 0,
       date: json['date']?.toString() ?? '',
       status: json['status']?.toString().toLowerCase() ?? 'hadir',
-      className: classroom?['name']?.toString(),
-      schoolName: classSchedule?['education']?['name']?.toString() ??
+      className: json['classroom_name']?.toString() ??
+          classroom?['name']?.toString(),
+      schoolName: json['institution_name']?.toString() ??
+          classSchedule?['education']?['name']?.toString() ??
           classSchedule?['educational_institution']?['name']?.toString(),
-      classGroupName: classGroup?['name']?.toString(),
-      studyName: study?['name']?.toString(),
-      teacherName: teacher?['first_name']?.toString() ??
+      classGroupName: json['class_group_name']?.toString() ??
+          classGroup?['name']?.toString(),
+      studyName: json['study_name']?.toString() ??
+          study?['name']?.toString(),
+      teacherName: json['teacher_name']?.toString() ??
+          teacher?['first_name']?.toString() ??
           teacher?['name']?.toString(),
-      academicYear: classSchedule?['academic_year']?.toString() ??
+      academicYear: json['academic_year']?.toString() ??
+          classSchedule?['academic_year']?.toString() ??
           classSchedule?['academicYear']?.toString(),
+      topic: json['topic']?.toString(),
+      startTime: json['start_time']?.toString(),
+      endTime: json['end_time']?.toString(),
       notes: json['notes']?.toString(),
     );
   }

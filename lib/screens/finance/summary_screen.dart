@@ -40,11 +40,15 @@ class _FinanceSummaryScreenState extends State<FinanceSummaryScreen> {
     });
   }
 
-  void _loadFinanceData() {
+  void _loadFinanceData({bool force = false}) {
     final activeStudent =
         widget.student ?? context.read<StudentProvider>().activeStudent;
     if (activeStudent != null && activeStudent.nis.isNotEmpty) {
-      context.read<FinanceProvider>().refreshAll(activeStudent.nis);
+      context.read<FinanceProvider>().refreshAll(
+            activeStudent.nis,
+            studentId: activeStudent.id,
+            force: force,
+          );
     }
   }
 
@@ -108,14 +112,14 @@ class _FinanceSummaryScreenState extends State<FinanceSummaryScreen> {
           IconButton(
             tooltip: 'Segarkan Data',
             icon: const Icon(Icons.refresh_rounded, color: Colors.white),
-            onPressed: _loadFinanceData,
+            onPressed: () => _loadFinanceData(force: true),
           ),
         ],
       ),
       body: targetStudent == null
           ? _buildNoStudentSelected()
           : RefreshIndicator(
-              onRefresh: () async => _loadFinanceData(),
+              onRefresh: () async => _loadFinanceData(force: true),
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 padding: const EdgeInsets.symmetric(

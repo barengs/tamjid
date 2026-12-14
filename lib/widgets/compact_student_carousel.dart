@@ -10,6 +10,7 @@ class CompactStudentCarousel extends StatefulWidget {
   final Student? activeStudent;
   final ValueChanged<Student> onSelect;
   final VoidCallback onOpenDetail;
+  final bool autoSlideEnabled;
 
   const CompactStudentCarousel({
     super.key,
@@ -17,6 +18,7 @@ class CompactStudentCarousel extends StatefulWidget {
     required this.activeStudent,
     required this.onSelect,
     required this.onOpenDetail,
+    this.autoSlideEnabled = true,
   });
 
   @override
@@ -41,6 +43,8 @@ class _CompactStudentCarouselState extends State<CompactStudentCarousel> {
     if (oldWidget.students.length != widget.students.length ||
         oldWidget.activeStudent?.id != widget.activeStudent?.id) {
       _syncPageState();
+      _startAutoSlide();
+    } else if (oldWidget.autoSlideEnabled != widget.autoSlideEnabled) {
       _startAutoSlide();
     }
   }
@@ -76,7 +80,7 @@ class _CompactStudentCarouselState extends State<CompactStudentCarousel> {
 
   void _startAutoSlide() {
     _autoSlideTimer?.cancel();
-    if (widget.students.length <= 1) return;
+    if (!widget.autoSlideEnabled || widget.students.length <= 1) return;
 
     _autoSlideTimer = Timer.periodic(const Duration(seconds: 4), (_) {
       if (!mounted ||
@@ -129,7 +133,6 @@ class _CompactStudentCarouselState extends State<CompactStudentCarousel> {
             itemCount: widget.students.length,
             onPageChanged: (index) {
               setState(() => _currentPage = index);
-              widget.onSelect(widget.students[index]);
               _startAutoSlide();
             },
             itemBuilder: (context, index) {

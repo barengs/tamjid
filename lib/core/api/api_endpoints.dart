@@ -20,6 +20,8 @@ class ApiEndpoints {
   static const String smpStudentDetail = '$smpBase/api/main/student/{id}';
   static const String smpStudentEducationHistory =
       '$smpBase/api/main/student/{id}/education-history';
+  static const String smpStudentPresences =
+      '$smpBase/api/main/student/{id}/presences';
   static const String smpStudentFinance = '$smpBase/api/main/student/{id}/finance';
   static const String smpStudentPackages =
       '$smpBase/api/main/student/{id}/payment-packages';

@@ -10,7 +10,7 @@ import '../../providers/finance_provider.dart';
 import '../../providers/student_provider.dart';
 import '../../widgets/compact_student_carousel.dart';
 import '../../widgets/info_banner_carousel.dart';
-import '../academic/report_screen.dart';
+import '../../widgets/student_info_panels.dart';
 import '../finance/bills_screen.dart';
 import '../finance/summary_screen.dart';
 import '../finance/topup_screen.dart';
@@ -37,6 +37,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _currentIndex = 0;
+  final ValueNotifier<StudentQuickTab> _studentTabNotifier =
+      ValueNotifier<StudentQuickTab>(StudentQuickTab.kepesantrenan);
 
   @override
   void initState() {
@@ -44,6 +46,12 @@ class _HomeScreenState extends State<HomeScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _loadStudents();
     });
+  }
+
+  @override
+  void dispose() {
+    _studentTabNotifier.dispose();
+    super.dispose();
   }
 
   void _loadStudents() {
@@ -82,7 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
           index: _currentIndex,
           children: [
             _buildHomeTab(context),
-            const StudentDetailScreen(),
+            StudentDetailScreen(tabNotifier: _studentTabNotifier),
             const FinanceSummaryScreen(),
             ProfileScreen(onLogout: widget.onLogout),
           ],
@@ -227,6 +235,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 return CompactStudentCarousel(
                   students: sp.students,
                   activeStudent: sp.activeStudent,
+                  autoSlideEnabled: _currentIndex == 0,
                   onSelect: (student) {
                     sp.switchActiveStudent(student);
                     _syncFinance();
@@ -283,12 +292,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: AppTheme.teal600,
                     label: 'Presensi',
                     onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const ReportScreen(),
-                        ),
-                      );
+                      _studentTabNotifier.value = StudentQuickTab.presensi;
+                      setState(() => _currentIndex = 1);
                     },
                   ),
                   _MenuCard(

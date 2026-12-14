@@ -6,16 +6,15 @@ import '../models/kesantrian.dart';
 import '../models/santri.dart';
 import '../providers/finance_provider.dart';
 import '../providers/kesantrian_provider.dart';
-import '../screens/academic/report_screen.dart';
 import '../screens/finance/bills_screen.dart';
 import '../screens/finance/mutation_screen.dart';
 import '../screens/finance/topup_screen.dart';
 import '../screens/kamtib/leave_screen.dart';
 import '../screens/kamtib/violation_screen.dart';
 
-enum StudentQuickTab { kepesantrenan, pendidikan, keuangan, kamtib }
+enum StudentQuickTab { kepesantrenan, pendidikan, presensi, keuangan, kamtib }
 
-/// Baris 4 tombol cepat sejajar di bawah kartu santri
+/// Baris tombol cepat sejajar di bawah kartu santri
 class StudentQuickActionBar extends StatelessWidget {
   final StudentQuickTab selectedTab;
   final ValueChanged<StudentQuickTab> onSelect;
@@ -48,6 +47,14 @@ class StudentQuickActionBar extends StatelessWidget {
             accentColor: AppTheme.indigo500,
             isSelected: selectedTab == StudentQuickTab.pendidikan,
             onTap: () => onSelect(StudentQuickTab.pendidikan),
+          ),
+          const SizedBox(width: 8),
+          _QuickTabButton(
+            label: 'Presensi',
+            icon: Icons.fact_check_rounded,
+            accentColor: AppTheme.teal600,
+            isSelected: selectedTab == StudentQuickTab.presensi,
+            onTap: () => onSelect(StudentQuickTab.presensi),
           ),
           const SizedBox(width: 8),
           _QuickTabButton(
@@ -412,6 +419,7 @@ class StudentPendidikanPanel extends StatelessWidget {
   final HostelRoomInfo? eduInfo;
   final StudentEducationHistory? historyData;
   final bool isLoading;
+  final VoidCallback? onOpenPresensi;
 
   const StudentPendidikanPanel({
     super.key,
@@ -419,6 +427,7 @@ class StudentPendidikanPanel extends StatelessWidget {
     this.eduInfo,
     this.historyData,
     required this.isLoading,
+    this.onOpenPresensi,
   });
 
   @override
@@ -732,34 +741,432 @@ class StudentPendidikanPanel extends StatelessWidget {
                   ),
                 ],
 
-                const SizedBox(height: 14),
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton.icon(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => ReportScreen(student: student),
+                if (onOpenPresensi != null) ...[
+                  const SizedBox(height: 14),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: onOpenPresensi,
+                      icon: const Icon(Icons.fact_check_rounded, size: 18),
+                      label: const Text('Lihat Presensi Siswa'),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppTheme.teal600,
+                        side: const BorderSide(color: AppTheme.teal600),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                      );
-                    },
-                    icon: const Icon(Icons.fact_check_rounded, size: 18),
-                    label: const Text('Lihat Presensi & Rapor Lengkap'),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppTheme.indigo500,
-                      side: const BorderSide(color: AppTheme.indigo500),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        padding: const EdgeInsets.symmetric(vertical: 11),
                       ),
-                      padding: const EdgeInsets.symmetric(vertical: 11),
                     ),
                   ),
-                ),
+                ],
               ],
             ),
           ),
       ],
+    );
+  }
+}
+
+/// Panel Presensi Siswa: Ringkasan & Riwayat Kehadiran KBM dari Tarbiyah
+class StudentPresensiPanel extends StatefulWidget {
+  final KesantrianProvider kesantrianProvider;
+
+  const StudentPresensiPanel({
+    super.key,
+    required this.kesantrianProvider,
+  });
+
+  @override
+  State<StudentPresensiPanel> createState() => _StudentPresensiPanelState();
+}
+
+class _StudentPresensiPanelState extends State<StudentPresensiPanel> {
+  String _filter = 'all';
+
+  Color _statusColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'hadir':
+        return AppTheme.emerald600;
+      case 'izin':
+        return AppTheme.teal600;
+      case 'sakit':
+        return AppTheme.amber500;
+      case 'alpa':
+      case 'alpha':
+        return AppTheme.rose500;
+      default:
+        return AppTheme.slate600;
+    }
+  }
+
+  String _formatDate(String raw) {
+    if (raw.isEmpty) return '-';
+    final parsed = DateTime.tryParse(raw);
+    if (parsed == null) return raw;
+    return DateFormat('dd MMM yyyy').format(parsed);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final presenceList = widget.kesantrianProvider.presenceList;
+    final isLoading = widget.kesantrianProvider.isLoadingPresence;
+
+    final totalHadir =
+        presenceList.where((p) => p.status == 'hadir').length;
+    final totalIzin =
+        presenceList.where((p) => p.status == 'izin').length;
+    final totalSakit =
+        presenceList.where((p) => p.status == 'sakit').length;
+    final totalAlpa = presenceList
+        .where((p) => p.status == 'alpa' || p.status == 'alpha')
+        .length;
+    final totalAll = presenceList.length;
+    final hadirPct = totalAll > 0 ? ((totalHadir / totalAll) * 100).round() : 0;
+
+    final filtered = presenceList.where((p) {
+      if (_filter == 'all') return true;
+      if (_filter == 'alpa') return p.status == 'alpa' || p.status == 'alpha';
+      return p.status == _filter;
+    }).toList();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Kartu 1: Ringkasan Kehadiran
+        _SectionCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _CardHeader(
+                icon: Icons.fact_check_rounded,
+                iconColor: AppTheme.teal600,
+                title: 'Ringkasan Presensi Siswa (Tarbiyah)',
+                trailing: totalAll > 0
+                    ? _StatusBadge(
+                        label: '$hadirPct% Hadir',
+                        bgColor: AppTheme.emerald50,
+                        textColor: AppTheme.emerald700,
+                      )
+                    : null,
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(
+                    child: _PresenceCountBox(
+                      label: 'Hadir',
+                      count: totalHadir,
+                      color: AppTheme.emerald600,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _PresenceCountBox(
+                      label: 'Izin',
+                      count: totalIzin,
+                      color: AppTheme.teal600,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _PresenceCountBox(
+                      label: 'Sakit',
+                      count: totalSakit,
+                      color: AppTheme.amber500,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _PresenceCountBox(
+                      label: 'Alpa',
+                      count: totalAlpa,
+                      color: AppTheme.rose500,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
+
+        // Filter Chips
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              _PresenceFilterChip(
+                label: 'Semua ($totalAll)',
+                selected: _filter == 'all',
+                onTap: () => setState(() => _filter = 'all'),
+              ),
+              const SizedBox(width: 6),
+              _PresenceFilterChip(
+                label: 'Hadir',
+                selected: _filter == 'hadir',
+                onTap: () => setState(() => _filter = 'hadir'),
+              ),
+              const SizedBox(width: 6),
+              _PresenceFilterChip(
+                label: 'Izin',
+                selected: _filter == 'izin',
+                onTap: () => setState(() => _filter = 'izin'),
+              ),
+              const SizedBox(width: 6),
+              _PresenceFilterChip(
+                label: 'Sakit',
+                selected: _filter == 'sakit',
+                onTap: () => setState(() => _filter = 'sakit'),
+              ),
+              const SizedBox(width: 6),
+              _PresenceFilterChip(
+                label: 'Alpa',
+                selected: _filter == 'alpa',
+                onTap: () => setState(() => _filter = 'alpa'),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        // Kartu 2: Daftar Riwayat Presensi
+        _SectionCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const _CardHeader(
+                icon: Icons.history_rounded,
+                iconColor: AppTheme.teal600,
+                title: 'Riwayat Kehadiran KBM',
+              ),
+              const SizedBox(height: 12),
+              if (isLoading && presenceList.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 12),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: AppTheme.teal600,
+                        ),
+                      ),
+                      SizedBox(width: 12),
+                      Text(
+                        'Memuat data presensi dari Tarbiyah...',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppTheme.slate500,
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              else if (filtered.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Text(
+                    presenceList.isEmpty
+                        ? 'Belum ada catatan presensi siswa di Tarbiyah.'
+                        : 'Tidak ada catatan presensi untuk filter ini.',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppTheme.slate500,
+                    ),
+                  ),
+                )
+              else
+                ...filtered.map((item) {
+                  final color = _statusColor(item.status);
+                  final statusText = item.status.toUpperCase();
+                  final timeStr = (item.startTime != null &&
+                          item.startTime!.isNotEmpty)
+                      ? ' • ${item.startTime!.substring(0, item.startTime!.length >= 5 ? 5 : item.startTime!.length)}'
+                      : '';
+                  final subParts = [
+                    if (item.classGroupName != null &&
+                        item.classGroupName!.isNotEmpty)
+                      item.classGroupName!,
+                    if (item.teacherName != null &&
+                        item.teacherName!.isNotEmpty)
+                      item.teacherName!,
+                  ];
+
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 8),
+                    padding: const EdgeInsets.all(11),
+                    decoration: BoxDecoration(
+                      color: AppTheme.slate50,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: AppTheme.slate200),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                (item.studyName != null &&
+                                        item.studyName!.isNotEmpty)
+                                    ? item.studyName!
+                                    : 'Pertemuan KBM',
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppTheme.slate900,
+                                ),
+                              ),
+                            ),
+                            _StatusBadge(
+                              label: statusText,
+                              bgColor: color.withValues(alpha: 0.12),
+                              textColor: color,
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          '${_formatDate(item.date)}$timeStr',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: AppTheme.slate600,
+                          ),
+                        ),
+                        if (subParts.isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Text(
+                              subParts.join(' • '),
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: AppTheme.slate500,
+                              ),
+                            ),
+                          ),
+                        if (item.topic != null && item.topic!.trim().isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 3),
+                            child: Text(
+                              'Materi: ${item.topic}',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: AppTheme.slate600,
+                              ),
+                            ),
+                          ),
+                        if (item.notes != null && item.notes!.trim().isNotEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Text(
+                              'Catatan: ${item.notes}',
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontStyle: FontStyle.italic,
+                                color: AppTheme.slate500,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  );
+                }),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PresenceCountBox extends StatelessWidget {
+  final String label;
+  final int count;
+  final Color color;
+
+  const _PresenceCountBox({
+    required this.label,
+    required this.count,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withValues(alpha: 0.2)),
+      ),
+      child: Column(
+        children: [
+          Text(
+            '$count',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+              color: color,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              color: color,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PresenceFilterChip extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _PresenceFilterChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? AppTheme.teal600 : Colors.white,
+      borderRadius: BorderRadius.circular(20),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: selected ? AppTheme.teal600 : AppTheme.slate200,
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w700,
+              color: selected ? Colors.white : AppTheme.slate600,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

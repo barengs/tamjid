@@ -13,6 +13,22 @@ import '../../providers/finance_provider.dart';
 import '../../providers/student_provider.dart';
 import 'topup_history.dart';
 
+class _BankDestinationOption {
+  final String key;
+  final String label;
+  final String bankName;
+  final String accountNumber;
+  final String accountHolder;
+
+  const _BankDestinationOption({
+    required this.key,
+    required this.label,
+    required this.bankName,
+    required this.accountNumber,
+    required this.accountHolder,
+  });
+}
+
 /// Form Pengajuan Top-Up Transfer Bank & Pembayaran Layanan Pesantren
 class TopUpScreen extends StatefulWidget {
   final Student? student;
@@ -21,9 +37,26 @@ class TopUpScreen extends StatefulWidget {
 
   @override
   State<TopUpScreen> createState() => _TopUpScreenState();
-  }
+}
 
 class _TopUpScreenState extends State<TopUpScreen> {
+  static const List<_BankDestinationOption> _bankDestinations = [
+    _BankDestinationOption(
+      key: 'kubar',
+      label: "Ma'had Kubar",
+      bankName: 'BANK SYARIAH INDONESIA (BSI)',
+      accountNumber: '7352581048',
+      accountHolder: "BMS MA'HAD KUBAR",
+    ),
+    _BankDestinationOption(
+      key: 'tibyan',
+      label: "Ma'had Tibyan",
+      bankName: 'BANK SYARIAH INDONESIA (BSI)',
+      accountNumber: '7352551001',
+      accountHolder: "BMS MA'HAD TIBYAN",
+    ),
+  ];
+
   final _formKey = GlobalKey<FormState>();
   final _amountController = TextEditingController();
   final _notesController = TextEditingController();
@@ -38,6 +71,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
   /// 1 = Pembayaran Paket Pesantren & Fasilitas Tambahan (Add-On)
   int _serviceType = 0;
 
+  String _selectedProgramKey = 'kubar';
   PaymentPackageBrief? _selectedPackage;
   final Set<int> _selectedAddonIds = {};
   File? _proofFile;
@@ -45,13 +79,34 @@ class _TopUpScreenState extends State<TopUpScreen> {
 
   final List<int> _presetAmounts = [50000, 100000, 200000, 500000, 1000000];
 
+  String _detectProgramKey(Student? student) {
+    final program = (student?.programName ?? '').toLowerCase();
+    if (program.contains('tibyan') || program.contains('tby')) {
+      return 'tibyan';
+    }
+    return 'kubar';
+  }
+
+  _BankDestinationOption get _selectedDestination {
+    return _bankDestinations.firstWhere(
+      (opt) => opt.key == _selectedProgramKey,
+      orElse: () => _bankDestinations.first,
+    );
+  }
+
   @override
   void initState() {
     super.initState();
     _amountController.text = '100000';
+    _selectedProgramKey = _detectProgramKey(widget.student);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final student = _targetStudent;
+      if (mounted && student != null) {
+        setState(() {
+          _selectedProgramKey = _detectProgramKey(student);
+        });
+      }
       final fp = context.read<FinanceProvider>();
       final sId = student?.id;
 
@@ -356,7 +411,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Info Rekening Tujuan Transfer Pesantren
-              _buildBankDestinationCard(),
+              _buildBankDestinationCard(student),
               const SizedBox(height: 16),
 
               // Santri Penerima
@@ -1072,11 +1127,11 @@ class _TopUpScreenState extends State<TopUpScreen> {
     );
   }
 
-  /// Kartu Rekening Tujuan Transfer Pesantren
-  Widget _buildBankDestinationCard() {
-    const bankName = 'BANK SYARIAH INDONESIA (BSI)';
-    const accountNum = '7123456789';
-    const accountHolder = 'YAYASAN PESANTREN TAMJIDUL QURAN';
+  /// Kartu Rekening Tujuan Transfer Pesantren (sesuai pilihan program)
+  Widget _buildBankDestinationCard(Student? student) {
+    final destination = _selectedDestination;
+    final hasProgram =
+        student?.programName != null && student!.programName!.trim().isNotEmpty;
 
     return Container(
       padding: const EdgeInsets.all(18),
@@ -1110,20 +1165,83 @@ class _TopUpScreenState extends State<TopUpScreen> {
                 ),
               ),
               const SizedBox(width: 10),
-              const Text(
-                'Rekening Resmi Pesantren',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: AppTheme.slate900,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Rekening Tujuan Transfer',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.slate900,
+                      ),
+                    ),
+                    if (hasProgram)
+                      Text(
+                        'Program santri: ${student.programName}',
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: AppTheme.emerald700,
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ],
           ),
           const SizedBox(height: 14),
-          const Text(
-            bankName,
-            style: TextStyle(
+
+          // Pilihan Program Rekening Tujuan
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: AppTheme.slate100,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              children: _bankDestinations.map((option) {
+                final isSelected = option.key == _selectedProgramKey;
+                return Expanded(
+                  child: GestureDetector(
+                    onTap: () {
+                      if (_selectedProgramKey != option.key) {
+                        setState(() => _selectedProgramKey = option.key);
+                      }
+                    },
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 180),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 8,
+                        horizontal: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isSelected
+                            ? AppTheme.emerald600
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(9),
+                      ),
+                      child: Text(
+                        option.label,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: isSelected ? Colors.white : AppTheme.slate600,
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+          const SizedBox(height: 14),
+
+          Text(
+            destination.bankName,
+            style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
               color: AppTheme.slate600,
@@ -1133,9 +1251,9 @@ class _TopUpScreenState extends State<TopUpScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                accountNum,
-                style: TextStyle(
+              Text(
+                destination.accountNumber,
+                style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.5,
@@ -1145,7 +1263,9 @@ class _TopUpScreenState extends State<TopUpScreen> {
               ),
               InkWell(
                 onTap: () {
-                  Clipboard.setData(const ClipboardData(text: accountNum));
+                  Clipboard.setData(
+                    ClipboardData(text: destination.accountNumber),
+                  );
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text('Nomor rekening disalin ke clipboard.'),
@@ -1182,12 +1302,12 @@ class _TopUpScreenState extends State<TopUpScreen> {
             ],
           ),
           const SizedBox(height: 4),
-          const Text(
-            'a.n. $accountHolder',
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w500,
-              color: AppTheme.slate500,
+          Text(
+            'a.n. ${destination.accountHolder}',
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppTheme.slate600,
             ),
           ),
         ],
@@ -1197,6 +1317,11 @@ class _TopUpScreenState extends State<TopUpScreen> {
 
   /// Badge Santri Penerima
   Widget _buildStudentBadge(Student student) {
+    final programSuffix =
+        (student.programName != null && student.programName!.trim().isNotEmpty)
+            ? ' • ${student.programName}'
+            : '';
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
@@ -1209,7 +1334,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              'Santri: ${student.fullName} (NIS: ${student.nis})',
+              'Santri: ${student.fullName} (NIS: ${student.nis})$programSuffix',
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,

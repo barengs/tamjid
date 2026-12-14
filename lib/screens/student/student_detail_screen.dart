@@ -11,7 +11,9 @@ import '../../widgets/student_info_panels.dart';
 
 /// Halaman detail dan daftar santri milik wali
 class StudentDetailScreen extends StatefulWidget {
-  const StudentDetailScreen({super.key});
+  final ValueNotifier<StudentQuickTab>? tabNotifier;
+
+  const StudentDetailScreen({super.key, this.tabNotifier});
 
   @override
   State<StudentDetailScreen> createState() => _StudentDetailScreenState();
@@ -19,11 +21,20 @@ class StudentDetailScreen extends StatefulWidget {
 
 class _StudentDetailScreenState extends State<StudentDetailScreen> {
   int? _lastFetchedStudentId;
-  StudentQuickTab _selectedTab = StudentQuickTab.kepesantrenan;
+  late StudentQuickTab _selectedTab;
+
+  void _handleExternalTabChange() {
+    final nextTab = widget.tabNotifier?.value;
+    if (nextTab != null && nextTab != _selectedTab && mounted) {
+      setState(() => _selectedTab = nextTab);
+    }
+  }
 
   @override
   void initState() {
     super.initState();
+    _selectedTab = widget.tabNotifier?.value ?? StudentQuickTab.kepesantrenan;
+    widget.tabNotifier?.addListener(_handleExternalTabChange);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final activeStudent = context.read<StudentProvider>().activeStudent;
@@ -33,6 +44,24 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
     });
   }
 
+  @override
+  void didUpdateWidget(covariant StudentDetailScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.tabNotifier != widget.tabNotifier) {
+      oldWidget.tabNotifier?.removeListener(_handleExternalTabChange);
+      widget.tabNotifier?.addListener(_handleExternalTabChange);
+      if (widget.tabNotifier != null) {
+        _selectedTab = widget.tabNotifier!.value;
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.tabNotifier?.removeListener(_handleExternalTabChange);
+    super.dispose();
+  }
+
   Future<void> _loadAllStudentData(Student student, {bool force = false}) async {
     if (!mounted || student.id <= 0) return;
     if (!force && _lastFetchedStudentId == student.id) return;
@@ -40,12 +69,16 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
 
     final kp = context.read<KesantrianProvider>();
     final fp = context.read<FinanceProvider>();
+    if (!force) {
+      kp.selectStudentFromCache(student.id);
+    }
     await Future.wait([
-      kp.fetchHostelInfo(student.id),
-      kp.fetchEducationHistory(student.id),
-      kp.fetchLeaves(student.id),
-      kp.fetchViolations(student.id),
-      fp.refreshAll(student.nis, studentId: student.id),
+      kp.fetchHostelInfo(student.id, force: force),
+      kp.fetchEducationHistory(student.id, force: force),
+      kp.fetchPresences(student.id, force: force),
+      kp.fetchLeaves(student.id, force: force),
+      kp.fetchViolations(student.id, force: force),
+      fp.refreshAll(student.nis, studentId: student.id, force: force),
     ]);
   }
 
@@ -172,17 +205,20 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                       cardSetting: studentProvider.cardSetting,
                       onSelect: (student) {
                         studentProvider.switchActiveStudent(student);
-                        _loadAllStudentData(student, force: true);
+                        _loadAllStudentData(student);
                       },
                     ),
 
                     if (activeStudent != null) ...[
                       const SizedBox(height: 16),
 
-                      // 2. Tombol Cepat: Kepesantrenan, Pendidikan, Keuangan, Kamtib
+                      // 2. Tombol Cepat: Kepesantrenan, Pendidikan, Presensi, Keuangan, Kamtib
                       StudentQuickActionBar(
                         selectedTab: _selectedTab,
-                        onSelect: (tab) => setState(() => _selectedTab = tab),
+                        onSelect: (tab) {
+                          setState(() => _selectedTab = tab);
+                          widget.tabNotifier?.value = tab;
+                        },
                       ),
                       const SizedBox(height: 16),
 
@@ -198,6 +234,16 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                             eduInfo: eduInfo,
                             historyData: eduHistory,
                             isLoading: isLoadingEdu,
+                            onOpenPresensi: () {
+                              setState(
+                                () => _selectedTab = StudentQuickTab.presensi,
+                              );
+                              widget.tabNotifier?.value =
+                                  StudentQuickTab.presensi;
+                            },
+                          ),
+                        StudentQuickTab.presensi => StudentPresensiPanel(
+                            kesantrianProvider: kesantrianProvider,
                           ),
                         StudentQuickTab.keuangan => StudentKeuanganPanel(
                             student: activeStudent,

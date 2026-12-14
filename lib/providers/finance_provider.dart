@@ -25,6 +25,9 @@ class FinanceProvider extends ChangeNotifier {
   AccountBalance? _currentAccount;
   final Map<String, AccountBalance?> _accountsByNis = {};
   final Map<int, AccountBalance?> _accountsByStudentId = {};
+  final Map<String, BillSummary> _billsByKey = {};
+  final Map<String, List<AccountMovementItem>> _movementsByKey = {};
+  final Set<String> _loadedFinanceKeys = {};
 
   BillSummary? _billSummary;
   List<AccountMovementItem> _movements = [];
@@ -33,6 +36,9 @@ class FinanceProvider extends ChangeNotifier {
   List<TransactionItemAddon> _availableAddons = [];
 
   String? _errorMessage;
+
+  String _cacheKey(String nis, int? studentId) =>
+      (studentId != null && studentId > 0) ? 'id:$studentId' : 'nis:$nis';
 
   // Getters
   bool get isLoadingAccount => _isLoadingAccount;
@@ -104,20 +110,30 @@ class FinanceProvider extends ChangeNotifier {
           }
 
           // 2. Tagihan & Tunggakan
+          final key = _cacheKey(nis, studentId);
           if (rawData['arrears'] is Map<String, dynamic>) {
-            _billSummary = BillSummary.fromJson(
+            final summary = BillSummary.fromJson(
               rawData['arrears'] as Map<String, dynamic>,
             );
+            _billSummary = summary;
+            _billsByKey[key] = summary;
+            if (nis.isNotEmpty) _billsByKey['nis:$nis'] = summary;
           }
 
           // 3. Transaksi / Mutasi
           if (rawData['transactions'] is List) {
             final txList = rawData['transactions'] as List;
-            _movements = txList
+            final parsedMovements = txList
                 .map((item) =>
                     AccountMovementItem.fromJson(item as Map<String, dynamic>))
                 .toList();
+            _movements = parsedMovements;
+            _movementsByKey[key] = parsedMovements;
+            if (nis.isNotEmpty) _movementsByKey['nis:$nis'] = parsedMovements;
           }
+
+          _loadedFinanceKeys.add(key);
+          if (nis.isNotEmpty) _loadedFinanceKeys.add('nis:$nis');
 
           _isLoadingAccount = false;
           _isLoadingBills = false;
@@ -188,9 +204,11 @@ class FinanceProvider extends ChangeNotifier {
       final response = await _dio.get(url);
 
       if (response.statusCode == 200 && response.data['data'] != null) {
-        _billSummary = BillSummary.fromJson(
+        final summary = BillSummary.fromJson(
           response.data['data'] as Map<String, dynamic>,
         );
+        _billSummary = summary;
+        _billsByKey['nis:$nis'] = summary;
         _isLoadingBills = false;
         notifyListeners();
         return true;
@@ -220,10 +238,12 @@ class FinanceProvider extends ChangeNotifier {
             ? data['data'] as List
             : (data is List ? data : []);
 
-        _movements = list
+        final parsed = list
             .map((item) =>
                 AccountMovementItem.fromJson(item as Map<String, dynamic>))
             .toList();
+        _movements = parsed;
+        _movementsByKey['nis:$nis'] = parsed;
         _isLoadingMovements = false;
         notifyListeners();
         return true;
@@ -423,11 +443,13 @@ class FinanceProvider extends ChangeNotifier {
   }
 
   /// Refresh seluruh data keuangan santri secara bersamaan
-  Future<void> refreshAll(String nis, {int? studentId}) async {
+  Future<void> refreshAll(String nis, {int? studentId, bool force = false}) async {
     if (nis.isEmpty && (studentId == null || studentId <= 0)) return;
 
-    // Segera sinkronkan _currentAccount ke data santri ini (jika sudah ada di cache)
-    // atau reset ke null agar tidak menampilkan saldo santri sebelumnya saat swipe!
+    final key = _cacheKey(nis, studentId);
+
+    // Segera sinkronkan state ke data cache santri ini agar tidak menampilkan
+    // saldo/tagihan/mutasi santri sebelumnya saat swipe atau ganti tab.
     if (nis.isNotEmpty && _accountsByNis.containsKey(nis)) {
       _currentAccount = _accountsByNis[nis];
     } else if (studentId != null && _accountsByStudentId.containsKey(studentId)) {
@@ -435,6 +457,19 @@ class FinanceProvider extends ChangeNotifier {
     } else {
       _currentAccount = null;
     }
+    _billSummary = _billsByKey[key] ??
+        (nis.isNotEmpty ? _billsByKey['nis:$nis'] : null);
+    _movements = _movementsByKey[key] ??
+        (nis.isNotEmpty ? _movementsByKey['nis:$nis'] : null) ??
+        [];
+
+    final hasCached = _loadedFinanceKeys.contains(key) ||
+        (nis.isNotEmpty && _loadedFinanceKeys.contains('nis:$nis'));
+    if (!force && hasCached) {
+      notifyListeners();
+      return;
+    }
+
     _isLoadingAccount = true;
     notifyListeners();
 
@@ -453,6 +488,10 @@ class FinanceProvider extends ChangeNotifier {
         fetchTopUpHistory(nis),
         if (_availablePackages.isEmpty) fetchAvailablePackages(),
       ]);
+      if (_currentAccount != null || _billSummary != null || _movements.isNotEmpty) {
+        _loadedFinanceKeys.add(key);
+        if (nis.isNotEmpty) _loadedFinanceKeys.add('nis:$nis');
+      }
     }
   }
 
@@ -461,6 +500,9 @@ class FinanceProvider extends ChangeNotifier {
     _currentAccount = null;
     _accountsByNis.clear();
     _accountsByStudentId.clear();
+    _billsByKey.clear();
+    _movementsByKey.clear();
+    _loadedFinanceKeys.clear();
     _billSummary = null;
     _movements = [];
     _topUpHistory = [];
