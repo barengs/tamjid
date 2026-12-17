@@ -11,14 +11,17 @@ import '../../providers/student_provider.dart';
 import '../../widgets/compact_student_carousel.dart';
 import '../../widgets/info_banner_carousel.dart';
 import '../../widgets/student_info_panels.dart';
-import '../finance/bills_screen.dart';
+import '../amalan/daily_practices_screen.dart';
 import '../finance/summary_screen.dart';
-import '../finance/topup_screen.dart';
+import '../history/pondok_history_screen.dart';
+import '../ibadah/hijri_calendar_screen.dart';
+import '../ibadah/prayer_times_screen.dart';
+import '../ibadah/qibla_compass_screen.dart';
 import '../kamtib/leave_screen.dart';
 import '../kamtib/violation_screen.dart';
+import '../majmu/majmu_screen.dart';
 import '../notifications/notification_screen.dart';
 import '../profile/profile_screen.dart';
-import '../registration/history_screen.dart';
 import '../student/student_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -211,8 +214,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       height: 82,
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: AppTheme.slate200, width: 0.8),
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(
+                          color: AppTheme.slate200,
+                          width: 0.8,
+                        ),
                       ),
                       child: const Center(
                         child: SizedBox(
@@ -310,46 +316,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     },
                   ),
                   _MenuCard(
-                    icon: Icons.receipt_long_rounded,
-                    color: AppTheme.rose500,
-                    label: 'Tagihan SPP',
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const BillsScreen(),
-                        ),
-                      );
-                    },
-                  ),
-                  _MenuCard(
-                    icon: Icons.add_card_rounded,
-                    color: AppTheme.emerald700,
-                    label: 'Top-Up Dana',
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const TopUpScreen(),
-                        ),
-                      );
-                    },
-                  ),
-                  _MenuCard(
-                    icon: Icons.how_to_reg_rounded,
-                    color: AppTheme.teal500,
-                    label: 'Daftar PSB',
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) =>
-                              const RegistrationHistoryScreen(),
-                        ),
-                      );
-                    },
-                  ),
-                  _MenuCard(
                     icon: Icons.shield_rounded,
                     color: AppTheme.rose500,
                     label: 'Kedisiplinan',
@@ -358,6 +324,84 @@ class _HomeScreenState extends State<HomeScreen> {
                         context,
                         MaterialPageRoute(
                           builder: (context) => const ViolationScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                  _MenuCard(
+                    icon: Icons.menu_book_rounded,
+                    color: AppTheme.emerald700,
+                    label: 'Amalan Harian',
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const DailyPracticesScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                  _MenuCard(
+                    icon: Icons.auto_stories_rounded,
+                    color: AppTheme.emerald800,
+                    label: "Majmu'",
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const MajmuScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                  _MenuCard(
+                    icon: Icons.account_balance_rounded,
+                    color: AppTheme.teal600,
+                    label: 'Sejarah',
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const PondokHistoryScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                  _MenuCard(
+                    icon: Icons.calendar_month_rounded,
+                    color: AppTheme.emerald600,
+                    label: 'Kalender Hijriah',
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const HijriCalendarScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                  _MenuCard(
+                    icon: Icons.access_time_filled_rounded,
+                    color: AppTheme.teal600,
+                    label: 'Jadwal Sholat',
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const PrayerTimesScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                  _MenuCard(
+                    icon: Icons.explore_rounded,
+                    color: AppTheme.amber500,
+                    label: 'Kompas Kiblat',
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const QiblaCompassScreen(),
                         ),
                       );
                     },
@@ -438,7 +482,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(width: 10),
                   const Text(
-                    'TAMJID WALI',
+                    'E-PANYEPPEN',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,
@@ -510,7 +554,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(5),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -621,9 +665,9 @@ class _MenuCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: Colors.transparent,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(5),
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(5),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
@@ -634,7 +678,7 @@ class _MenuCard extends StatelessWidget {
                 padding: const EdgeInsets.all(11),
                 decoration: BoxDecoration(
                   color: color.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(6),
                 ),
                 child: Icon(icon, color: color, size: 22),
               ),
@@ -684,7 +728,7 @@ class _NotificationBell extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
               decoration: BoxDecoration(
                 color: AppTheme.rose500,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(5),
               ),
               constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
               child: Text(

@@ -88,7 +88,7 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.14),
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
                         'NIK: ${profile.nik}',
@@ -245,7 +245,7 @@ class ProfileScreen extends StatelessWidget {
                     _InfoRow(
                       icon: Icons.mosque_rounded,
                       label: 'Aplikasi',
-                      value: 'Tamjid Wali v1.0.0',
+                      value: 'E-Panyeppen v1.0.0',
                     ),
                     _InfoRow(
                       icon: Icons.local_hospital_outlined,
@@ -278,7 +278,7 @@ class ProfileScreen extends StatelessWidget {
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(6),
                       ),
                     ),
                   ),
@@ -295,10 +295,10 @@ class ProfileScreen extends StatelessWidget {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         title: const Text('Keluar dari Akun?'),
         content: const Text(
-          'Anda akan keluar dari aplikasi Tamjid Wali dan perlu login kembali.',
+          'Anda akan keluar dari aplikasi E-Panyeppen dan perlu login kembali.',
         ),
         actions: [
           TextButton(
@@ -343,7 +343,7 @@ class _SectionCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.slate200),
         boxShadow: [
           BoxShadow(
@@ -454,7 +454,7 @@ class _MenuRow extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(5),
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 10),

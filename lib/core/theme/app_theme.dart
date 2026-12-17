@@ -46,7 +46,7 @@ class AppTheme {
       color: Colors.white,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(6),
         side: const BorderSide(color: slate200, width: 1),
       ),
     ),
@@ -133,7 +133,7 @@ class AppTheme {
       color: slate800,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(6),
         side: const BorderSide(color: slate700, width: 1),
       ),
     ),

@@ -24,7 +24,7 @@ class FamilySwitcher extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(6),
           border: Border.all(color: AppTheme.slate200),
         ),
         child: Row(
@@ -105,17 +105,17 @@ class _FamilyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: isActive ? AppTheme.emerald50 : Colors.white,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(6),
       elevation: isActive ? 2 : 0,
       shadowColor: AppTheme.emerald600.withValues(alpha: 0.15),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         child: Container(
           width: 200,
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(6),
             border: Border.all(
               color: isActive ? AppTheme.emerald500 : AppTheme.slate200,
               width: isActive ? 1.8 : 1,
@@ -134,11 +134,11 @@ class _FamilyCard extends StatelessWidget {
                         ? [AppTheme.emerald600, AppTheme.emerald500]
                         : [AppTheme.slate300, AppTheme.slate400],
                   ),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(5),
                 ),
                 alignment: Alignment.center,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(5),
                   child: student.photoUrl != null
                       ? Image.network(
                           student.photoUrl!,

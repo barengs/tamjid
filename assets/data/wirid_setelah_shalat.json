@@ -1,0 +1,216 @@
+{
+  "metadata": {
+    "id": "wirid-setelah-shalat",
+    "title": "Wirid Setelah Shalat",
+    "arabic_title": "الْأَوْرَادُ بَعْدَ الصَّلَاةِ",
+    "subtitle": "Susunan dzikir dan wirid setelah shalat fardhu beserta amalan ijazah ba'da shalat dari Sirrun Najah Wa Salamah.",
+    "sirrun_najah_note": "Mengutamakan teks Ayat Kursi & amalan khusus ba'da shalat dari Sirrun Najah Wa Salamah"
+  },
+  "categories": [
+    {
+      "id": "wirid-pokok-bada-shalat",
+      "number": 1,
+      "title": "Wirid Pokok Setelah Shalat Fardhu",
+      "arabic_title": "الْوِرْدُ بَعْدَ الْمَكْتُوبَةِ",
+      "description": "Urutan dzikir dan doa yang lazim dibaca setelah salam shalat fardhu di pesantren dan tradisi Ahlussunnah wal Jama'ah.",
+      "items": [
+        {
+          "id": "wirid-istighfar-shalat",
+          "number": 1,
+          "title": "Istighfar Pembuka",
+          "arabic": "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",
+          "latin": "Astaghfirullaahal-'azhiimalladzii laa ilaaha illaa huwal-hayyul-qayyuumu wa atuubu ilaih.",
+          "translation": "Aku memohon ampun kepada Allah Yang Maha Agung, tiada Tuhan selain Dia Yang Maha Hidup lagi terus-menerus mengurus makhluk-Nya, dan aku bertaubat kepada-Nya.",
+          "source": "HR. Muslim (no. 591) & Susunan Wirid Pesantren",
+          "repeat": 3,
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "wirid-tahlil-tauhid",
+          "number": 2,
+          "title": "Kalimat Tauhid & Penyerahan Kuasa",
+          "arabic": "لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+          "latin": "Laa ilaaha illallaahu wahdahu laa syariika lah, lahul-mulku wa lahul-hamdu yuhyii wa yumiitu wa huwa 'alaa kulli syai-in qadiir.",
+          "translation": "Tiada Tuhan selain Allah Yang Maha Esa tanpa sekutu bagi-Nya. Bagi-Nya kerajaan dan segala pujian; Dia menghidupkan dan mematikan, serta Maha Kuasa atas segala sesuatu.",
+          "source": "HR. Al-Bukhari & Muslim (Ba'da Subuh/Maghrib 10× / shalat lain 3×)",
+          "repeat": 3,
+          "repeat_options": [
+            3,
+            10
+          ],
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "wirid-antas-salam",
+          "number": 3,
+          "title": "Doa Keselamatan (Allahumma Antas-Salam)",
+          "arabic": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، وَإِلَيْكَ يَعُودُ السَّلَامُ، فَحَيِّنَا رَبَّنَا بِالسَّلَامِ وَأَدْخِلْنَا الْجَنَّةَ دَارَ السَّلَامِ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+          "latin": "Allaahumma antas-salaam wa minkas-salaam wa ilaika ya'uudus-salaam, fahayyinaa rabbanaa bis-salaam wa adkhilnal-jannata daaras-salaam, tabaarakta rabbanaa wa ta'aalaita yaa dzal-jalaali wal-ikraam.",
+          "translation": "Ya Allah, Engkaulah sumber keselamatan, dari-Mu keselamatan, dan kepada-Mu kembali keselamatan. Hidupkanlah kami dalam keselamatan dan masukkan kami ke surga Darussalam. Maha Berkah dan Maha Tinggi Engkau wahai Pemilik keagungan dan kemuliaan.",
+          "source": "HR. Muslim (no. 591) & Wirid Pesantren",
+          "repeat": 1,
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "wirid-laa-maania",
+          "number": 4,
+          "title": "Doa Kemuliaan Pemberian Allah",
+          "arabic": "اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ وَلَا مُعْطِيَ لِمَا مَنَعْتَ وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+          "latin": "Allaahumma laa maani'a limaa a'thaita wa laa mu'thiya limaa mana'ta wa laa yanfa'u dzal-jaddi minkal-jadd.",
+          "translation": "Ya Allah, tiada yang dapat menghalangi apa yang Engkau berikan, tiada yang dapat memberi apa yang Engkau halangi, dan tidak berguna kekayaan seseorang di hadapan-Mu selain amal kebaikannya.",
+          "source": "HR. Al-Bukhari (no. 844) & Muslim (no. 593)",
+          "repeat": 1,
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "wirid-ainni-dzikrika",
+          "number": 5,
+          "title": "Doa Pertolongan dalam Dzikir & Ibadah",
+          "arabic": "اللَّهُمَّ أَعِنِّي عَلَىٰ ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+          "latin": "Allaahumma a'innii 'alaa dzikrika wa syukrika wa husni 'ibaadatik.",
+          "translation": "Ya Allah, tolonglah aku agar senantiasa berdzikir kepada-Mu, bersyukur kepada-Mu, dan memperbagus ibadah kepada-Mu.",
+          "source": "HR. Abu Dawud (no. 1522) & An-Nasa'i",
+          "repeat": 1,
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "wirid-ayat-kursi-shalat",
+          "number": 6,
+          "title": "Membaca Ayat Kursi",
+          "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ",
+          "latin": "Allaahu laa ilaaha illaa huwal-hayyul-qayyuum, laa ta'khudzuhu sinatuw-wa laa nauum, lahu maa fis-samaawaati wa maa fil-ardh, man dzalladzii yasyfa'u 'indahu illaa bi-idznih, ya'lamu maa baina aidiihim wa maa khalfahum wa laa yuhiithuuna bisyai-im-min 'ilmihi illaa bimaa syaa', wasi'a kursiyyuhus-samaawaati wal-ardh, wa laa ya-uuduhu hifzhuhumaa wa huwal-'aliyyul-'azhiim.",
+          "translation": "Allah, tidak ada Tuhan (yang berhak disembah) melainkan Dia Yang Hidup kekal lagi terus menerus mengurus (makhluk-Nya); tidak mengantuk dan tidak tidur. Kepunyaan-Nya apa yang di langit dan di bumi. Tiada yang dapat memberi syafa'at di sisi Allah tanpa izin-Nya? Allah mengetahui apa-apa yang di hadapan mereka dan di belakang mereka, dan mereka tidak mengetahui apa-apa dari ilmu Allah melainkan apa yang dikehendaki-Nya. Kursi Allah meliputi langit dan bumi. Dan Allah tidak merasa berat memelihara keduanya, dan Allah Maha Tinggi lagi Maha Besar.",
+          "source": "Sirrun Najah Wa Salamah • Ayatul Hirzi (HR. An-Nasa'i: pembacanya dijamin surga)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "wirid-tasbih-33",
+          "number": 7,
+          "title": "Tasbih (Subhanallah)",
+          "arabic": "سُبْحَانَ اللَّهِ",
+          "latin": "Subhaanallaah.",
+          "translation": "Maha Suci Allah.",
+          "source": "HR. Muslim (no. 597)",
+          "repeat": 33,
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "wirid-tahmid-33",
+          "number": 8,
+          "title": "Tahmid (Alhamdulillah)",
+          "arabic": "الْحَمْدُ لِلَّهِ",
+          "latin": "Alhamdulillaah.",
+          "translation": "Segala puji bagi Allah.",
+          "source": "HR. Muslim (no. 597)",
+          "repeat": 33,
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "wirid-takbir-33",
+          "number": 9,
+          "title": "Takbir (Allahu Akbar)",
+          "arabic": "اللَّهُ أَكْبَرُ",
+          "latin": "Allaahu akbar.",
+          "translation": "Allah Maha Besar.",
+          "source": "HR. Muslim (no. 597)",
+          "repeat": 33,
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "wirid-penggenap-100",
+          "number": 10,
+          "title": "Tahlil Penggenap Seratus",
+          "arabic": "اللَّهُ أَكْبَرُ كَبِيرًا وَالْحَمْدُ لِلَّهِ كَثِيرًا وَسُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلًا، لَا إِلٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+          "latin": "Allaahu akbaru kabiiran wal-hamdulillaahi katsiiran wa subhaanallaahi bukratan wa ashiilaa. Laa ilaaha illallaahu wahdahu laa syariika lah, lahul-mulku wa lahul-hamdu yuhyii wa yumiitu wa huwa 'alaa kulli syai-in qadiir.",
+          "translation": "Allah Maha Besar dengan segala kebesaran, segala puji bagi Allah sebanyak-banyaknya, Maha Suci Allah pagi dan petang. Tiada Tuhan selain Allah Yang Maha Esa tanpa sekutu bagi-Nya...",
+          "source": "HR. Muslim (no. 597)",
+          "repeat": 1,
+          "from_sirrun_najah": false
+        }
+      ]
+    },
+    {
+      "id": "wirid-sirrun-najah-bada-shalat",
+      "number": 2,
+      "title": "Wirid & Ijazah Khusus Ba'da Shalat (Sirrun Najah)",
+      "arabic_title": "الْأَوْرَادُ الْمُخْتَارَةُ مِنْ سِرِّ النَّجَاحِ",
+      "description": "Amalan dan ijazah khusus setelah shalat fardhu yang bersumber langsung dari Kitab Sirrun Najah Wa Salamah.",
+      "items": [
+        {
+          "id": "sn-wirid-ayat-kursi-11x",
+          "number": 11,
+          "title": "Amalan Ayat Kursi 11× Ba'da Subuh & Maghrib",
+          "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ\n\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ، اللَّهُمَّ إِنَّكَ آمِنٌ مِنْ كُلِّ شَيْءٍ وَكُلُّ شَيْءٍ خَائِفٌ مِنْكَ فَبِأَمْنِكَ مِنْ كُلِّ شَيْءٍ وَكُلُّ شَيْءٍ خَائِفٌ مِنْكَ آمِنَّا مِمَّا نَخَافُ وَنَحْذَرُ، (يَا لَطِيفُ ٣× تنفا نفس) أُلْطُفْ بِنَا فِي أُمُورِنَا كُلِّهَا كَمَا تُحِبُّ وَتَرْضَى وَرَضِّنَا فِي دُنْيَانَا وَآخِرَتِنَا، (يَا سَتَّارُ ٧× تنفا نفس) أُسْتُرْنَا بِسِتْرِكَ الْجَمِيلِ كَمَا سَتَرْتَ بِهِ عَلَى ذَاتِكَ فَلَا عَيْنٌ تَرَاكَ وَلَا يَدٌ تَصِلُ إِلَيْكَ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ .\n\nاللَّهُمَّ اجْعَلْ لَنَا بُرْهَانًا يُورِثُنَا أَمَانًا وَأَنِسْنَا بِكَ عَلَى كُلِّ مَطْلُوبٍ وَأَصْحِبْنَا بِعَوْنِ عِنَايَتِكَ فِي نَيْلِ كُلِّ مَرْغُوبٍ يَا قَادِرُ يَا قَاهِرُ يَا جَلِيلُ يَا عَظِيمُ يَا نَاصِرُ، كَتَبَ اللَّهُ لَأَغْلِبَنَّ أَنَا وَرُسُلِي إِنَّ اللَّهَ قَوِيٌّ عَزِيزٌ. وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ. سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ٣×.",
+          "latin": "Ayat Kursi (11×), dilanjut: Alhamdulillaahi rabbil-'aalamiin wa shallallaahu 'alaa sayyidinaa Muhammadin wa 'alaa aalihi wa shahbihi wa sallam. Allaahumma innaka aaminun min kulli syai-in wa kullu syai-in khaa-ifun minka... (Yaa Lathiif 3× tanpa napas)... (Yaa Sattaar 7× tanpa napas)... dilanjutkan doa Khazinatul Asrar dan Subhaana rabbika 3×.",
+          "translation": "Ijazah khusus Syaikhona Muhammad Kholil Bangkalan: membaca Ayat Kursi 11× setelah shalat Subuh dan Maghrib, dilanjutkan doa memohon keamanan dari segala yang ditakuti (Ya Lathif 3× tanpa napas, Ya Sattar 7× tanpa napas), lalu doa dari kitab Khazinatul Asrar memohon pertolongan dan kemenangan.",
+          "source": "Sirrun Najah Wa Salamah • Ijazah Syaikhona Muhammad Kholil bin Abdul Lathif Bangkalan (Hal. 192-195)",
+          "repeat": 11,
+          "note": "Membaca Ayat Kursi 11 kali setelah Subuh dan Maghrib, lalu membaca doa di atas (يَا لَطِيفُ 3x tanpa napas, يَا سَتَّارُ 7x tanpa napas), lalu ditambah doa dari kitab Khazinatul Asrar dan penutup سُبْحَانَ رَبِّكَ... 3x.",
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "sn-wirid-shalawat-nur",
+          "number": 12,
+          "title": "Shalawat An-Nur Ba'da Shalat Maktubah",
+          "arabic": "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ نُورِكَ السَّارِي وَمَدَدِكَ الْجَارِي وَاجْمَعْنِي بِهِ فِي كُلِّ أَطْوَارِي وَعَلَى أَلِهِ وَصَحْبِهِ يَا نُورُ يَا نُورُ يَا نُورُ.",
+          "latin": "Allaahumma shalli wa sallim wa baarik 'alaa sayyidinaa Muhammadin nuurikas-saarii wa madadikal-jaarii wajma'nii bihi fii kulli athwaarii wa 'alaa aalihi wa shahbihi yaa nuur yaa nuur yaa nuur.",
+          "translation": "Ya Allah, limpahkan rahmat, keselamatan, dan berkah kepada junjungan kami Nabi Muhammad, cahaya-Mu yang memancar dan pertolongan-Mu yang terus mengalir, serta himpunkanlah aku bersamanya di setiap keadaan hidupku, beserta keluarga dan sahabatnya. Wahai Yang Maha Bercahaya (3×).",
+          "source": "Sirrun Najah Wa Salamah • Al-Habib Umar bin Abi Bakr bin Salim Al-Hafidz Tarim Hadramaut (Hal. 205–206)",
+          "repeat": 3,
+          "recommended_time": "Dibaca 3× setiap selesai shalat fardhu (maktubah)",
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "sn-wirid-tahlil-mubin",
+          "number": 13,
+          "title": "Wirid Al-Malikul Haqqul Mubin",
+          "arabic": "لَا إِلٰهَ إِلَّا اللَّهُ الْمَلِكُ الْحَقُّ الْمُبِينُ\nلَا إِلٰهَ إِلَّا اللَّهُ الْمَلِكُ الْحَقُّ الْمُبِينُ، مُحَمَّدٌ رَسُولُ اللَّهِ صَادِقُ الْوَعْدِ الْأَمِينْ",
+          "latin": "Laa ilaaha illallaahul-malikul-haqqul-mubiin (100×), Muhammadur-rasuulullaahi shaadiqul-wa'dil-amiin (3×).",
+          "translation": "Tiada Tuhan selain Allah, Sang Raja Yang Maha Benar lagi Maha Nyata (100×), diakhiri kalimat Muhammad utusan Allah yang benar janji-Nya lagi terpercaya (3×).",
+          "source": "Sirrun Najah Wa Salamah • Wirid Hizbuz Zain & Awrad (Hal. 170, 189)",
+          "repeat": 100,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "sn-wirid-istighfar-hauqalah-hasbunallah",
+          "number": 14,
+          "title": "Rangkaian Istighfar, Hauqalah & Hasbunallah",
+          "arabic": "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ • لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ • حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+          "latin": "Astaghfirullaahal-'azhiim • Laa haula wa laa quwwata illaa billaahil-'aliyyil-'azhiim • Hasbunallaahu wa ni'mal-wakiil.",
+          "translation": "Aku memohon ampun kepada Allah Yang Maha Agung • Tiada daya dan kekuatan kecuali dengan pertolongan Allah • Cukuplah Allah menjadi Penolong kami dan Dialah sebaik-baik Pelindung.",
+          "source": "Sirrun Najah Wa Salamah • Wirid Utama Awrad & Hizbuz Zain (Hal. 171–174, 188–190)",
+          "repeat": 100,
+          "repeat_options": [
+            33,
+            100
+          ],
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "sn-wirid-penutup-doa",
+          "number": 15,
+          "title": "Penutup Doa & Wirid",
+          "arabic": "وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ.",
+          "latin": "Wa shallallaahu 'alaa sayyidinaa Muhammadin wa 'alaa aalihi wa shahbihi wa sallam. Subhaana rabbika rabbil-'izzati 'ammaa yashifuun, wa salaamun 'alal-mursaliin, wal-hamdulillaahi rabbil-'aalamiin.",
+          "translation": "Semoga Allah melimpahkan rahmat dan salam atas Nabi Muhammad beserta keluarga dan sahabatnya. Maha Suci Tuhanmu Yang memiliki keagungan dari apa yang mereka sifatkan. Kesejahteraan atas para rasul, dan segala puji bagi Allah Tuhan semesta alam.",
+          "source": "Sirrun Najah Wa Salamah • Penutup Hizbuz Zain (Hal. 174–175)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "number": 1,
+      "title": "Baca Secara Tertib Setelah Salam",
+      "description": "Awali dengan wirid pokok ba'da shalat fardhu (Istighfar, Ayat Kursi, Tasbih-Tahmid-Takbir 33×), lalu sempurnakan dengan amalan ijazah dari Sirrun Najah Wa Salamah."
+    },
+    {
+      "number": 2,
+      "title": "Gunakan Penghitung Wirid di Layar",
+      "description": "Ketuk '+1 Baca' pada bacaan 11×, 33×, atau 100× untuk membantu menjaga ketepatan bilangan dzikir."
+    }
+  ]
+}

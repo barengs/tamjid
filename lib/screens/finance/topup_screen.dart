@@ -181,7 +181,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
       context: context,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(6)),
       ),
       builder: (ctx) => SafeArea(
         child: Padding(
@@ -281,7 +281,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
         barrierDismissible: false,
         builder: (ctx) => AlertDialog(
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
           contentPadding: const EdgeInsets.all(24),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -324,7 +324,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                     child: OutlinedButton(
                       style: OutlinedButton.styleFrom(
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(5),
                         ),
                         side: const BorderSide(color: AppTheme.slate300),
                       ),
@@ -341,7 +341,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppTheme.emerald600,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(5),
                         ),
                       ),
                       onPressed: () {
@@ -452,11 +452,11 @@ class _TopUpScreenState extends State<TopUpScreen> {
                   filled: true,
                   fillColor: Colors.white,
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(6),
                     borderSide: const BorderSide(color: AppTheme.slate200),
                   ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(6),
                     borderSide: const BorderSide(color: AppTheme.slate200),
                   ),
                 ),
@@ -472,7 +472,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                     backgroundColor: AppTheme.emerald600,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(6),
                     ),
                     elevation: 2,
                   ),
@@ -513,7 +513,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: AppTheme.slate200,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(6),
       ),
       child: Row(
         children: [
@@ -532,7 +532,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 decoration: BoxDecoration(
                   color: _serviceType == 0 ? Colors.white : Colors.transparent,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(5),
                   boxShadow: _serviceType == 0
                       ? [
                           BoxShadow(
@@ -586,7 +586,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 decoration: BoxDecoration(
                   color: _serviceType == 1 ? Colors.white : Colors.transparent,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(5),
                   boxShadow: _serviceType == 1
                       ? [
                           BoxShadow(
@@ -639,7 +639,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: AppTheme.emerald50,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(5),
             border: Border.all(color: AppTheme.emerald100),
           ),
           child: const Row(
@@ -692,11 +692,11 @@ class _TopUpScreenState extends State<TopUpScreen> {
             filled: true,
             fillColor: Colors.white,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(6),
               borderSide: const BorderSide(color: AppTheme.slate200),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(6),
               borderSide: const BorderSide(color: AppTheme.slate200),
             ),
           ),
@@ -723,13 +723,13 @@ class _TopUpScreenState extends State<TopUpScreen> {
                   _amountController.text = amt.toString();
                 });
               },
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(6),
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(6),
                   border: Border.all(color: AppTheme.slate200),
                 ),
                 child: Text(
@@ -773,7 +773,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(5),
               border: Border.all(color: AppTheme.slate200),
             ),
             child: const Text('Belum ada paket pembayaran aktif.'),
@@ -787,11 +787,11 @@ class _TopUpScreenState extends State<TopUpScreen> {
               filled: true,
               fillColor: Colors.white,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(6),
                 borderSide: const BorderSide(color: AppTheme.slate200),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(6),
                 borderSide: const BorderSide(color: AppTheme.slate200),
               ),
             ),
@@ -820,7 +820,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(6),
               border: Border.all(color: AppTheme.slate200),
             ),
             child: Column(
@@ -923,7 +923,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(5),
               border: Border.all(color: AppTheme.slate200),
             ),
             child: const Text(
@@ -935,7 +935,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
           Container(
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(6),
               border: Border.all(color: AppTheme.slate200),
             ),
             child: Column(
@@ -988,7 +988,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
             gradient: const LinearGradient(
               colors: [AppTheme.slate900, AppTheme.slate800],
             ),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(6),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1050,7 +1050,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
             height: 160,
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(6),
               border: Border.all(
                 color: _proofFile != null
                     ? AppTheme.emerald600
@@ -1060,7 +1060,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
             ),
             child: _proofFile != null
                 ? ClipRRect(
-                    borderRadius: BorderRadius.circular(15),
+                    borderRadius: BorderRadius.circular(6),
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
@@ -1137,7 +1137,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.slate200),
         boxShadow: [
           BoxShadow(
@@ -1198,7 +1198,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
               color: AppTheme.slate100,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(5),
             ),
             child: Row(
               children: _bankDestinations.map((option) {
@@ -1220,7 +1220,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                         color: isSelected
                             ? AppTheme.emerald600
                             : Colors.transparent,
-                        borderRadius: BorderRadius.circular(9),
+                        borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
                         option.label,
@@ -1274,13 +1274,13 @@ class _TopUpScreenState extends State<TopUpScreen> {
                     ),
                   );
                 },
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(4),
                 child: Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
                     color: AppTheme.emerald50,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(4),
                   ),
                   child: const Row(
                     children: [
@@ -1326,7 +1326,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: AppTheme.slate100,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(5),
       ),
       child: Row(
         children: [

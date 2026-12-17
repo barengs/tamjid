@@ -136,7 +136,7 @@ class _ViolationScreenState extends State<ViolationScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.slate200),
         boxShadow: [
           BoxShadow(
@@ -195,7 +195,7 @@ class _ViolationScreenState extends State<ViolationScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   color: AppTheme.slate100,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   '$totalViolations Kali',
@@ -239,7 +239,7 @@ class _ViolationScreenState extends State<ViolationScreen> {
       padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.slate200),
       ),
       child: Column(
@@ -286,7 +286,7 @@ class _ViolationScreenState extends State<ViolationScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.slate200),
       ),
       child: Column(
@@ -300,7 +300,7 @@ class _ViolationScreenState extends State<ViolationScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: AppTheme.rose500.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(5),
                 ),
                 child: Text(
                   item.categoryName,
@@ -342,7 +342,7 @@ class _ViolationScreenState extends State<ViolationScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: const Color(0xFFFEF2F2), // Rose 50
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(4),
                   border: Border.all(color: const Color(0xFFFECDD3)), // Rose 200
                 ),
                 child: Text(
@@ -376,7 +376,7 @@ class _ViolationScreenState extends State<ViolationScreen> {
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: AppTheme.amber500.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(5),
                 border: Border.all(
                   color: AppTheme.amber500.withValues(alpha: 0.3),
                 ),

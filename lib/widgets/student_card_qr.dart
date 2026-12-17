@@ -36,7 +36,7 @@ class StudentCardQrWidget extends StatelessWidget {
             : student.id.toString();
         return Dialog(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(6),
           ),
           elevation: 10,
           backgroundColor: Colors.white,
@@ -84,7 +84,7 @@ class StudentCardQrWidget extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(6),
                     border: Border.all(color: AppTheme.slate200, width: 1),
                     boxShadow: [
                       BoxShadow(
@@ -218,7 +218,7 @@ class StudentCardQrWidget extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white,
             // Border radius ramping sesuai permintaan user
-            borderRadius: BorderRadius.circular(10.0),
+            borderRadius: BorderRadius.circular(5),
             border: Border.all(color: AppTheme.slate200, width: 0.8),
             boxShadow: [
               BoxShadow(
@@ -229,7 +229,7 @@ class StudentCardQrWidget extends StatelessWidget {
             ],
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(9.2),
+            borderRadius: BorderRadius.circular(4),
             child: Stack(
               children: [
                 // 1. Template Background Gambar Web Backend
@@ -738,7 +738,7 @@ class _StackedStudentCardsWidgetState extends State<StackedStudentCardsWidget>
                         child: Container(
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(5),
                             boxShadow: [
                               BoxShadow(
                                 color: Colors.black.withValues(alpha: 0.08),
@@ -773,7 +773,7 @@ class _StackedStudentCardsWidgetState extends State<StackedStudentCardsWidget>
                                       ],
                                     ),
                                     borderRadius: const BorderRadius.vertical(
-                                      top: Radius.circular(10),
+                                      top: Radius.circular(5),
                                     ),
                                   ),
                                   child: Row(

@@ -98,14 +98,14 @@ class _QuickTabButton extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(6),
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 180),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
           decoration: BoxDecoration(
             color: isSelected ? accentColor : Colors.white,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(6),
             border: Border.all(
               color: isSelected ? accentColor : AppTheme.slate200,
               width: isSelected ? 1.2 : 1,
@@ -295,10 +295,10 @@ class StudentKepesantrenanPanel extends StatelessWidget {
                       gradient: const LinearGradient(
                         colors: [AppTheme.emerald600, AppTheme.emerald500],
                       ),
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(5),
                     ),
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(5),
                       child: student.photoUrl != null
                           ? Image.network(
                               student.photoUrl!,
@@ -552,7 +552,7 @@ class StudentPendidikanPanel extends StatelessWidget {
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: AppTheme.emerald50,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(5),
                       border: Border.all(color: AppTheme.emerald100),
                     ),
                     child: Column(
@@ -612,7 +612,7 @@ class StudentPendidikanPanel extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: AppTheme.slate50,
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(5),
                         border: Border.all(color: AppTheme.slate200),
                       ),
                       child: Row(
@@ -686,7 +686,7 @@ class StudentPendidikanPanel extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: AppTheme.slate50,
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(5),
                         border: Border.all(color: AppTheme.slate200),
                       ),
                       child: Row(
@@ -753,7 +753,7 @@ class StudentPendidikanPanel extends StatelessWidget {
                         foregroundColor: AppTheme.teal600,
                         side: const BorderSide(color: AppTheme.teal600),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(5),
                         ),
                         padding: const EdgeInsets.symmetric(vertical: 11),
                       ),
@@ -1000,7 +1000,7 @@ class _StudentPresensiPanelState extends State<StudentPresensiPanel> {
                     padding: const EdgeInsets.all(11),
                     decoration: BoxDecoration(
                       color: AppTheme.slate50,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(5),
                       border: Border.all(color: AppTheme.slate200),
                     ),
                     child: Column(
@@ -1102,7 +1102,7 @@ class _PresenceCountBox extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(5),
         border: Border.all(color: color.withValues(alpha: 0.2)),
       ),
       child: Column(
@@ -1145,14 +1145,14 @@ class _PresenceFilterChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: selected ? AppTheme.teal600 : Colors.white,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(6),
       child: InkWell(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(6),
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(6),
             border: Border.all(
               color: selected ? AppTheme.teal600 : AppTheme.slate200,
             ),
@@ -1250,7 +1250,7 @@ class StudentKeuanganPanel extends StatelessWidget {
                       end: Alignment.bottomRight,
                       colors: [AppTheme.emerald800, AppTheme.emerald600],
                     ),
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(5),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1415,7 +1415,7 @@ class StudentKeuanganPanel extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: AppTheme.slate50,
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(5),
                             border: Border.all(color: AppTheme.slate200),
                           ),
                           child: Row(
@@ -1502,7 +1502,7 @@ class StudentKeuanganPanel extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: AppTheme.slate50,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(5),
                       border: Border.all(color: AppTheme.slate200),
                     ),
                     child: Row(
@@ -1653,7 +1653,7 @@ class StudentKamtibPanel extends StatelessWidget {
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
                       color: AppTheme.slate50,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(5),
                       border: Border.all(color: AppTheme.slate200),
                     ),
                     child: Column(
@@ -1726,7 +1726,7 @@ class StudentKamtibPanel extends StatelessWidget {
                     foregroundColor: AppTheme.teal600,
                     side: const BorderSide(color: AppTheme.teal600),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(5),
                     ),
                     padding: const EdgeInsets.symmetric(vertical: 10),
                   ),
@@ -1769,7 +1769,7 @@ class StudentKamtibPanel extends StatelessWidget {
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
                       color: AppTheme.slate50,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(5),
                       border: Border.all(color: AppTheme.slate200),
                     ),
                     child: Column(
@@ -1850,7 +1850,7 @@ class StudentKamtibPanel extends StatelessWidget {
                     foregroundColor: AppTheme.rose500,
                     side: const BorderSide(color: AppTheme.rose500),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(5),
                     ),
                     padding: const EdgeInsets.symmetric(vertical: 10),
                   ),
@@ -1876,7 +1876,7 @@ class _SectionCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.slate200),
         boxShadow: [
           BoxShadow(
@@ -1983,7 +1983,7 @@ class _StatusBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
         label,
@@ -2035,9 +2035,9 @@ class _FinanceShortcutButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: color.withValues(alpha: 0.08),
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(5),
       child: InkWell(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(5),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 6),
@@ -2087,7 +2087,7 @@ class _StatSummaryCard extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.slate200),
       ),
       child: Column(

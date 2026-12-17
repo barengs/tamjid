@@ -1,0 +1,251 @@
+{
+  "metadata": {
+    "id": "doa-sehari-hari",
+    "title": "Doa Sehari-hari",
+    "arabic_title": "الْأَدْعِيَةُ الْيَوْمِيَّةُ",
+    "subtitle": "Kumpulan doa harian dari bangun tidur, makan, aktivitas rumah, masjid, menuntut ilmu, hingga safar.",
+    "sirrun_najah_note": ""
+  },
+  "categories": [
+    {
+      "id": "tidur-dan-bangun",
+      "number": 1,
+      "title": "Tidur & Bangun Tidur",
+      "arabic_title": "أَدْعِيَةُ النَّوْمِ وَالِاسْتِيقَاظِ",
+      "description": "Doa yang diamalkan sebelum memejamkan mata, saat mimpi buruk/gelisah, dan ketika bangun tidur.",
+      "items": [
+        {
+          "id": "doa-sebelum-tidur",
+          "number": 1,
+          "title": "Doa Sebelum Tidur",
+          "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+          "latin": "Bismikallaahumma amuutu wa ahyaa.",
+          "translation": "Dengan nama-Mu ya Allah, aku mati (tidur) dan aku hidup (bangun kembali).",
+          "source": "HR. Al-Bukhari (no. 6324)",
+          "repeat": 1,
+          "recommended_time": "Saat berbaring miring ke kanan menjelang tidur",
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "doa-bangun-tidur",
+          "number": 2,
+          "title": "Doa Bangun Tidur",
+          "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+          "latin": "Alhamdulillaahilladzii ahyaanaa ba'da maa amaatanaa wa ilaihin-nusyuur.",
+          "translation": "Segala puji bagi Allah yang telah menghidupkan kami kembali setelah mematikan (menidurkan) kami, dan hanya kepada-Nya tempat kembali.",
+          "source": "HR. Al-Bukhari (no. 6312)",
+          "repeat": 1,
+          "recommended_time": "Ketika baru terbangun dari tidur",
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "doa-mimpi-buruk",
+          "number": 3,
+          "title": "Doa Saat Terbangun Kaget / Mimpi Buruk",
+          "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَعِقَابِهِ وَشَرِّ عِبَادِهِ وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ",
+          "latin": "A'uudzu bikalimaatillaahit-taammaati min ghadhabihi wa 'iqaabihi wa syarri 'ibaadihi wa min hamazaatisy-syayaathiini wa ay-yahdhuruun.",
+          "translation": "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari murka dan siksa-Nya, dari kejahatan hamba-hamba-Nya, serta dari bisikan-bisikan setan dan kedatangan mereka kepadaku.",
+          "source": "HR. Abu Dawud (no. 3893) & At-Tirmidzi (no. 3528)",
+          "repeat": 1,
+          "recommended_time": "Saat merasa takut atau terbangun di malam hari",
+          "from_sirrun_najah": false
+        }
+      ]
+    },
+    {
+      "id": "makan-minum-pakaian",
+      "number": 2,
+      "title": "Makan, Minum & Berpakaian",
+      "arabic_title": "أَدْعِيَةُ الطَّعَامِ وَاللِّبَاسِ",
+      "description": "Doa sebelum dan sesudah menyantap makanan agar penuh keberkahan serta adab berpakaian.",
+      "items": [
+        {
+          "id": "doa-sebelum-makan",
+          "number": 4,
+          "title": "Doa Sebelum Makan",
+          "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ، بِسْمِ اللَّهِ",
+          "latin": "Allaahumma baarik lanaa fiimaa razaqtanaa wa qinaa 'adzaaban-naar. Bismillaah.",
+          "translation": "Ya Allah, berkahilah kami dalam rezeki yang telah Engkau berikan kepada kami dan peliharalah kami dari siksa api neraka. Dengan menyebut nama Allah.",
+          "source": "HR. Ibnu as-Sunni (no. 459) & Al-Bukhari/Muslim (Basmalah)",
+          "repeat": 1,
+          "recommended_time": "Sebelum makan atau minum",
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "doa-lupa-baca-sebelum-makan",
+          "number": 5,
+          "title": "Doa Jika Lupa Membaca Basmalah Sebelum Makan",
+          "arabic": "بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
+          "latin": "Bismillaahi fii awwalihi wa aakhirihi.",
+          "translation": "Dengan nama Allah pada awal dan akhirnya.",
+          "source": "HR. Abu Dawud (no. 3767) & At-Tirmidzi (no. 1858)",
+          "repeat": 1,
+          "recommended_time": "Saat teringat di tengah-tengah makan",
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "doa-sesudah-makan",
+          "number": 6,
+          "title": "Doa Sesudah Makan",
+          "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ",
+          "latin": "Alhamdulillaahilladzii ath-'amanaa wa saqaanaa wa ja'alanaa muslimiin.",
+          "translation": "Segala puji bagi Allah yang telah memberi kami makan dan minum serta menjadikan kami termasuk orang-orang muslim.",
+          "source": "HR. Abu Dawud (no. 3850) & At-Tirmidzi (no. 3457)",
+          "repeat": 1,
+          "recommended_time": "Setelah selesai makan dan minum",
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "doa-memakai-pakaian",
+          "number": 7,
+          "title": "Doa Memakai Pakaian",
+          "arabic": "الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَٰذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+          "latin": "Alhamdulillaahilladzii kasaanii haadzats-tsauba wa razaqaniihi min ghairi haulin minnii wa laa quwwah.",
+          "translation": "Segala puji bagi Allah yang telah memakaikan pakaian ini kepadaku dan mengaruniakannya tanpa daya dan kekuatan dariku.",
+          "source": "HR. Abu Dawud (no. 4023) & At-Tirmidzi (no. 3458)",
+          "repeat": 1,
+          "recommended_time": "Saat mengenakan pakaian sehari-hari atau pakaian baru",
+          "from_sirrun_najah": false
+        }
+      ]
+    },
+    {
+      "id": "rumah-kamar-mandi-masjid",
+      "number": 3,
+      "title": "Rumah, Kamar Mandi & Masjid",
+      "arabic_title": "أَدْعِيَةُ الْبَيْتِ وَالْخَلَاءِ وَالْمَسْجِدِ",
+      "description": "Doa keluar masuk rumah, kamar mandi, bercermin, serta menuju dan memasuki masjid.",
+      "items": [
+        {
+          "id": "doa-masuk-kamar-mandi",
+          "number": 8,
+          "title": "Doa Masuk Kamar Mandi / WC",
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+          "latin": "Allaahumma innii a'uudzu bika minal-khubutsi wal-khabaa-its.",
+          "translation": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari godaan setan laki-laki dan setan perempuan.",
+          "source": "HR. Al-Bukhari (no. 142) & Muslim (no. 375)",
+          "repeat": 1,
+          "recommended_time": "Sebelum melangkahkan kaki kiri masuk kamar mandi",
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "doa-keluar-kamar-mandi",
+          "number": 9,
+          "title": "Doa Keluar Kamar Mandi / WC",
+          "arabic": "غُفْرَانَكَ الْحَمْدُ لِلَّهِ الَّذِي أَذْهَبَ عَنِّي الْأَذَىٰ وَعَافَانِي",
+          "latin": "Ghufraanaka. Alhamdulillaahilladzii adzhaba 'annil-adzaa wa 'aafaanii.",
+          "translation": "Aku memohon ampunan-Mu. Segala puji bagi Allah yang telah menghilangkan kotoran (penyakit) dariku dan menyehatkanku.",
+          "source": "HR. Abu Dawud (no. 30) & Ibnu Majah (no. 301)",
+          "repeat": 1,
+          "recommended_time": "Setelah melangkahkan kaki kanan keluar kamar mandi",
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "doa-keluar-rumah",
+          "number": 10,
+          "title": "Doa Keluar Rumah",
+          "arabic": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+          "latin": "Bismillaahi tawakkaltu 'alallaah, laa haula wa laa quwwata illaa billaah.",
+          "translation": "Dengan nama Allah, aku bertawakal kepada Allah; tiada daya dan kekuatan kecuali dengan pertolongan Allah.",
+          "source": "HR. Abu Dawud (no. 5095) & At-Tirmidzi (no. 3426)",
+          "repeat": 1,
+          "recommended_time": "Saat melangkah keluar rumah",
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "doa-masuk-rumah",
+          "number": 11,
+          "title": "Doa Masuk Rumah",
+          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلَجِ وَخَيْرَ الْمَخْرَجِ، بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا",
+          "latin": "Allaahumma innii as-aluka khairal-maulaji wa khairal-makhraj, bismillaahi walajnaa wa bismillaahi kharajnaa wa 'alallaahi rabbinaa tawakkalnaa.",
+          "translation": "Ya Allah, aku memohon kepada-Mu sebaik-baik tempat masuk dan sebaik-baik tempat keluar. Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Allah Tuhan kami, kami bertawakal.",
+          "source": "HR. Abu Dawud (no. 5096)",
+          "repeat": 1,
+          "recommended_time": "Saat memasuki rumah disertai mengucap salam",
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "doa-masuk-masjid",
+          "number": 12,
+          "title": "Doa Masuk Masjid",
+          "arabic": "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+          "latin": "Allaahummaf-tah lii abwaaba rahmatik.",
+          "translation": "Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu.",
+          "source": "HR. Muslim (no. 713)",
+          "repeat": 1,
+          "recommended_time": "Ketika melangkahkan kaki kanan masuk masjid",
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "doa-keluar-masjid",
+          "number": 13,
+          "title": "Doa Keluar Masjid",
+          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+          "latin": "Allaahumma innii as-aluka min fadhlik.",
+          "translation": "Ya Allah, sesungguhnya aku memohon kepada-Mu sebagian dari karunia-Mu.",
+          "source": "HR. Muslim (no. 713)",
+          "repeat": 1,
+          "recommended_time": "Ketika melangkahkan kaki kiri keluar masjid",
+          "from_sirrun_najah": false
+        }
+      ]
+    },
+    {
+      "id": "belajar-safar-kebaikan",
+      "number": 4,
+      "title": "Belajar, Safar & Kebaikan Dunia Akhirat",
+      "arabic_title": "طَلَبُ الْعِلْمِ وَالسَّفَرُ",
+      "description": "Doa sebelum belajar/bekerja, doa naik kendaraan dan safar, serta doa sapu jagad kebaikan dunia akhirat.",
+      "items": [
+        {
+          "id": "doa-sebelum-belajar",
+          "number": 14,
+          "title": "Doa Sebelum Belajar & Memohon Ilmu Bermanfaat",
+          "arabic": "رَبِّ زِدْنِي عِلْمًا، وَارْزُقْنِي فَهْمًا وَأَلْحِقْنِي بِالصَّالِحِينَ",
+          "latin": "Rabbi zidnii 'ilman, warzuqnii fahman, wa alhiqnii bish-shaalihiin.",
+          "translation": "Ya Tuhanku, tambahkanlah ilmu kepadaku, berilah aku rezeki pemahaman yang baik, dan kumpulkanlah aku bersama orang-orang yang saleh.",
+          "source": "QS. Thaha: 114 & Ash-Syu'ara: 83 (Amalan Pesantren)",
+          "repeat": 1,
+          "recommended_time": "Sebelum memulai belajar, mengaji, atau bekerja",
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "doa-naik-kendaraan",
+          "number": 15,
+          "title": "Doa Naik Kendaraan / Safar",
+          "arabic": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ",
+          "latin": "Subhaanalladzii sakh-khara lanaa haadzaa wa maa kunnaa lahu muqriniin, wa innaa ilaa rabbinaa lamunqalibuun.",
+          "translation": "Maha Suci Dzat yang telah menundukkan kendaraan ini bagi kami, padahal kami sebelumnya tidak mampu menguasainya. Dan sesungguhnya kami akan kembali kepada Tuhan kami.",
+          "source": "QS. Az-Zukhruf: 13–14 & HR. Muslim (no. 1342)",
+          "repeat": 1,
+          "recommended_time": "Saat memulai perjalanan dengan kendaraan",
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "doa-sapu-jagad",
+          "number": 16,
+          "title": "Doa Kebaikan Dunia & Akhirat (Sapu Jagad)",
+          "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+          "latin": "Rabbanaa aatinaa fid-dunyaa hasanatan wa fil-aakhirati hasanatan wa qinaa 'adzaaban-naar.",
+          "translation": "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari azab neraka.",
+          "source": "QS. Al-Baqarah: 201 (Tercantum pula di Sirrun Najah Hal. 97)",
+          "repeat": 1,
+          "recommended_time": "Setiap berdoa di segala keadaan",
+          "from_sirrun_najah": true
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "number": 1,
+      "title": "Awali Aktivitas dengan Basmalah",
+      "description": "Setiap perbuatan baik yang tidak diawali dengan Bismillahirrahmanirrahim akan terputus keberkahannya."
+    },
+    {
+      "number": 2,
+      "title": "Biasakan Berdoa Bersama Anak",
+      "description": "Membaca doa sehari-hari dengan suara lembut di depan anak membantu menanamkan kebiasaan dzikir dan tawakal sejak dini."
+    }
+  ]
+}

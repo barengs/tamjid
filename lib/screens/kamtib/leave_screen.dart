@@ -46,7 +46,7 @@ class _LeaveScreenState extends State<LeaveScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(6)),
       ),
       builder: (ctx) => _CreateLeaveBottomSheet(
         student: student,
@@ -174,7 +174,7 @@ class _LeaveScreenState extends State<LeaveScreen> {
       padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.slate200),
       ),
       child: Column(
@@ -243,7 +243,7 @@ class _LeaveScreenState extends State<LeaveScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.slate200),
       ),
       child: Column(
@@ -265,7 +265,7 @@ class _LeaveScreenState extends State<LeaveScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: statusColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(6),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -393,7 +393,7 @@ class _SummaryBox extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.slate200),
       ),
       child: Column(
@@ -577,7 +577,7 @@ class _CreateLeaveBottomSheetState extends State<_CreateLeaveBottomSheet> {
                     filled: true,
                     fillColor: AppTheme.slate50,
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(5),
                       borderSide: const BorderSide(color: AppTheme.slate200),
                     ),
                   ),
@@ -607,7 +607,7 @@ class _CreateLeaveBottomSheetState extends State<_CreateLeaveBottomSheet> {
                       horizontal: 14, vertical: 14),
                   decoration: BoxDecoration(
                     color: AppTheme.slate50,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(5),
                     border: Border.all(color: AppTheme.slate200),
                   ),
                   child: Row(
@@ -646,7 +646,7 @@ class _CreateLeaveBottomSheetState extends State<_CreateLeaveBottomSheet> {
                   filled: true,
                   fillColor: AppTheme.slate50,
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(5),
                     borderSide: const BorderSide(color: AppTheme.slate200),
                   ),
                 ),
@@ -672,7 +672,7 @@ class _CreateLeaveBottomSheetState extends State<_CreateLeaveBottomSheet> {
                   filled: true,
                   fillColor: AppTheme.slate50,
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(5),
                     borderSide: const BorderSide(color: AppTheme.slate200),
                   ),
                 ),
@@ -696,7 +696,7 @@ class _CreateLeaveBottomSheetState extends State<_CreateLeaveBottomSheet> {
                   filled: true,
                   fillColor: AppTheme.slate50,
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(5),
                     borderSide: const BorderSide(color: AppTheme.slate200),
                   ),
                 ),
@@ -711,7 +711,7 @@ class _CreateLeaveBottomSheetState extends State<_CreateLeaveBottomSheet> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppTheme.emerald600,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(6),
                     ),
                   ),
                   onPressed: kp.isSubmittingLeave ? null : _submit,

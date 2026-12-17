@@ -152,7 +152,7 @@ class _FinanceSummaryScreenState extends State<FinanceSummaryScreen> {
                             ),
                             decoration: BoxDecoration(
                               color: Colors.white,
-                              borderRadius: BorderRadius.circular(10),
+                              borderRadius: BorderRadius.circular(5),
                               border: Border.all(
                                 color: AppTheme.slate200,
                                 width: 0.8,
@@ -174,7 +174,7 @@ class _FinanceSummaryScreenState extends State<FinanceSummaryScreen> {
                                       padding: const EdgeInsets.all(6),
                                       decoration: BoxDecoration(
                                         color: AppTheme.emerald50,
-                                        borderRadius: BorderRadius.circular(8),
+                                        borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: const Icon(
                                         Icons.account_balance_wallet_rounded,
@@ -389,12 +389,12 @@ class _FinanceSummaryScreenState extends State<FinanceSummaryScreen> {
     return Expanded(
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(6),
             border: Border.all(color: AppTheme.slate200),
             boxShadow: [
               BoxShadow(
@@ -444,7 +444,7 @@ class _FinanceSummaryScreenState extends State<FinanceSummaryScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: const Color(0xFFFFFBEB), // Amber 50
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: const Color(0xFFFDE68A)), // Amber 200
       ),
       child: Row(
@@ -519,7 +519,7 @@ class _FinanceSummaryScreenState extends State<FinanceSummaryScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.slate200),
       ),
       child: Row(
@@ -565,7 +565,7 @@ class _FinanceSummaryScreenState extends State<FinanceSummaryScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
               color: AppTheme.slate100,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(5),
             ),
             child: const Text(
               'Otomatis Tier',
@@ -638,7 +638,7 @@ class _FinanceSummaryScreenState extends State<FinanceSummaryScreen> {
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(6),
               border: Border.all(color: AppTheme.slate200),
             ),
             child: Column(
@@ -670,7 +670,7 @@ class _FinanceSummaryScreenState extends State<FinanceSummaryScreen> {
           Container(
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(6),
               border: Border.all(color: AppTheme.slate200),
             ),
             child: ListView.separated(

@@ -80,7 +80,7 @@ class PushNotificationService {
         _notifications.add(
           AppNotification(
             id: 'notif_welcome',
-            title: 'Selamat Datang di Tamjid Wali',
+            title: 'Selamat Datang di E-Panyeppen',
             body:
                 'Pantau perkembangan pendidikan, kedisiplinan, dan keuangan santri Anda secara mudah dan transparan.',
             type: 'general',
@@ -96,7 +96,7 @@ class PushNotificationService {
         _notifications.add(
           AppNotification(
             id: 'notif_welcome',
-            title: 'Selamat Datang di Tamjid Wali',
+            title: 'Selamat Datang di E-Panyeppen',
             body:
                 'Pantau perkembangan pendidikan, kedisiplinan, dan keuangan santri Anda secara mudah dan transparan.',
             type: 'general',
@@ -118,7 +118,7 @@ class PushNotificationService {
         data: {
           'token': _fcmToken,
           'device_type': deviceType,
-          'device_name': 'Tamjid Mobile App',
+          'device_name': 'E-Panyeppen Mobile App',
         },
       );
       debugPrint('FCM token synchronized with backend for user session.');

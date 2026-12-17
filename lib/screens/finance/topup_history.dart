@@ -148,7 +148,7 @@ class _TopUpHistoryScreenState extends State<TopUpHistoryScreen> {
       padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.slate200),
       ),
       child: Column(
@@ -209,7 +209,7 @@ class _TopUpHistoryScreenState extends State<TopUpHistoryScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.slate200),
       ),
       child: Column(
@@ -237,7 +237,7 @@ class _TopUpHistoryScreenState extends State<TopUpHistoryScreen> {
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: badgeColor.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(6),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -314,7 +314,7 @@ class _TopUpHistoryScreenState extends State<TopUpHistoryScreen> {
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 color: AppTheme.slate50,
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(4),
               ),
               child: Text(
                 'Catatan: ${item.notes}',
@@ -360,7 +360,7 @@ class _FilterChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
         decoration: BoxDecoration(
           color: selected ? AppTheme.emerald600 : Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(6),
           border: Border.all(
             color: selected ? AppTheme.emerald600 : AppTheme.slate200,
           ),

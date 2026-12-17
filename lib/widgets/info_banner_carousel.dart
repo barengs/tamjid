@@ -53,7 +53,7 @@ class _InfoBannerCarouselState extends State<InfoBannerCarousel> {
       gradientColors: [AppTheme.emerald800, AppTheme.emerald600],
       icon: Icons.account_balance_wallet_rounded,
       fullContent:
-          'Wali santri dapat memantau saldo rekening santri, mutasi keluar-masuk, rincian tagihan, serta melakukan pengisian dana (top-up) langsung melalui aplikasi Tamjid Wali.',
+          'Wali santri dapat memantau saldo rekening santri, mutasi keluar-masuk, rincian tagihan, serta melakukan pengisian dana (top-up) langsung melalui aplikasi E-Panyeppen.',
     ),
     _InfoItem(
       title: 'Perizinan Kepulangan & Keluar Pesantren',
@@ -228,7 +228,7 @@ class _InfoBannerCarouselState extends State<InfoBannerCarousel> {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(6)),
       ),
       builder: (ctx) {
         return SafeArea(
@@ -258,7 +258,7 @@ class _InfoBannerCarouselState extends State<InfoBannerCarousel> {
                       ),
                       decoration: BoxDecoration(
                         color: item.gradientColors.first.withValues(alpha: 0.12),
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
                         item.tag,
@@ -291,7 +291,7 @@ class _InfoBannerCarouselState extends State<InfoBannerCarousel> {
                 if (item.imageUrl != null) ...[
                   const SizedBox(height: 12),
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(6),
                     child: Image.network(
                       item.imageUrl!,
                       height: 160,
@@ -326,7 +326,7 @@ class _InfoBannerCarouselState extends State<InfoBannerCarousel> {
                       elevation: 0,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(5),
                       ),
                     ),
                     child: const Text(
@@ -430,14 +430,14 @@ class _InfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: Colors.transparent,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(6),
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(6),
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.all(15),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(6),
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
@@ -467,7 +467,7 @@ class _InfoCard extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             item.tag,
@@ -543,7 +543,7 @@ class _InfoCard extends StatelessWidget {
               const SizedBox(width: 12),
               if (item.imageUrl != null)
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(6),
                   child: Image.network(
                     item.imageUrl!,
                     width: 78,
@@ -576,7 +576,7 @@ class _FallbackIconBadge extends StatelessWidget {
       height: 64,
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(
           color: Colors.white.withValues(alpha: 0.25),
         ),

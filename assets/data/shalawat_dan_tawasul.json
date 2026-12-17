@@ -1,0 +1,207 @@
+{
+  "metadata": {
+    "id": "shalawat-dan-tawasul",
+    "title": "Shalawat & Tawasul",
+    "arabic_title": "الصَّلَوَاتُ وَالتَّوَسُّلُ",
+    "subtitle": "Susunan Hadhoroh / Tawasul Al-Fatihah dan kumpulan shalawat utama yang diutamakan dari Kitab Sirrun Najah Wa Salamah.",
+    "sirrun_najah_note": "Mengutamakan 5 blok Hadhoroh, Tawasul Awrad, dan 6 Shalawat dari Sirrun Najah Wa Salamah"
+  },
+  "categories": [
+    {
+      "id": "tawasul-hadhoroh-sn",
+      "number": 1,
+      "title": "Hadhoroh & Tawasul (Sirrun Najah)",
+      "arabic_title": "الْحَضْرَةُ وَالتَّوَسُّلُ",
+      "description": "Susunan hadhoroh Al-Fatihah kepada Nabi Muhammad SAW, para imam, wali songo, masyayikh Haramain, masyayikh pesantren Nusantara, dan kedua orang tua.",
+      "items": [
+        {
+          "id": "sn-hadhoroh-1",
+          "number": 1,
+          "title": "Hadhoroh 1: Nabi Muhammad SAW, Nabi Khidlir AS, Para Nabi, Malaikat & Hamba Shalih",
+          "arabic": "إِلَى حَضْرَةِ النَّبِيِّ الْمُصْطَفَى سَيِّدِنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ ، وَإِلَى حَضْرَةِ نَبِيِّ اللَّهِ خَضِرَ عَلَيْهِ السَّلَامُ. وَآلِ كُلٍّ وَأَصْحَابِ كُلٍّ وَإِخْوَانِ كُلٍّ مِنَ الْأَنْبِيَاءِ وَالْمُرْسَلِينَ وَالْمَلَائِكَةِ الْمُقَرَّبِينَ وَحَمَلَةِ الْعَرْشِ الْعَظِيمِ وَجَمِيعِ عِبَادِ اللَّهِ الصَّالِحِينَ أَيْنَمَا كَانُوا. الفاتحة",
+          "latin": "Ilaa hadhratin-nabiyyil-mushthafaa sayyidinaa Muhammadin shallallaahu 'alaihi wa 'alaa aalihi wa shahbihi wa sallam, wa ilaa hadhrati nabiyyillaahi Khadhira 'alaihis-salaam, wa aali kullin wa ash-haabi kullin wa ikhwaani kullin minal-anbiyaa-i wal-mursaliina wal-malaa-ikatil-muqarrabiin... Al-Faatihah.",
+          "translation": "Kepada hadirat Nabi yang terpilih Baginda kita Muhammad SAW beserta keluarga dan sahabatnya, serta kepada hadirat Nabi Allah Khidlir AS, keluarga, sahabat, dan saudara-saudara beliau sekalian dari kalangan para nabi, rasul, malaikat muqarrabin, pemikul Arsy yang agung, dan seluruh hamba Allah yang shalih di mana pun berada. Al-Fatihah.",
+          "source": "Sirrun Najah Wa Salamah • Tawasul/Hadhoroh (Hal. 5–10)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "sn-hadhoroh-2",
+          "number": 2,
+          "title": "Hadhoroh 2: Para Imam Mujtahidin, Ulama, Auliya', dan Wali Songo",
+          "arabic": "إِلَى أَرْوَاحِ سَادَتِي الْإِمَامِ مُحَمَّدِ ابْنِ إِدْرِيسَ الشَّافِعِيِّ وَالْإِمَامِ مُحْيِ الدِّينِ أَبِي زَكَرِيَّا يَحْيَى ابْنِ شَرَفِ النَّوَوِيِّ وَالْإِمَامِ عَبْدِ الْكَرِيمِ ابْنِ مُحَمَّدٍ عَبْدِ الْقَاسِمِ الرَّافِعِيِّ وَسَائِرِ الْأَئِمَّةِ الْمُجْتَهِدِينَ : الْإِمَامِ نُعْمَانَ أَبُو حَنِيفَةَ وَالْإِمَامِ مَالِكِ ابْنِ أَنَسٍ وَأَحْمَدَ ابْنِ حَنْبَلٍ رَضِيَ اللَّهُ عَنْهُمْ وَجَمِيعِ الْعُلَمَاءِ الْعَامِلِينَ مِنَ الْمُفَسِّرِينَ وَالْمُحَدِّثِينَ وَالْفُقَهَاءِ وَالصُّوفِيِّينَ وَالْأُصُولِيِّينَ وَمِنْهُمُ الشَّيْخُ عَبْدُ الْقَادِرِ الْجِيْلَانِي وَالْإِمَامُ أَبُو الْحَسَنِ الْأَشْعَرِي وَالْإِمَامُ أَبُو مَنْصُورٍ الْمَاتُورِدِي وَالْإِمَامُ أَبُو الْبَرَكَاتِ الدَّيْرَبِي وَالْإِمَامُ أَبُو الْحَسَنِ الشَّاذِلِي رَضِيَ اللَّهُ عَنْهُمْ ، ثُمَّ الْأَوْلِيَاءِ التِّسْعَةِ الَّذِينَ بَلَّغُوا الدَّعْوَةَ الْإِسْلَامِيَّةَ فِي نُوسَنْتَارَا وَغَوْثِ هَذَا الزَّمَانِ وَجَمِيعِ الشُّهَدَاءِ وَالْعُلَمَاءِ وَالصَّالِحِينَ وَالْمُجَاهِدِينَ لِأَجْلِ الْإِسْلَامِ وَالْمُسْلِمِينَ فِي كُلِّ وَقْتٍ وَحِينٍ وَفِي كُلِّ مَكَانٍ إِلَى يَوْمِ الدِّينِ رَحْمَةُ اللَّهِ عَلَيْهِمْ. الفاتحة",
+          "latin": "Ilaa arwaahi saadatil-imaami Muhammadibni Idriisasy-Syaafi'iyyi, wal-imaami Muhyid-diini Abii Zakariyyaa Yahyaabni Syarafin-Nawawiyyi, wal-imaami 'Abdil-Kariimibni Muhammadinir-Raafi'iyyi, wa saa-iril a-immatil-mujtahidiin... tsumma al-auliyaa-it-tis'ati (Wali Songo) fii Nuusantaraa... Al-Faatihah.",
+          "translation": "Kepada arwah Imam Syafi'i, Imam Nawawi, Imam Rafi'i, seluruh Imam Mujtahidin (Imam Abu Hanifah, Imam Malik, Imam Ahmad bin Hanbal), seluruh ulama amilin, Syaikh Abdul Qadir al-Jailani, Imam Abul Hasan al-Asy'ari, Imam Abu Manshur al-Maturidi, Imam Abul Barakat ad-Dairabi, Imam Abul Hasan asy-Syadzili, kemudian Wali Songo penyebar dakwah Islam di Nusantara, Ghauts zaman ini, serta seluruh syuhada, ulama, shalihin, dan mujahidin demi Islam dan kaum muslimin hingga hari kiamat. Al-Fatihah.",
+          "source": "Sirrun Najah Wa Salamah • Tawasul/Hadhoroh (Hal. 5–10)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "sn-hadhoroh-3",
+          "number": 3,
+          "title": "Hadhoroh 3: Masyayikh Haramain, Ahlul Ma'la, Baqi', Badr, & Uhud",
+          "arabic": "الْفَاتِحَةُ إِلَى أَرْوَاحِ مَشَايِخِ الْحَرَمَيْنِ الشَّرِيفَيْنِ مِنْ أَوَّلِهِمْ إِلَى يَوْمِنَا هَذَا وَمِنْهُمُ السَّيِّدُ مُحَمَّدٌ أَمِينْ كُتْبِي وَالسَّيِّدُ عَلَوِي بِنْ عَبَّاسٍ الْمَالِكِي وَالشَّيْخُ حَسَنْ سَعِيدْ الْيَمَانِي الْمَكِّي وَالشَّيْخُ يٰس عِيسَى الْفَادَانِي وَالشَّيْخُ حَسَنْ الْمَشَاطُ وَالسَّيِّدُ مُحَمَّدْ عَلَوِي الْمَالِكِي وَالشَّيْخُ إِسْمَاعِيل عُثْمَان الزَّيْنِ الْيَمَانِي الْمَكِّي وَالسَّيِّدُ عَبَّاسٍ الْمَالِكِي وَجَمِيعِ أَهْلِ شُبَيْكَةَ وَأَهْلِ مَعْلَى خَاصَّةً السَّيِّدَةَ خَدِيجَةَ الْكُبْرَى بِنْتِ خُوَيْلِدْ وَجَمِيعِ أَهْلِ الْبَقِيعِ وَأَهْلِ الْبَدْرِ وَأَهْلِ الْأُحُدِ وَجَمِيعِ آلِ وَأَصْحَابِ رَسُولِ اللَّهِ أَجْمَعِينَ خُصُوصًا عُلَمَاءَهُمْ وَشُهَدَاءَهُمْ نَفَعَنَا اللَّهُ بِهِمْ وَبِعُلُومِهِمْ وَبِجُهُودِهِمْ . الفاتحة",
+          "latin": "Al-Faatihatu ilaa arwaahi masyaayikhil-Haramainisy-Syariifaini min awwalihim ilaa yauminaa haadzaa, wa minhumus-sayyid Muhammad Amiin Kutbii, was-sayyid 'Alawii bin 'Abbaas al-Maalikii, wasy-syaikh Yaasiin 'Iisaa al-Faadaanii, wasy-syaikh Ismaa'iil 'Utsmaan az-Zain al-Yamaanii al-Makkii... Al-Faatihah.",
+          "translation": "Al-Fatihah kepada arwah para masyayikh Haramain (Makkah dan Madinah) termasuk Sayyid Muhammad Amin Kutbi, Sayyid Alawi bin Abbas al-Maliki, Syaikh Hasan Sa'id al-Yamani al-Makki, Syaikh Yasin Isa al-Fadani, Syaikh Hasan al-Masysyath, Sayyid Muhammad Alawi al-Maliki, Syaikh Ismail Utsman az-Zain al-Yamani al-Makki, Sayyid Abbas al-Maliki, seluruh ahli Syubaikah, ahli Ma'la khususnya Sayyidah Khadijah al-Kubra binti Khuwailid, ahli Baqi', ahli Badr, ahli Uhud, serta seluruh keluarga dan sahabat Rasulullah SAW. Al-Fatihah.",
+          "source": "Sirrun Najah Wa Salamah • Tawasul/Hadhoroh (Hal. 5–10)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "sn-hadhoroh-4",
+          "number": 4,
+          "title": "Hadhoroh 4: Masyayikh Nusantara (Bangkalan, Sidogiri, Pasuruan, Sumenep, Lirboyo, Bettet, Tarim)",
+          "arabic": "إِلَى حَضْرَةِ أَرْوَاحِ الْمَشَايِخِ كِيَاهِي نَوَوِي بِنْ عُمَرَ الْبَنْتَانِي وَكِيَاهِي مُحَمَّدْ خَلِيلْ بِنْ عَبْدِ اللَّطِيفِ الْبَغْكَالَانِي وَجَمِيعِ مَشَايِخِ سِيدَاقِيرِي خُصُوصًا كِيَاهِي نَوَوِي بِنْ نُورْ حَسَنْ سِيدَاقِيرِي وَكِيَاهِي نُورْ حَسَنْ بِنْ نَوَوِي سِيدَاقِيرِي وَكِيَاهِي مُحَمَّدْ خَلِيلْ بِنْ نَوَوِي سِيدَاقِيرِي وَكِيَاهِي سِرَاجُ الْمِلَّةِ بِنْ نَوَوِي سِيدَاقِيرِي وَكِيَاهِي أَحْمَدْ سَعْدُ اللَّهِ بِنْ نَوَوِي سِيدَاقِيرِي وَكِيَاهِي حَسَنِي بِنْ نَوَوِي سِيدَاقِيرِي وَأَخَوَاتِهِمْ وَكِيَاهِي عَبْدِ الْحَمِيدْ كبون ساري فَاسُورُوَانْ وَكِيَاهِي أَشْمُونِي تَرَاتِي سُومَنَّفْ وَكِيَاهِي مَحْرُوسْ عَلِي لِيرْبُويُو كَدِيرِي وَكِيَاهِي حِفْنِي سِرَاجُ الدِّينِ مِفْتَاحُ الْعُلُومِ بَطِيتْ بَمِيكَاسَنْ وَالشَّيْخِ عَبْدِ الْمَجِيدِ الْمَدِينِي وَالْحَبِيبِ هُود سُومَنَّفْ وَالْحَبِيبِ عُمَرْ بِنْ حَفِيظْ تَرِيمْ حَضْرَمَوْتْ وَجَمِيعِ مَنْ أَجَازَنَا بِالْأَحْزَابِ وَالْأَوْرَادِ وَالْعُلُومِ النَّافِعَاتِ رَحِمَهُمُ اللَّهُ تَعَالَى أَجْمَعِينَ. الفاتحة",
+          "latin": "Ilaa hadhrati arwaahil-masyaayikh Kiyaahii Nawawii bin 'Umar al-Bantaanii, wa Kiyaahii Muhammad Khaliil bin 'Abdil-Lathiif al-Bangkaalaanii, wa jamii'i masyaayikhi Siidaaqiirii, wa Kiyaahii 'Abdil-Hamiid Faasuuruwaan, wa Kiyaahii Asymuunii Taratii Suumannaf, wa Kiyaahii Mahruus 'Alii Liirbuuyuu, wa Kiyaahii Hifnii Siraajid-diin Miftaahul-'Uluum Batiit Bamiikaasan, wal-Habiib 'Umar bin Hafiizh Tariim... Al-Faatihah.",
+          "translation": "Kepada arwah Syaikh Nawawi al-Bantani, Syaikhona Muhammad Kholil Bangkalan, seluruh masyayikh Sidogiri (KH. Nawawi bin Nur Hasan beserta putra-putrinya: KH. Nur Hasan, KH. M. Kholil, KH. Sirajul Millah, KH. Ahmad Sa'dullah, KH. Hasani, dan saudari-saudarinya), KH. Abdul Hamid Kebonsari Pasuruan, KH. Asymuni Tarate Sumenep, KH. Mahrus Ali Lirboyo Kediri, KH. Hifni Sirajuddin Miftahul Ulum Bettet Pamekasan, Syaikh Abdul Majid al-Madini, al-Habib Hud Sumenep, al-Habib Umar bin Hafidz Tarim Hadramaut, serta seluruh guru pemberi ijazah hizib, wirid, dan ilmu bermanfaat. Al-Fatihah.",
+          "source": "Sirrun Najah Wa Salamah • Tawasul/Hadhoroh (Hal. 5–10)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "sn-hadhoroh-5",
+          "number": 5,
+          "title": "Hadhoroh 5: Kedua Orang Tua, Guru, Murid, dan Kaum Muslimin",
+          "arabic": "ثُمَّ إِلَى حَضْرَةِ رُوحَى وَالِدَيَّ (سبوت نما كدوا أوراغ توايا) ثُمَّ إِلَى أَرْوَاحِ جَمِيعِ مَشَايِخِي وَأَسَاتِذَتِي وَمُعَلِّمِي وَمُرَبِّي وَتَلَامِيذِي وَتَلَامِيذَاتِي وَمَنْ أَحَبَّنِي فِي اللَّهِ وَمَنْ أَوْصَانِي وَاسْتَوْصَانِي بِالْفَاتِحَةِ وَالدَّعَوَاتِ الْخَيْرَاتِ وَمَنْ لَهُ حَقٌّ عَلَيَّ وَعَلَيْهِمْ وَإِلَى جَمِيعِ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ. الفاتحة",
+          "latin": "Tsumma ilaa hadhrati ruuhay waalidayya (sebutkan nama kedua orang tua), tsumma ilaa arwaahi jamii'i masyaayikhii wa asaatidzatii wa mu'allimii wa murabbii wa talaamiidzii wa man ahabbanii fillaahi wa ilaa jamii'il-muslimiina wal-muslimaati al-ahyaa-i minhum wal-amwaat. Al-Faatihah.",
+          "translation": "Kemudian kepada arwah kedua orang tua (sebutkan nama kedua orang tua), seluruh guru, ustadz, pendidik, murid laki-laki dan perempuan, orang yang mencintaiku karena Allah, yang berpesan dan meminta doa kebaikan serta Al-Fatihah, dan seluruh kaum muslimin dan muslimat yang masih hidup maupun yang telah wafat. Al-Fatihah.",
+          "source": "Sirrun Najah Wa Salamah • Tawasul/Hadhoroh (Hal. 5–10)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "sn-tawasul-awrad",
+          "number": 6,
+          "title": "Hadhoroh Lengkap Awrad Jalbir Rizqi wal Amni",
+          "arabic": "إِلَى حَضْرَةِ النَّبِيِّ الْمُصْطَفَى مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ. وَآلِهِ وَأَصْحَابِهِ وَآلِ بَيْتِهِ وَإِخْوَانِهِ مِنَ الْأَنْبِيَاءِ وَالْمُرْسَلِينَ وَالْمَلَائِكَةِ الْمُقَرَّبِينَ وَحَمَلَةِ الْعَرْشِ الْعَظِيمِ وَجَمِيعِ عِبَادِ اللَّهِ الصَّالِحِينَ. خُصُوصًا الْإِمَامَ مُحَمَّدَ ابْنَ إِدْرِيسَ الشَّافِعِيَّ وَالْإِمَامَ مُحْيِ الدِّينِ أَبَا زَكَرِيَّا يَحْيَى ابْنَ شَرَفِ الدِّينِ النَّوَوِيَّ وَالْإِمَامَ عَبْدَ الْكَرِيمِ ابْنَ مُحَمَّدٍ عَبْدِ الْقَاسِمِ الرَّافِعِيَّ وَجَمِيعَ الْعُلَمَاءِ الْعَامِلِينَ وَالْمُجْتَهِدِينَ مِنَ الْمُفَسِّرِينَ وَالْمُحَدِّثِينَ وَالْفُقَهَاءِ وَالصُّوفِيِّينَ وَمِنْهُمُ الْإِمَامُ أَحْمَدُ أَبِي الْبَرَكَاتِ الدَّيْرَبِيُّ وَسُلْطَانُ الْأَوْلِيَاءِ الشَّيْخُ عَبْدُ الْقَادِرِ الْجِيْلَانِيُّ وَالْإِمَامُ أَبُو الْحَسَنِ الشَّاذِلِيُّ وَالْإِمَامُ أَبُو بَكْرِ ابْنُ عَبْدِ الرَّحْمٰنِ السَّقَّافُ صَاحِبُ حِزْبِ السَّكْرَانِ وَالْأَوْلِيَاءُ التِّسْعَةُ الَّذِينَ بَلَّغُوا الدَّعْوَةَ الْإِسْلَامِيَّةَ فِي إِنْدُونِيسِيَا وَغَوْثُ هَذَا الزَّمَانِ وَشَيْخُنَا كِيَاهِي مُحَمَّدْ خَلِيلْ ابْنُ عَبْدِ اللَّطِيفِ بَغْكَالَانْ وَجَمْعُ مَشَايِخِ سِيْدُوقِيرِي وَكِيَاهِي أَشْمُونِي تَرَاتِي سُومَنَّفْ وَكِيَاهِي مَحْرُوسْ عَلِي لِرْبُويُو كَدِيرِي وَكِيَاهِي بَدْرُ الصَّالِحِ كَدِيرِي وَكِيَاهِي حِفْنِي سِرَاجُ الدِّينِ بَتِيْتْ بَمِيكَاسَنْ وَالشَّيْخُ إِسْمَاعِيلُ عُثْمَانُ الزَّيْنُ الْيَمَانِيُّ الْمَكِّيُّ وَالْحَبِيبُ عُمَرُ الْحَفِيظُ الْحَضْرَمِيُّ وَجَمِيعُ الْأَوْلِيَاءِ وَالْعُلَمَاءِ وَالصَّالِحِينَ وَالْمُجَاهِدُونَ لِأَجْلِ الْإِسْلَامِ وَالْمُسْلِمِينَ فِي كُلِّ وَقْتٍ وَحِينٍ وَفِي كُلِّ مَكَانٍ إِلَى يَوْمِ الدِّينِ رَحْمَةُ اللَّهِ عَلَيْهِمْ وَأَفَاضَنَا مِنْ نَفَحَاتِهِمْ، الفاتحة.......",
+          "latin": "Ilaa hadhratin-nabiyyil-mushthafaa Muhammadin shallallaahu 'alaihi wa sallam wa aalihi wa ash-haabihi wa aali baitih... wa syaikhunaa Kiyaahii Muhammad Khaliil ibni 'Abdil-Lathiif Bangkaalaan wa jam'i masyaayikhi Siiduqiirii wa Kiyaahii Asymuunii Taraatii Suumannaf wa Kiyaahii Mahruus 'Alii Lirbuuyuu wa Kiyaahii Badrush-Shaalih Kadiirii wa Kiyaahii Hifnii Siraajid-diin Batiit Bamiikaasan wasy-Syaikh Ismaa'iil 'Utsmaan az-Zain al-Yamaanii wal-Habiib 'Umar al-Hafiizh al-Hadhramii... Al-Faatihah.",
+          "translation": "Rangkaian tawasul Al-Fatihah pada Kitab Awrad dalam Sirrun Najah Wa Salamah kepada Rasulullah SAW, keluarga & sahabatnya, para Imam Madzhab, Sulthanul Auliya Syaikh Abdul Qadir al-Jailani, Imam asy-Syadzili, Imam as-Saqqaf (penyusun Hizbus Sakran), Wali Songo, serta para masyayikh Bangkalan, Sidogiri, Sumenep, Lirboyo, Kediri, Bettet Pamekasan, Makkah, dan Tarim.",
+          "source": "Sirrun Najah Wa Salamah • Pembukaan & Tawasul Awrad (Hal. 179–183)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        }
+      ]
+    },
+    {
+      "id": "kumpulan-shalawat",
+      "number": 2,
+      "title": "Shalawat Nabi SAW Pilihan",
+      "arabic_title": "مَجْمُوعُ الصَّلَوَاتِ",
+      "description": "Kumpulan shalawat dari Kitab Sirrun Najah Wa Salamah serta shalawat populer di lingkungan pondok pesantren.",
+      "items": [
+        {
+          "id": "sn-shalawat-pembuka-11x",
+          "number": 7,
+          "title": "Shalawat Riyadlah Empat Surat",
+          "arabic": "اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمْ.",
+          "latin": "Allaahumma shalli 'alaa sayyidinaa Muhammadin wa 'alaa aalihi wa shahbihi wa sallim.",
+          "translation": "Ya Allah, limpahkanlah rahmat dan keselamatan kepada junjungan kami Nabi Muhammad beserta keluarga dan sahabatnya.",
+          "source": "Sirrun Najah Wa Salamah • Shalawat & Doa Utama (Hal. 50)",
+          "repeat": 11,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "sn-shalawat-ibrahimiyah",
+          "number": 8,
+          "title": "Shalawat Ibrahimiyah",
+          "arabic": "اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى أَلِ سَيِّدِنَا مُحَمَّدٍ كَمَا صَلَّيْتَ وَسَلَّمْتَ وَبَارَكْتَ عَلَى سَيِّدِنَا إِبْرَاهِيمَ وَعَلَى أَلِ سَيِّدِنَا إِبْرَاهِيمَ فِي الْعَالَمِينَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+          "latin": "Allaahumma shalli wa sallim wa baarik 'alaa sayyidinaa Muhammadin wa 'alaa aali sayyidinaa Muhammadin kamaa shallaita wa sallamta wa baarakta 'alaa sayyidinaa Ibraahiima wa 'alaa aali sayyidinaa Ibraahiima fil-'aalamiina innaka hamiidum-majiid.",
+          "translation": "Ya Allah, limpahkanlah rahmat, keselamatan, dan keberkahan kepada junjungan kami Nabi Muhammad dan keluarganya sebagaimana Engkau telah melimpahkannya kepada Nabi Ibrahim dan keluarganya di semesta alam; sesungguhnya Engkau Maha Terpuji lagi Maha Mulia.",
+          "source": "Sirrun Najah Wa Salamah • Pembukaan Doa Utama & Asmaul Husna Awrad (Hal. 50, 184)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "sn-shalawat-nariyah",
+          "number": 9,
+          "title": "Shalawat Nariyah / Tafrijiyah",
+          "arabic": "اللّٰهُمَّ صَلِّ صَلَاةً كَامِلَةً وَسَلِّمْ سَلَامًا تَامًّا عَلَى سَيِّدِنَا مُحَمَّدٍ الَّذِي تَنْحَلُّ بِهِ الْعُقَدُ وَتَنْفَرِجُ بِهِ الْكُرَبُ وَتُقْضَى بِهِ الْحَوَائِجُ وَتُنَالُ بِهِ الرَّغَائِبُ وَحُسْنُ الْخَوَاتِيمِ وَيُسْتَسْقَى الْغَمَامُ بِوَجْهِهِ الْكَرِيمِ وَعَلَى آلِهِ وَصَحْبِهِ فِي كُلِّ لَمْحَةٍ وَنَفَسٍ بِعَدَدِ كُلِّ مَعْلُومٍ لَكَ",
+          "latin": "Allaahumma shalli shalaatan kaamilatan wa sallim salaaman taamman 'alaa sayyidinaa Muhammadinil-ladzii tanhallu bihil-'uqadu wa tanfariju bihil-kurabu wa tuqdhaa bihil-hawaa-iju wa tunaalu bihir-raghaa-ibu wa husnul-khawaatimi wa yustasqal-ghamaamu biwajhihil-kariimi wa 'alaa aalihi wa shahbihi fii kulli lamhatin wa nafasin bi'adadi kulli ma'luumin lak.",
+          "translation": "Ya Allah, limpahkanlah rahmat yang sempurna dan salam yang paripurna atas junjungan kami Nabi Muhammad, yang dengan perantaraannya terurai segala ikatan, terlepas segala kesulitan, terpenuhi segala kebutuhan, diraih segala cita-cita dan husnul khatimah, serta diturunkan hujan rahmat berkat wajahnya yang mulia, beserta keluarga dan sahabatnya di setiap kedipan mata dan hembusan napas sebanyak pengetahuan-Mu.",
+          "source": "Sirrun Najah Wa Salamah • Wirid Penutup Hizbuz Zain (Hal. 171)",
+          "repeat": 41,
+          "repeat_options": [
+            11,
+            41
+          ],
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "sn-shalawat-kamal",
+          "number": 10,
+          "title": "Shalawat Al-Kamal",
+          "arabic": "اللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ كَمَا لَا نِهَايَةَ لِكَمَالِكَ وَعَدَّ كَمَالِهِ",
+          "latin": "Allaahumma shalli wa sallim wa baarik 'alaa sayyidinaa Muhammadin wa 'alaa aalihi kamaa laa nihaayata likamaalika wa 'adda kamaalih.",
+          "translation": "Ya Allah, limpahkan rahmat, keselamatan, dan berkah kepada junjungan kami Nabi Muhammad dan keluarganya sebagaimana tidak ada batas bagi kesempurnaan-Mu dan sebanyak hitungan kesempurnaannya.",
+          "source": "Sirrun Najah Wa Salamah • Wirid Penutup Hizbuz Zain (Hal. 172)",
+          "repeat": 3,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "sn-shalawat-ramli",
+          "number": 11,
+          "title": "Shalawat 'Adadar-Ramli (Ar-Ramli)",
+          "arabic": "اللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ عَدَدَ الرَّمْلِ الدَّقِيقِ وَالشَّجَرِ الْغَرِيقِ وَالْبَحْرِ الدَّفِيقِ وَمِلْءَ السَّمَوَاتِ وَالْأَرْضِ وَمِلْءَ مَا بَيْنَهُمَا حَتَّى تَضِيقَ فِي كُلِّ يَوْمٍ وَلَيْلَةٍ بِعَدَدِ حَسَنَاتِ أَبِي بَكْرٍ الصِّدِّيقِ وَعُمَرَ وَعُثْمَانَ وَعَلِيٍّ، وَعَدَدِ حَسَنَاتِ الصَّحَابَةِ أَجْمَعِينَ رَضِيَ اللَّهُ عَنْهُمْ آمِينْ",
+          "latin": "Allaahumma shalli wa sallim wa baarik 'alaa sayyidinaa Muhammadin wa 'alaa aali sayyidinaa Muhammadin 'adadar-ramlid-daqiiqi wasy-syajaril-ghariiq wal-bahrid-dafiiqi wa mil-as-samaawaati wal-ardhi wa mil-a maa bainahumaa hattaa tadhiiqa fii kulli yaumin wa lailatin bi'adadi hasanaati Abii Bakrinish-Shiddiiqi wa 'Umara wa 'Utsmaana wa 'Aliyyin wa 'adadi hasanaatish-shahaabati ajma'iina radhiyallaahu 'anhum aamiin.",
+          "translation": "Ya Allah, limpahkan rahmat, salam, dan berkah atas Nabi Muhammad dan keluarganya sebanyak butiran pasir halus, pepohonan lebat, lautan yang mengalir, serta sepenuh langit dan bumi dan apa yang ada di antara keduanya, dengan hitungan kebaikan Abu Bakar ash-Shiddiq, Umar, Utsman, Ali, dan seluruh sahabat radhiyallahu 'anhum.",
+          "source": "Sirrun Najah Wa Salamah • Wirid Penutup Hizbuz Zain (Hal. 172–173)",
+          "repeat": 3,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "sn-shalawat-an-nur",
+          "number": 12,
+          "title": "Shalawat An-Nur (Ijazah Al-Habib Umar bin Abi Bakr)",
+          "arabic": "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ نُورِكَ السَّارِي وَمَدَدِكَ الْجَارِي وَاجْمَعْنِي بِهِ فِي كُلِّ أَطْوَارِي وَعَلَى أَلِهِ وَصَحْبِهِ يَا نُورُ يَا نُورُ يَا نُورُ.",
+          "latin": "Allaahumma shalli wa sallim wa baarik 'alaa sayyidinaa Muhammadin nuurikas-saarii wa madadikal-jaarii wajma'nii bihi fii kulli athwaarii wa 'alaa aalihi wa shahbihi yaa nuur yaa nuur yaa nuur.",
+          "translation": "Ya Allah, limpahkan rahmat, salam, dan berkah kepada junjungan kami Nabi Muhammad, cahaya-Mu yang memancar dan bantuan-Mu yang mengalir, himpunkanlah aku bersamanya di setiap fase kehidupanku beserta keluarga dan sahabatnya. Ya Nur (3×).",
+          "source": "Sirrun Najah Wa Salamah • Al-Habib Umar bin Abi Bakr bin Salim Al-Hafidz Tarim Hadramaut (Hal. 205–206)",
+          "repeat": 3,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "shalawat-thibbil-qulub",
+          "number": 13,
+          "title": "Shalawat Thibbil Qulub (Kesehatan Lahir & Batin)",
+          "arabic": "اللَّهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ طِبِّ الْقُلُوبِ وَدَوَائِهَا، وَعَافِيَةِ الْأَبْدَانِ وَشِفَائِهَا، وَنُورِ الْأَبْصَارِ وَضِيَائِهَا، وَعَلَىٰ آلِهِ وَصَحْبِهِ وَسَلِّمْ",
+          "latin": "Allaahumma shalli 'alaa sayyidinaa Muhammadin thibbil-quluubi wa dawaa-ihaa, wa 'aafiyatil-abdaani wa syifaa-ihaa, wa nuuril-abshaari wa dhiyaa-ihaa, wa 'alaa aalihi wa shahbihi wa sallim.",
+          "translation": "Ya Allah, limpahkan rahmat dan salam atas junjungan kami Nabi Muhammad, penyembuh hati dan obatnya, kesehatan badan dan kesembuhannya, cahaya mata dan sinarnya, beserta keluarga dan sahabatnya.",
+          "source": "Amalan Shalawat Pesantren & Ulama",
+          "repeat": 7,
+          "repeat_options": [
+            3,
+            7
+          ],
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "shalawat-munjiyat",
+          "number": 14,
+          "title": "Shalawat Munjiyat (Penyelamat & Pengabul Hajat)",
+          "arabic": "اللَّهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ صَلَاةً تُنْجِينَا بِهَا مِنْ جَمِيعِ الْأَهْوَالِ وَالْآفَاتِ، وَتَقْضِي لَنَا بِهَا جَمِيعَ الْحَاجَاتِ، وَتُطَهِّرُنَا بِهَا مِنْ جَمِيعِ السَّيِّئَاتِ، وَتَرْفَعُنَا بِهَا عِنْدَكَ أَعْلَى الدَّرَجَاتِ، وَتُبَلِّغُنَا بِهَا أَقْصَى الْغَايَاتِ مِنْ جَمِيعِ الْخَيْرَاتِ فِي الْحَيَاةِ وَبَعْدَ الْمَمَاتِ",
+          "latin": "Allaahumma shalli 'alaa sayyidinaa Muhammadin shalaatan tunjiinaa bihaa min jamii'il-ahwaali wal-aafaat, wa taqdhii lanaa bihaa jamii'al-haajaat, wa tuthahhirunaa bihaa min jamii'is-sayyi-aat, wa tarfa'unaa bihaa 'indaka a'lad-darajaat, wa tuballighunaa bihaa aqshal-ghaayaati min jamii'il-khairaati fil-hayaati wa ba'dal-mamaat.",
+          "translation": "Ya Allah, limpahkanlah shalawat atas junjungan kami Nabi Muhammad, yang dengannya Engkau menyelamatkan kami dari segala ketakutan dan bencana, memenuhi segala hajat kami, menyucikan kami dari segala keburukan, mengangkat derajat kami di sisi-Mu, dan menyampaikan kami pada puncak segala kebaikan di dunia dan setelah mati.",
+          "source": "Amalan Pesantren (Diriwayatkan dari Syaikh Musa adh-Dharir)",
+          "repeat": 11,
+          "repeat_options": [
+            3,
+            11
+          ],
+          "from_sirrun_najah": false
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "number": 1,
+      "title": "Membaca Surat Al-Fatihah di Akhir Setiap Hadhoroh",
+      "description": "Setiap kali selesai membaca lafaz hadhoroh yang ditutup kata 'Al-Faatihah', hendaknya membaca Surat Al-Fatihah 1 kali."
+    },
+    {
+      "number": 2,
+      "title": "Menyebut Nama Orang Tua & Guru",
+      "description": "Pada Hadhoroh #5, sempatkan menyebut nama kedua orang tua beserta guru-guru yang berjasa membimbing kita di dalam hati."
+    }
+  ]
+}

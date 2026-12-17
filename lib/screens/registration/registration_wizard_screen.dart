@@ -218,7 +218,7 @@ class _RegistrationWizardScreenState extends State<RegistrationWizardScreen> {
                           side: const BorderSide(color: AppTheme.slate300),
                           padding: const EdgeInsets.symmetric(vertical: 14),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(5),
                           ),
                         ),
                         child: const Text('Kembali'),
@@ -235,7 +235,7 @@ class _RegistrationWizardScreenState extends State<RegistrationWizardScreen> {
                         disabledBackgroundColor: AppTheme.slate300,
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(5),
                         ),
                       ),
                       child: isSubmitting
@@ -290,7 +290,7 @@ class _RegistrationWizardScreenState extends State<RegistrationWizardScreen> {
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(6),
           border: Border.all(color: AppTheme.slate200),
         ),
         child: Column(
@@ -406,7 +406,7 @@ class _RegistrationWizardScreenState extends State<RegistrationWizardScreen> {
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(6),
           border: Border.all(color: AppTheme.slate200),
         ),
         child: Column(
@@ -521,7 +521,7 @@ class _RegistrationWizardScreenState extends State<RegistrationWizardScreen> {
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(6),
           border: Border.all(color: AppTheme.slate200),
         ),
         child: Column(
@@ -579,7 +579,7 @@ class _RegistrationWizardScreenState extends State<RegistrationWizardScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.slate200),
       ),
       child: Column(
@@ -639,7 +639,7 @@ class _RegistrationWizardScreenState extends State<RegistrationWizardScreen> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: AppTheme.emerald50,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(5),
               border: Border.all(color: AppTheme.emerald600.withValues(alpha: 0.3)),
             ),
             child: const Row(
@@ -826,7 +826,7 @@ class _RegistrationSuccessScreen extends StatelessWidget {
                       backgroundColor: AppTheme.emerald600,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(5),
                       ),
                     ),
                     child: const Text(

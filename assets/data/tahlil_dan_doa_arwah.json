@@ -1,0 +1,275 @@
+{
+  "metadata": {
+    "id": "tahlil-dan-doa-arwah",
+    "title": "Tahlil & Doa Arwah",
+    "arabic_title": "التَّهْلِيلُ وَدُعَاءُ الْأَرْوَاحِ",
+    "subtitle": "Susunan bacaan tahlil lengkap dan doa arwah untuk orang tua serta kaum muslimin, mengambil ayat dan redaksi hadhoroh dari Sirrun Najah Wa Salamah.",
+    "sirrun_najah_note": "Tawasul, ayat-ayat Al-Qur'an (Al-Fatihah s/d Al-Baqarah & Mu'awwidzat), serta doa maghfirah mengutamakan data Sirrun Najah Wa Salamah"
+  },
+  "categories": [
+    {
+      "id": "hadhoroh-tahlil",
+      "number": 1,
+      "title": "1. Hadhoroh & Tawasul Pembuka",
+      "arabic_title": "الْحَضْرَةُ وَإِهْدَاءُ الْفَاتِحَةِ",
+      "description": "Menghaturkan pahala bacaan Al-Fatihah sebelum memulai tahlil.",
+      "items": [
+        {
+          "id": "tahlil-hadhoroh-nabi",
+          "number": 1,
+          "title": "Hadhoroh Nabi Muhammad SAW & Para Nabi",
+          "arabic": "إِلَى حَضْرَةِ النَّبِيِّ الْمُصْطَفَى سَيِّدِنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ ، وَإِلَى حَضْرَةِ نَبِيِّ اللَّهِ خَضِرَ عَلَيْهِ السَّلَامُ. وَآلِ كُلٍّ وَأَصْحَابِ كُلٍّ وَإِخْوَانِ كُلٍّ مِنَ الْأَنْبِيَاءِ وَالْمُرْسَلِينَ وَالْمَلَائِكَةِ الْمُقَرَّبِينَ وَحَمَلَةِ الْعَرْشِ الْعَظِيمِ وَجَمِيعِ عِبَادِ اللَّهِ الصَّالِحِينَ أَيْنَمَا كَانُوا. الفاتحة",
+          "latin": "Ilaa hadhratin-nabiyyil-mushthafaa sayyidinaa Muhammadin shallallaahu 'alaihi wa 'alaa aalihi wa shahbihi wa sallam, wa ilaa hadhrati nabiyyillaahi Khadhira 'alaihis-salaam, wa jamii'il-anbiyaa-i wal-mursaliin... Al-Faatihah.",
+          "translation": "Kepada hadirat Nabi yang terpilih Baginda kita Muhammad SAW beserta keluarga dan sahabatnya, serta kepada hadirat Nabi Allah Khidlir AS, keluarga, sahabat, dan saudara-saudara beliau sekalian dari kalangan para nabi, rasul, malaikat muqarrabin, pemikul Arsy yang agung, dan seluruh hamba Allah yang shalih di mana pun berada. Al-Fatihah.",
+          "source": "Sirrun Najah Wa Salamah • Tawasul/Hadhoroh #1 (Hal. 5)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "tahlil-hadhoroh-ulama",
+          "number": 2,
+          "title": "Hadhoroh Para Ulama, Auliya & Masyayikh",
+          "arabic": "إِلَى أَرْوَاحِ سَادَتِي الْإِمَامِ مُحَمَّدِ ابْنِ إِدْرِيسَ الشَّافِعِيِّ وَالْإِمَامِ مُحْيِ الدِّينِ أَبِي زَكَرِيَّا يَحْيَى ابْنِ شَرَفِ النَّوَوِيِّ وَالْإِمَامِ عَبْدِ الْكَرِيمِ ابْنِ مُحَمَّدٍ عَبْدِ الْقَاسِمِ الرَّافِعِيِّ وَسَائِرِ الْأَئِمَّةِ الْمُجْتَهِدِينَ : الْإِمَامِ نُعْمَانَ أَبُو حَنِيفَةَ وَالْإِمَامِ مَالِكِ ابْنِ أَنَسٍ وَأَحْمَدَ ابْنِ حَنْبَلٍ رَضِيَ اللَّهُ عَنْهُمْ وَجَمِيعِ الْعُلَمَاءِ الْعَامِلِينَ مِنَ الْمُفَسِّرِينَ وَالْمُحَدِّثِينَ وَالْفُقَهَاءِ وَالصُّوفِيِّينَ وَالْأُصُولِيِّينَ وَمِنْهُمُ الشَّيْخُ عَبْدُ الْقَادِرِ الْجِيْلَانِي وَالْإِمَامُ أَبُو الْحَسَنِ الْأَشْعَرِي وَالْإِمَامُ أَبُو مَنْصُورٍ الْمَاتُورِدِي وَالْإِمَامُ أَبُو الْبَرَكَاتِ الدَّيْرَبِي وَالْإِمَامُ أَبُو الْحَسَنِ الشَّاذِلِي رَضِيَ اللَّهُ عَنْهُمْ ، ثُمَّ الْأَوْلِيَاءِ التِّسْعَةِ الَّذِينَ بَلَّغُوا الدَّعْوَةَ الْإِسْلَامِيَّةَ فِي نُوسَنْتَارَا وَغَوْثِ هَذَا الزَّمَانِ وَجَمِيعِ الشُّهَدَاءِ وَالْعُلَمَاءِ وَالصَّالِحِينَ وَالْمُجَاهِدِينَ لِأَجْلِ الْإِسْلَامِ وَالْمُسْلِمِينَ فِي كُلِّ وَقْتٍ وَحِينٍ وَفِي كُلِّ مَكَانٍ إِلَى يَوْمِ الدِّينِ رَحْمَةُ اللَّهِ عَلَيْهِمْ. الفاتحة",
+          "latin": "Ilaa arwaahi saadatil-a-immatil-mujtahidiina wal-'ulamaa-il-'aamiliin, wa minhumusy-syaikh 'Abdul-Qaadir al-Jiilaanii wal-Wali Songo fii Nuusantaraa wa jamii'isy-syuhadaa-i wash-shaalihiin... Al-Faatihah.",
+          "translation": "Kepada arwah Imam Syafi'i, Imam Nawawi, Imam Rafi'i, seluruh Imam Mujtahidin (Imam Abu Hanifah, Imam Malik, Imam Ahmad bin Hanbal), seluruh ulama amilin, Syaikh Abdul Qadir al-Jailani, Imam Abul Hasan al-Asy'ari, Imam Abu Manshur al-Maturidi, Imam Abul Barakat ad-Dairabi, Imam Abul Hasan asy-Syadzili, kemudian Wali Songo penyebar dakwah Islam di Nusantara, Ghauts zaman ini, serta seluruh syuhada, ulama, shalihin, dan mujahidin demi Islam dan kaum muslimin hingga hari kiamat. Al-Fatihah.",
+          "source": "Sirrun Najah Wa Salamah • Tawasul/Hadhoroh #2 (Hal. 5–7)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "tahlil-hadhoroh-keluarga-kubur",
+          "number": 3,
+          "title": "Hadhoroh Orang Tua, Ahli Kubur & Kaum Muslimin",
+          "arabic": "ثُمَّ إِلَى حَضْرَةِ رُوحَى وَالِدَيَّ (سبوت نما كدوا أوراغ توايا) ثُمَّ إِلَى أَرْوَاحِ جَمِيعِ مَشَايِخِي وَأَسَاتِذَتِي وَمُعَلِّمِي وَمُرَبِّي وَتَلَامِيذِي وَتَلَامِيذَاتِي وَمَنْ أَحَبَّنِي فِي اللَّهِ وَمَنْ أَوْصَانِي وَاسْتَوْصَانِي بِالْفَاتِحَةِ وَالدَّعَوَاتِ الْخَيْرَاتِ وَمَنْ لَهُ حَقٌّ عَلَيَّ وَعَلَيْهِمْ وَإِلَى جَمِيعِ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ. الفاتحة",
+          "latin": "Tsumma ilaa hadhrati ruuhay waalidayya (sebutkan nama kedua orang tua / ahli kubur yang dituju), tsumma ilaa arwaahi jamii'i masyaayikhii wa jamii'il-muslimiina wal-muslimaati al-ahyaa-i minhum wal-amwaat. Al-Faatihah.",
+          "translation": "Kemudian kepada arwah kedua orang tua (sebutkan nama kedua orang tua), seluruh guru, ustadz, pendidik, murid laki-laki dan perempuan, orang yang mencintaiku karena Allah, yang berpesan dan meminta doa kebaikan serta Al-Fatihah, dan seluruh kaum muslimin dan muslimat yang masih hidup maupun yang telah wafat. Al-Fatihah.",
+          "source": "Sirrun Najah Wa Salamah • Tawasul/Hadhoroh #5 (Hal. 10)",
+          "repeat": 1,
+          "note": "Sebutkan nama almarhum/almarhumah secara khusus sebelum membaca Surat Al-Fatihah.",
+          "from_sirrun_najah": true
+        }
+      ]
+    },
+    {
+      "id": "susunan-bacaan-tahlil",
+      "number": 2,
+      "title": "2. Susunan Bacaan Tahlil",
+      "arabic_title": "تَرْتِيبُ قِرَاءَةِ التَّهْلِيلِ",
+      "description": "Rangkaian surat-surat pilihan, tahlil, tasbih, shalawat, dan istighfar yang dibaca secara berurutan.",
+      "items": [
+        {
+          "id": "tahlil-ikhlas",
+          "number": 4,
+          "title": "Surat Al-Ikhlas",
+          "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • قُلْ هُوَ ٱللَّهُ أَحَدٌ ﴿1﴾ ٱللَّهُ ٱلصَّمَدُ ﴿2﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿3﴾ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ ﴿4﴾",
+          "latin": "Bismillaahir-rahmaanir-rahiim. Qul huwallaahu ahad. Allaahush-shamad. Lam yalid wa lam yuulad. Wa lam yakul-lahu kufuwan ahad.",
+          "translation": "(1) Katakanlah: \"Dialah Allah, Yang Maha Esa. (2) Allah adalah Tuhan yang bergantung kepada-Nya segala sesuatu. (3) Dia tiada beranak dan tidak pula diperanakkan, (4) dan tidak ada seorangpun yang setara dengan Dia\".",
+          "source": "Sirrun Najah Wa Salamah • Ayatul Hirzi (QS. Al-Ikhlas: 1–4)",
+          "repeat": 3,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "tahlil-tahlil-sela-1",
+          "number": 5,
+          "title": "Tahlil & Takbir",
+          "arabic": "لَا إِلٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ",
+          "latin": "Laa ilaaha illallaahu wallaahu akbar.",
+          "translation": "Tiada Tuhan selain Allah dan Allah Maha Besar.",
+          "source": "Susunan Tahlil Ahlussunnah wal Jama'ah",
+          "repeat": 1,
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "tahlil-falaq",
+          "number": 6,
+          "title": "Surat Al-Falaq",
+          "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ﴿1﴾ مِن شَرِّ مَا خَلَقَ ﴿2﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿3﴾ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ ﴿4﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿5﴾",
+          "latin": "Bismillaahir-rahmaanir-rahiim. Qul a'uudzu birabbil-falaq. Min syarri maa khalaq. Wa min syarri ghaasiqin idzaa waqab. Wa min syarrin-naffaatsaati fil-'uqad. Wa min syarri haasidin idzaa hasad.",
+          "translation": "(1) Katakanlah: \"Aku berlindung kepada Tuhan Yang Menguasai subuh, (2) dari kejahatan makhluk-Nya, (3) dan dari kejahatan malam apabila telah gelap gulita, (4) dan dari kejahatan wanita-wanita tukang sihir yang menghembus pada buhul-buhul, (5) dan dari kejahatan pendengki bila ia dengki\".",
+          "source": "Sirrun Najah Wa Salamah • Ayatul Hirzi (QS. Al-Falaq: 1–5)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "tahlil-tahlil-sela-2",
+          "number": 7,
+          "title": "Tahlil & Takbir",
+          "arabic": "لَا إِلٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ",
+          "latin": "Laa ilaaha illallaahu wallaahu akbar.",
+          "translation": "Tiada Tuhan selain Allah dan Allah Maha Besar.",
+          "source": "Susunan Tahlil Ahlussunnah wal Jama'ah",
+          "repeat": 1,
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "tahlil-nas",
+          "number": 8,
+          "title": "Surat An-Nas",
+          "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ﴿1﴾ مَلِكِ ٱلنَّاسِ ﴿2﴾ إِلَٰهِ ٱلنَّاسِ ﴿3﴾ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ﴿4﴾ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ ﴿5﴾ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ﴿6﴾",
+          "latin": "Bismillaahir-rahmaanir-rahiim. Qul a'uudzu birabbin-naas. Malikin-naas. Ilaahin-naas. Min syarril-waswaasil-khannaas. Alladzii yuwaswisu fii shuduurin-naas. Minal-jinnati wan-naas.",
+          "translation": "(1) Katakanlah: \"Aku berlindung kepada Tuhan (yang memelihara dan menguasai) manusia. (2) Raja manusia. (3) Sembahan manusia. (4) Dari kejahatan (bisikan) syaitan yang biasa bersembunyi, (5) yang membisikkan (kejahatan) ke dalam dada manusia, (6) dari (golongan) jin dan manusia.",
+          "source": "Sirrun Najah Wa Salamah • Ayatul Hirzi (QS. An-Nas: 1–6)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "tahlil-fatihah",
+          "number": 9,
+          "title": "Tahlil, Takbir & Surat Al-Fatihah",
+          "arabic": "لَا إِلٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ • ﻿بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ﴿1﴾ ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ ﴿2﴾ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ﴿3﴾ مَٰلِكِ يَوْمِ ٱلدِّينِ ﴿4﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿5﴾ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ ﴿6﴾ صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ ﴿7﴾",
+          "latin": "Laa ilaaha illallaahu wallaahu akbar. Bismillaahir-rahmaanir-rahiim. Al-hamdu lillaahi rabbil-'aalamiin. Ar-rahmaanir-rahiim. Maaliki yaumid-diin. Iyyaaka na'budu wa iyyaaka nasta'iin. Ihdinash-shiraathal-mustaqiim. Shiraathal-ladziina an'amta 'alaihim ghairil-maghdhuubi 'alaihim wa ladh-dhaalliin.",
+          "translation": "(1) Dengan menyebut nama Allah Yang Maha Pemurah lagi Maha Penyayang. (2) Segala puji bagi Allah, Tuhan semesta alam. (3) Maha Pemurah lagi Maha Penyayang. (4) Yang menguasai di Hari Pembalasan. (5) Hanya Engkaulah yang kami sembah, dan hanya kepada Engkaulah kami meminta pertolongan. (6) Tunjukilah kami jalan yang lurus, (7) (yaitu) Jalan orang-orang yang telah Engkau beri nikmat kepada mereka; bukan (jalan) mereka yang dimurkai dan bukan (pula jalan) mereka yang sesat.",
+          "source": "Sirrun Najah Wa Salamah • Ayatul Hirzi (QS. Al-Fatihah: 1–7)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "tahlil-baqarah-1-5",
+          "number": 10,
+          "title": "Surat Al-Baqarah Ayat 1–5",
+          "arabic": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • الٓمٓ ﴿1﴾ ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًۭى لِّلْمُتَّقِينَ ﴿2﴾ ٱلَّذِينَ يُؤْمِنُونَ بِٱلْغَيْبِ وَيُقِيمُونَ ٱلصَّلَوٰةَ وَمِمَّا رَزَقْنَٰهُمْ يُنفِقُونَ ﴿3﴾ وَٱلَّذِينَ يُؤْمِنُونَ بِمَآ أُنزِلَ إِلَيْكَ وَمَآ أُنزِلَ مِن قَبْلِكَ وَبِٱلْءَاخِرَةِ هُمْ يُوقِنُونَ ﴿4﴾ أُو۟لَٰٓئِكَ عَلَىٰ هُدًۭى مِّن رَّبِّهِمْ ۖ وَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ ﴿5﴾",
+          "latin": "Bismillaahir-rahmaanir-rahiim. Alif laam miim. Dzaalikal-kitaabu laa raiba fiihi hudal-lil-muttaqiin. Alladziina yu'minuuna bil-ghaibi wa yuqiimuunash-shalaata wa mimmaa razaqnaahum yunfiquun. Walladziina yu'minuuna bimaa unzila ilaika wa maa unzila min qablik wa bil-aakhirati hum yuuqinuun. Ulaa-ika 'alaa hudam-mir-rabbihim wa ulaa-ika humul-muflihuun.",
+          "translation": "(1) Alif laam miim. (2) Kitab (Al Quran) ini tidak ada keraguan padanya; petunjuk bagi mereka yang bertakwa, (3) (yaitu) mereka yang beriman kepada yang ghaib, yang mendirikan shalat, dan menafkahkan sebahagian rezeki yang Kami anugerahkan kepada mereka. (4) dan mereka yang beriman kepada Kitab (Al Quran) yang telah diturunkan kepadamu dan Kitab-kitab yang telah diturunkan sebelummu, serta mereka yakin akan adanya (kehidupan) akhirat. (5) Mereka itulah yang tetap mendapat petunjuk dari Tuhan mereka, dan merekalah orang-orang yang beruntung.",
+          "source": "Sirrun Najah Wa Salamah • Ayatul Hirzi (QS. Al-Baqarah: 1–5)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "tahlil-baqarah-163",
+          "number": 11,
+          "title": "Surat Al-Baqarah Ayat 163",
+          "arabic": "وَإِلَٰهُكُمْ إِلَٰهٌۭ وَٰحِدٌۭ ۖ لَّآ إِلَٰهَ إِلَّا هُوَ ٱلرَّحْمَٰنُ ٱلرَّحِيمُ ﴿163﴾",
+          "latin": "Wa ilaahukum ilaahuw-waahid, laa ilaaha illaa huwar-rahmaanur-rahiim.",
+          "translation": "(163) Dan Tuhanmu adalah Tuhan Yang Maha Esa; tidak ada Tuhan melainkan Dia Yang Maha Pemurah lagi Maha Penyayang.",
+          "source": "Sirrun Najah Wa Salamah • Ayatul Hirzi (QS. Al-Baqarah: 163)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "tahlil-ayat-kursi",
+          "number": 12,
+          "title": "Ayat Kursi (QS. Al-Baqarah: 255)",
+          "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ",
+          "latin": "Allaahu laa ilaaha illaa huwal-hayyul-qayyuum, laa ta'khudzuhu sinatuw-wa laa nauum, lahu maa fis-samaawaati wa maa fil-ardh, man dzalladzii yasyfa'u 'indahu illaa bi-idznih, ya'lamu maa baina aidiihim wa maa khalfahum wa laa yuhiithuuna bisyai-im-min 'ilmihi illaa bimaa syaa', wasi'a kursiyyuhus-samaawaati wal-ardh, wa laa ya-uuduhu hifzhuhumaa wa huwal-'aliyyul-'azhiim.",
+          "translation": "Allah, tidak ada Tuhan (yang berhak disembah) melainkan Dia Yang Hidup kekal lagi terus menerus mengurus (makhluk-Nya); tidak mengantuk dan tidak tidur. Kepunyaan-Nya apa yang di langit dan di bumi. Tiada yang dapat memberi syafa'at di sisi Allah tanpa izin-Nya? Allah mengetahui apa-apa yang di hadapan mereka dan di belakang mereka, dan mereka tidak mengetahui apa-apa dari ilmu Allah melainkan apa yang dikehendaki-Nya. Kursi Allah meliputi langit dan bumi. Dan Allah tidak merasa berat memelihara keduanya, dan Allah Maha Tinggi lagi Maha Besar.",
+          "source": "Sirrun Najah Wa Salamah • Ayatul Hirzi (QS. Al-Baqarah: 255)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "tahlil-baqarah-284-286",
+          "number": 13,
+          "title": "Surat Al-Baqarah Ayat 284–286 (Tiga Ayat Terakhir)",
+          "arabic": "لِّلَّهِ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ وَإِن تُبْدُوا۟ مَا فِىٓ أَنفُسِكُمْ أَوْ تُخْفُوهُ يُحَاسِبْكُم بِهِ ٱللَّهُ ۖ فَيَغْفِرُ لِمَن يَشَآءُ وَيُعَذِّبُ مَن يَشَآءُ ۗ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ ﴿284﴾ ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيْهِ مِن رَّبِّهِۦ وَٱلْمُؤْمِنُونَ ۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيْنَ أَحَدٍۢ مِّن رُّسُلِهِۦ ۚ وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ ﴿285﴾ لَا يُكَلِّفُ ٱللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا ٱكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَآ إِن نَّسِينَآ أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَآ إِصْرًۭا كَمَا حَمَلْتَهُۥ عَلَى ٱلَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِۦ ۖ وَٱعْفُ عَنَّا وَٱغْفِرْ لَنَا وَٱرْحَمْنَآ ۚ أَنتَ مَوْلَىٰنَا فَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ ﴿286﴾",
+          "latin": "Lillaahi maa fis-samaawaati wa maa fil-ardh... Aamanar-rasuulu bimaa unzila ilaihi mir-rabbihi wal-mu'minuun... Laa yukallifullaahu nafsan illaa wus'ahaa...",
+          "translation": "(284) Kepunyaan Allah-lah segala apa yang ada di langit dan apa yang ada di bumi. Dan jika kamu melahirkan apa yang ada di dalam hatimu atau kamu menyembunyikan, niscaya Allah akan membuat perhitungan dengan kamu tentang perbuatanmu itu. Maka Allah mengampuni siapa yang dikehendaki-Nya dan menyiksa siapa yang dikehendaki-Nya; dan Allah Maha Kuasa atas segala sesuatu. (285) Rasul telah beriman kepada Al Quran yang diturunkan kepadanya dari Tuhannya, demikian pula orang-orang yang beriman. Semuanya beriman kepada Allah, malaikat-malaikat-Nya, kitab-kitab-Nya dan rasul-rasul-Nya. (Mereka mengatakan): \"Kami tidak membeda-bedakan antara seseorangpun (dengan yang lain) dari rasul-rasul-Nya\", dan mereka mengatakan: \"Kami dengar dan kami taat\". (Mereka berdoa): \"Ampunilah kami ya Tuhan kami dan kepada Engkaulah tempat kembali\". (286) Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya. Ia mendapat pahala (dari kebajikan) yang diusahakannya dan ia mendapat siksa (dari kejahatan) yang dikerjakannya. (Mereka berdoa): \"Ya Tuhan kami, janganlah Engkau hukum kami jika kami lupa atau kami tersalah. Ya Tuhan kami, janganlah Engkau bebankan kepada kami beban yang berat sebagaimana Engkau bebankan kepada orang-orang sebelum kami. Ya Tuhan kami, janganlah Engkau pikulkan kepada kami apa yang tak sanggup kami memikulnya. Beri maaflah kami; ampunilah kami; dan rahmatilah kami. Engkaulah Penolong kami, maka tolonglah kami terhadap kaum yang kafir\".",
+          "source": "Sirrun Najah Wa Salamah • Ayatul Hirzi (QS. Al-Baqarah: 284–286)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "tahlil-irhamna-istighfar",
+          "number": 14,
+          "title": "Permohonan Rahmat & Istighfar",
+          "arabic": "إِرْحَمْنَا يَا أَرْحَمَ الرَّاحِمِينَ (٧×) • أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ (٣×)",
+          "latin": "Irhamnaa yaa arhamar-raahimiin (7×). Astaghfirullaahal-'azhiim (3×).",
+          "translation": "Kasihanilah kami wahai Dzat Yang Maha Pengasih (7×). Aku memohon ampun kepada Allah Yang Maha Agung (3×).",
+          "source": "Susunan Tahlil Ahlussunnah wal Jama'ah",
+          "repeat": 3,
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "tahlil-dzikir-utama",
+          "number": 15,
+          "title": "Bacaan Tahlil (Laa ilaaha illallaah)",
+          "arabic": "أَفْضَلُ الذِّكْرِ فَاعْلَمْ أَنَّهُ: لَا إِلٰهَ إِلَّا اللَّهُ حَيٌّ مَوْجُودٌ • لَا إِلٰهَ إِلَّا اللَّهُ حَيٌّ مَعْبُودٌ • لَا إِلٰهَ إِلَّا اللَّهُ حَيٌّ بَاقٍ، لَا إِلٰهَ إِلَّا اللَّهُ",
+          "latin": "Afdhaludz-dzikri fa'lam annahu: Laa ilaaha illallaahu hayyum-maujuud. Laa ilaaha illallaahu hayyum-ma'buud. Laa ilaaha illallaahu hayyum-baaq. Laa ilaaha illallaah (33× / 100×).",
+          "translation": "Sebaik-baik dzikir ketahuilah bahwasanya: Tiada Tuhan selain Allah Yang Maha Hidup lagi Ada, Yang Disembah, Yang Kekal. Tiada Tuhan selain Allah.",
+          "source": "Susunan Tahlil Ahlussunnah wal Jama'ah",
+          "repeat": 33,
+          "repeat_options": [
+            33,
+            100
+          ],
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "tahlil-syahadat-penutup",
+          "number": 16,
+          "title": "Kalimat Tauhid & Shalawat Penutup Tahlil",
+          "arabic": "لَا إِلٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، اللَّهُمَّ صَلِّ عَلَىٰ سَيِّدِنَا مُحَمَّدٍ، اللَّهُمَّ صَلِّ عَلَيْهِ وَسَلِّمْ",
+          "latin": "Laa ilaaha illallaahu Muhammadur-rasuulullaahi shallallaahu 'alaihi wa sallam. Allaahumma shalli 'alaa sayyidinaa Muhammadin, Allaahumma shalli 'alaihi wa sallim (3×).",
+          "translation": "Tiada Tuhan selain Allah, Nabi Muhammad adalah utusan Allah SAW. Ya Allah, limpahkanlah rahmat atas junjungan kami Nabi Muhammad, limpahkanlah rahmat dan keselamatan kepadanya.",
+          "source": "Susunan Tahlil Ahlussunnah wal Jama'ah",
+          "repeat": 3,
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "tahlil-tasbih-tahmid",
+          "number": 17,
+          "title": "Tasbih Tahlil (Subhaanallaahi wa bihamdih)",
+          "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+          "latin": "Subhaanallaahi wa bihamdihi, subhaanallaahil-'azhiim.",
+          "translation": "Maha Suci Allah dengan segala puji bagi-Nya, Maha Suci Allah Yang Maha Agung.",
+          "source": "HR. Al-Bukhari (no. 6406) & Muslim (no. 2694)",
+          "repeat": 33,
+          "from_sirrun_najah": false
+        },
+        {
+          "id": "tahlil-al-ahzab-56",
+          "number": 18,
+          "title": "Shalawat (QS. Al-Ahzab: 56)",
+          "arabic": "إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا",
+          "latin": "Innallaaha wa malaa-ikatahu yushalluuna 'alan-nabiyyi yaa ayyuhal-ladziina aamanuu shalluu 'alaihi wa sallimuu tasliimaa.",
+          "translation": "Sesungguhnya Allah dan para malaikat-Nya bershalawat untuk Nabi. Wahai orang-orang yang beriman, bershalawatlah kalian untuknya dan ucapkanlah salam dengan penuh penghormatan.",
+          "source": "QS. Al-Ahzab: 56",
+          "repeat": 1,
+          "from_sirrun_najah": false
+        }
+      ]
+    },
+    {
+      "id": "doa-tahlil-dan-arwah",
+      "number": 3,
+      "title": "3. Doa Tahlil & Doa Khusus Ahli Kubur",
+      "arabic_title": "دُعَاءُ التَّهْلِيلِ وَالْأَرْوَاحِ",
+      "description": "Doa maghfirah dan pengampunan untuk kedua orang tua, guru, serta ahli kubur kaum muslimin.",
+      "items": [
+        {
+          "id": "tahlil-doa-maghfirah-sn",
+          "number": 19,
+          "title": "Doa Maghfirah Orang Tua & Kaum Muslimin (Sirrun Najah)",
+          "arabic": "اَللّٰهُمَّ إِنَّا نَسْتَحْفِظُكَ وَنَسْتَوْدِعُكَ أَدْيَانَنَا وَأَنْفُسَنَا وَأَهْلَنَا وَأَمْوَالَنَا وَكُلَّ شَيْءٍ أَعْطَيْتَنَا. اَللّٰهُمَّ اجْعَلْنَا وَإِيَّاهُمْ فِي كَنَفِكَ وَعِيَاذِكَ وَجِوَارِكَ وَأَمْنِكَ وَحِفْظِكَ مِنْ كُلِّ شَيْطَانٍ مَرِيدٍ وَجَبَّارٍ عَنِيدٍ وَذِي عَيْنٍ وَذِي بَغْيٍ وَحَاسِدٍ وَسَارِقٍ وَسَاحِرٍ وَحَارِقٍ وَغَاضِبٍ وَعَائِنٍ وَظَالِمٍ وَفَتَّانٍ وَأَعْدَاءٍ وَأَسْلِحَةٍ وَقَهْرِ رِجَالٍ وَسُلْطَانٍ وَغَلَبَةِ دَيْنٍ وَشَرِّ كُلِّ ذِي شَرٍّ إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. اَللّٰهُمَّ جَمِّلْنَا وَإِيَّاهُمْ بِالْعَافِيَةِ وَالسَّلَامَةِ وَحَقِّقْنَا وَإِيَّاهُمْ بِالتَّقْوَى وَالْإِسْتِقَامَةِ وَأَعِذْنَا وَإِيَّاهُمْ مِنْ مُوجِبَاتِ النَّدَامَةِ إِنَّكَ سَمِيعُ الدُّعَاءِ.",
+          "latin": "Allaahummaghfir lanaa wa liwaalidiinaa wa aulaadinaa wa limasyaayikhinaa wa li-ikhwaaninaa fid-diini wa li-ash-haabinaa wa li-ashdiqaa-inaa wa li-ahibbaa-inaa wa liman aushaanaa wastaushaanaa bil-faatihati wad-da'awaatil-khairaati wa lijamii'il-muslimiina wal-muslimaati wal-mu'miniina wal-mu'minaat...",
+          "translation": "Ya Allah, kami memohon penjagaan dan menitipkan kepada-Mu agama kami, diri kami, keluarga kami, harta kami, dan segala sesuatu yang Engkau berikan kepada kami. Lindungilah kami dari setiap setan durhaka, penguasa zalim, penyakit ain, pendengki, pencuri, penyihir, musuh, lilitan hutang, serta kejahatan segala yang jahat. Hiasilah kami dengan afiat dan keselamatan serta istiqamah.",
+          "source": "Sirrun Najah Wa Salamah • Doa Utama (Hal. 53–54)",
+          "repeat": 1,
+          "from_sirrun_najah": true
+        },
+        {
+          "id": "tahlil-doa-arwah-ahli-kubur",
+          "number": 20,
+          "title": "Doa Tahlil & Permohonan Rahmat bagi Ahli Kubur",
+          "arabic": "اللَّهُمَّ تَقَبَّلْ وَأَوْصِلْ ثَوَابَ مَا قَرَأْنَاهُ مِنَ الْقُرْآنِ الْعَظِيمِ وَمَا هَلَّلْنَا وَمَا سَبَّحْنَا وَمَا اسْتَغْفَرْنَا وَمَا صَلَّيْنَا عَلَىٰ سَيِّدِنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ هَدِيَّةً وَاصِلَةً وَرَحْمَةً نَازِلَةً وَبَرَكَةً شَامِلَةً إِلَىٰ حَضْرَةِ حَبِيبِنَا وَشَفِيعِنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، ثُمَّ إِلَىٰ أَرْوَاحِ آبَائِنَا وَأُمَّهَاتِنَا وَأَجْدَادِنَا وَجَدَّاتِنَا وَمَشَايِخِنَا وَأَهْلِ الْقُبُورِ مِنَ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ، اللَّهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ، اللَّهُمَّ أَنْزِلِ الرَّحْمَةَ وَالْمَغْفِرَةَ عَلَىٰ أَهْلِ الْقُبُورِ مِنْ أَهْلِ لَا إِلٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ، سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ وَسَلَامٌ عَلَى الْمُرْسَلِينَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+          "latin": "Allaahumma taqabbal wa aushil tsawaaba maa qara'naahu minal-qur-aanil-'azhiimi wa maa hallalnaa wa maa sabbahnaa wa mastaghfarnaa wa maa shallainaa 'alaa sayyidinaa Muhammadin shallallaahu 'alaihi wa sallama hadiyyatan waashilatan wa rahmatan naazilatan wa barakatan syaamilatan ilaa hadhrati habiibinaa Muhammadin SAW, tsumma ilaa arwaahi aabaa-inaa wa ummahaatinaa wa ajdaadinaa wa jaddaatinaa wa masyaayikhinaa wa ahlil-qubuuri minal-muslimiina wal-muslimaat. Allaahummagh-fir lahum warhamhum wa 'aafihim wa'fu 'anhum...",
+          "translation": "Ya Allah, terimalah dan sampaikanlah pahala bacaan Al-Qur'an yang agung, tahlil, tasbih, istighfar, dan shalawat yang telah kami baca sebagai hadiah yang sampai, rahmat yang turun, dan berkah yang meliputi kepada hadirat kekasih kami Nabi Muhammad SAW, kemudian kepada arwah ayah ibu kami, kakek nenek kami, guru-guru kami, dan seluruh ahli kubur kaum muslimin dan muslimat. Ya Allah ampunilah mereka, rahmatilah mereka, sejahterakanlah dan maafkanlah mereka. Turunkanlah rahmat dan ampunan atas ahli kubur pengucap Laa ilaaha illallaah Muhammadur-rasuulullaah.",
+          "source": "Doa Tahlil Ulama Pesantren & Penutup Sirrun Najah",
+          "repeat": 1,
+          "from_sirrun_najah": false
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "number": 1,
+      "title": "Niat Menghadiahkan Pahala untuk Orang Tua & Guru",
+      "description": "Sebelum memulai tahlil, niatkan pahala bacaan untuk kedua orang tua, keluarga yang telah wafat, serta guru-guru kita."
+    },
+    {
+      "number": 2,
+      "title": "Membaca Surat Yasin Terlebih Dahulu (Opsional)",
+      "description": "Bila tahlil dilaksanakan lengkap bersama Surat Yasin, Anda dapat membuka Surat Yasin terlebih dahulu di menu Sirrun Najah Wa Salamah."
+    }
+  ]
+}

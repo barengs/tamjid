@@ -66,7 +66,7 @@ class GuardianCardWidget extends StatelessWidget {
           height: cardHeight,
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(10.0),
+            borderRadius: BorderRadius.circular(5),
             border: Border.all(color: AppTheme.slate200, width: 0.8),
             boxShadow: [
               BoxShadow(
@@ -77,7 +77,7 @@ class GuardianCardWidget extends StatelessWidget {
             ],
           ),
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(9.2),
+            borderRadius: BorderRadius.circular(4),
             child: Stack(
               children: [
                 // 1. Template Background Gambar Web Backend (guardian_front_template)
@@ -410,7 +410,7 @@ class GuardianCardWidget extends StatelessWidget {
             : profile.id.toString();
 
         return Dialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
           elevation: 10,
           backgroundColor: Colors.white,
           child: Container(
@@ -452,7 +452,7 @@ class GuardianCardWidget extends StatelessWidget {
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(6),
                     border: Border.all(color: AppTheme.slate200, width: 1),
                     boxShadow: [
                       BoxShadow(

@@ -202,14 +202,14 @@ class _StudentLandscapeCard extends StatelessWidget {
 
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(6),
       child: InkWell(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(6),
         onTap: onTap,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(6),
             border: Border.all(
               color: isActive
                   ? AppTheme.emerald500.withValues(alpha: 0.45)
@@ -293,7 +293,7 @@ class _StudentLandscapeCard extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: AppTheme.emerald50,
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             student.statusLabel,

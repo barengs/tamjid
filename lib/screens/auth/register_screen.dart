@@ -99,7 +99,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(6),
                   border: Border.all(color: AppTheme.slate200),
                 ),
                 child: Form(
@@ -112,7 +112,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         decoration: InputDecoration(
                           labelText: 'Nama Lengkap Wali',
                           prefixIcon: const Icon(Icons.badge_outlined, color: AppTheme.slate400),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(5)),
                         ),
                         validator: (val) =>
                             val == null || val.trim().isEmpty ? 'Nama wajib diisi' : null,
@@ -126,7 +126,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         decoration: InputDecoration(
                           labelText: 'Alamat Email',
                           prefixIcon: const Icon(Icons.email_outlined, color: AppTheme.slate400),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(5)),
                         ),
                         validator: (val) {
                           if (val == null || val.trim().isEmpty) return 'Email wajib diisi';
@@ -146,7 +146,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           hintText: '3201xxxxxxxxxxxx',
                           counterText: '',
                           prefixIcon: const Icon(Icons.credit_card_outlined, color: AppTheme.slate400),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(5)),
                           helperText: 'Diperlukan untuk menghubungkan data santri otomatis',
                           helperMaxLines: 2,
                         ),
@@ -172,7 +172,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           labelText: 'Nomor HP / WhatsApp (Opsional)',
                           hintText: '0812xxxxxxxx',
                           prefixIcon: const Icon(Icons.phone_outlined, color: AppTheme.slate400),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(5)),
                         ),
                         validator: (val) {
                           if (val != null && val.trim().isNotEmpty) {
@@ -199,7 +199,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ),
                             onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                           ),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(5)),
                         ),
                         validator: (val) {
                           if (val == null || val.isEmpty) return 'Kata sandi wajib diisi';
@@ -216,7 +216,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         decoration: InputDecoration(
                           labelText: 'Ulangi Kata Sandi',
                           prefixIcon: const Icon(Icons.lock_reset, color: AppTheme.slate400),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(5)),
                         ),
                         validator: (val) {
                           if (val != _passwordController.text) {
@@ -236,7 +236,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             backgroundColor: AppTheme.emerald600,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(5),
                             ),
                           ),
                           child: isLoading

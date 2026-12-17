@@ -97,7 +97,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
           ),
           backgroundColor: AppTheme.emerald600,
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
         ),
       );
     } else {
@@ -112,7 +112,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
           ),
           backgroundColor: AppTheme.rose500,
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
         ),
       );
     }
@@ -149,7 +149,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
           ),
           backgroundColor: AppTheme.emerald600,
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
         ),
       );
     } else {
@@ -164,7 +164,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
           ),
           backgroundColor: AppTheme.rose500,
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
         ),
       );
     }
@@ -237,7 +237,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: AppTheme.emerald50,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(6),
                 border: Border.all(color: AppTheme.emerald100),
               ),
               child: Row(
@@ -247,7 +247,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                     height: 44,
                     decoration: BoxDecoration(
                       color: AppTheme.emerald600,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(5),
                     ),
                     child: const Icon(
                       Icons.badge_rounded,
@@ -278,7 +278,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                               ),
                               decoration: BoxDecoration(
                                 color: AppTheme.emerald600.withValues(alpha: 0.15),
-                                borderRadius: BorderRadius.circular(8),
+                                borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
                                 parentAs,
@@ -420,7 +420,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(6),
                   ),
                 ),
               ),
@@ -445,7 +445,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(6),
                 border: Border.all(color: AppTheme.slate200),
                 boxShadow: [
                   BoxShadow(
@@ -641,7 +641,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(6),
                   ),
                 ),
               ),
@@ -666,23 +666,23 @@ class _EditProfileScreenState extends State<EditProfileScreen>
       suffixIcon: suffixIcon,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(color: AppTheme.slate200),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(color: AppTheme.slate200),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(color: AppTheme.emerald600, width: 1.5),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(color: AppTheme.rose500),
       ),
       focusedErrorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(6),
         borderSide: const BorderSide(color: AppTheme.rose500, width: 1.5),
       ),
     );

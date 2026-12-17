@@ -55,7 +55,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ],
           ),
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
         ),
       );
     }
@@ -79,7 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   height: 80,
                   decoration: BoxDecoration(
                     color: AppTheme.emerald600,
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: BorderRadius.circular(6),
                     boxShadow: [
                       BoxShadow(
                         color: AppTheme.emerald600.withValues(alpha: 0.3),
@@ -89,7 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ],
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: BorderRadius.circular(6),
                     child: Padding(
                       padding: const EdgeInsets.all(8),
                       child: Image.asset(
@@ -101,7 +101,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 20),
                 const Text(
-                  'TAMJID WALI',
+                  'E-PANYEPPEN',
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w800,
@@ -124,7 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(6),
                     border: Border.all(color: AppTheme.slate200),
                     boxShadow: [
                       BoxShadow(
@@ -147,7 +147,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             hintText: 'Contoh: 3201... / 0812... / email@...',
                             prefixIcon: const Icon(Icons.person_outline, color: AppTheme.slate400),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(5),
                             ),
                           ),
                           validator: (val) {
@@ -173,7 +173,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                             ),
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(5),
                             ),
                           ),
                           validator: (val) {
@@ -194,7 +194,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               foregroundColor: Colors.white,
                               elevation: 0,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(5),
                               ),
                             ),
                             child: isLoading

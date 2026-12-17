@@ -137,7 +137,7 @@ class _HostelScreenState extends State<HostelScreen> {
             Color(0xFF14B8A6), // Teal 500
           ],
         ),
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(6),
         boxShadow: [
           BoxShadow(
             color: AppTheme.teal600.withValues(alpha: 0.28),
@@ -156,7 +156,7 @@ class _HostelScreenState extends State<HostelScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(6),
                 ),
                 child: const Row(
                   children: [
@@ -235,7 +235,7 @@ class _HostelScreenState extends State<HostelScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(6),
         border: Border.all(color: AppTheme.slate200),
       ),
       child: Row(
@@ -244,7 +244,7 @@ class _HostelScreenState extends State<HostelScreen> {
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               color: color.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(5),
             ),
             child: Icon(icon, color: color, size: 20),
           ),
@@ -282,7 +282,7 @@ class _HostelScreenState extends State<HostelScreen> {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppTheme.slate100,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(6),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
