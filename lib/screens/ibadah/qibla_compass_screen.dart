@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../services/ibadah_location_service.dart';
+import '../../services/nearby_mosque_service.dart';
 import '../../services/qibla_service.dart';
 import 'ibadah_location_picker.dart';
 
@@ -25,6 +26,12 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
   bool _hasCompassEvent = false;
   bool _isLoadingGps = false;
 
+  List<NearbyMosque> _nearbyMosques = [];
+  bool _isLoadingMosques = false;
+  String? _mosqueError;
+  int _mosqueRadiusMeters = 5000;
+  int _mosqueRequestId = 0;
+
   @override
   void initState() {
     super.initState();
@@ -42,6 +49,48 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
     final loc = await IbadahLocationService.loadSavedLocation();
     if (!mounted) return;
     setState(() => _location = loc);
+    await _loadNearbyMosques();
+  }
+
+  Future<void> _loadNearbyMosques({bool forceRefresh = false}) async {
+    final reqId = ++_mosqueRequestId;
+    setState(() {
+      _isLoadingMosques = true;
+      _mosqueError = null;
+    });
+
+    try {
+      final results = await NearbyMosqueService.fetchNearby(
+        lat: _location.lat,
+        lng: _location.lng,
+        radiusMeters: _mosqueRadiusMeters,
+        forceRefresh: forceRefresh,
+      );
+      if (!mounted || reqId != _mosqueRequestId) return;
+      setState(() {
+        _nearbyMosques = results;
+        _isLoadingMosques = false;
+      });
+    } catch (_) {
+      if (!mounted || reqId != _mosqueRequestId) return;
+      setState(() {
+        _mosqueError =
+            'Gagal memuat daftar masjid terdekat. Pastikan koneksi internet aktif atau buka Google Maps.';
+        _isLoadingMosques = false;
+      });
+    }
+  }
+
+  Future<void> _openExternalMapUrl(String url) async {
+    final ok = await NearbyMosqueService.openExternalUrl(url);
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Tidak dapat membuka aplikasi peta pada perangkat ini.'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
   }
 
   void _listenCompass() {
@@ -76,13 +125,19 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
         _location = gpsLoc;
       }
     });
+    if (gpsLoc != null) {
+      await _loadNearbyMosques();
+    }
   }
 
   void _openCityPicker() {
     showIbadahLocationPicker(
       context: context,
       currentLocation: _location,
-      onSelected: (loc) => setState(() => _location = loc),
+      onSelected: (loc) {
+        setState(() => _location = loc);
+        _loadNearbyMosques();
+      },
       onGpsRequested: _useGpsLocation,
     );
   }
@@ -245,6 +300,8 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
               ),
             ],
           ),
+          const SizedBox(height: 14),
+          _buildNearbyMosquesCard(),
           const SizedBox(height: 14),
           Container(
             padding: const EdgeInsets.all(14),
@@ -528,6 +585,404 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
               fontSize: 11,
               fontWeight: FontWeight.w700,
               color: AppTheme.emerald700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildNearbyMosquesCard() {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: AppTheme.slate200),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(7),
+                decoration: BoxDecoration(
+                  color: AppTheme.emerald50,
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: const Icon(
+                  Icons.mosque_rounded,
+                  size: 18,
+                  color: AppTheme.emerald700,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Masjid Terdekat',
+                      style: TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w800,
+                        color: AppTheme.slate900,
+                      ),
+                    ),
+                    Text(
+                      'Sekitar ${_location.name}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        color: AppTheme.slate500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: 'Muat ulang masjid terdekat',
+                visualDensity: VisualDensity.compact,
+                onPressed: _isLoadingMosques
+                    ? null
+                    : () => _loadNearbyMosques(forceRefresh: true),
+                icon: const Icon(
+                  Icons.refresh_rounded,
+                  size: 20,
+                  color: AppTheme.emerald700,
+                ),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => _openExternalMapUrl(
+                  NearbyMosqueService.googleMapsSearchUrl(
+                    _location.lat,
+                    _location.lng,
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppTheme.emerald800,
+                  side: const BorderSide(color: AppTheme.emerald400),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 6,
+                  ),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                ),
+                icon: const Icon(Icons.map_rounded, size: 15),
+                label: const Text(
+                  'Buka Maps',
+                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              const Text(
+                'Radius:',
+                style: TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w700,
+                  color: AppTheme.slate600,
+                ),
+              ),
+              const SizedBox(width: 8),
+              for (final r in [2000, 5000, 10000])
+                Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: InkWell(
+                    onTap: () {
+                      if (_mosqueRadiusMeters == r) return;
+                      setState(() => _mosqueRadiusMeters = r);
+                      _loadNearbyMosques();
+                    },
+                    borderRadius: BorderRadius.circular(5),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: _mosqueRadiusMeters == r
+                            ? AppTheme.emerald700
+                            : AppTheme.slate50,
+                        borderRadius: BorderRadius.circular(5),
+                        border: Border.all(
+                          color: _mosqueRadiusMeters == r
+                              ? AppTheme.emerald700
+                              : AppTheme.slate200,
+                        ),
+                      ),
+                      child: Text(
+                        '${r ~/ 1000} km',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                          color: _mosqueRadiusMeters == r
+                              ? Colors.white
+                              : AppTheme.slate700,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          if (_isLoadingMosques)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 16),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: AppTheme.emerald600,
+                    ),
+                  ),
+                  SizedBox(width: 10),
+                  Text(
+                    'Mencari masjid terdekat...',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      color: AppTheme.slate600,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            )
+          else if (_mosqueError != null)
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppTheme.slate50,
+                borderRadius: BorderRadius.circular(5),
+                border: Border.all(color: AppTheme.slate200),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    _mosqueError!,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppTheme.slate600,
+                      height: 1.4,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      OutlinedButton.icon(
+                        onPressed: () => _loadNearbyMosques(forceRefresh: true),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppTheme.emerald800,
+                          side: const BorderSide(color: AppTheme.emerald400),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                        ),
+                        icon: const Icon(Icons.refresh_rounded, size: 16),
+                        label: const Text(
+                          'Coba Lagi',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      ElevatedButton.icon(
+                        onPressed: () => _openExternalMapUrl(
+                          NearbyMosqueService.googleMapsSearchUrl(
+                            _location.lat,
+                            _location.lng,
+                          ),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppTheme.emerald700,
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                        ),
+                        icon: const Icon(Icons.map_rounded, size: 16),
+                        label: const Text(
+                          'Cari di Google Maps',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            )
+          else if (_nearbyMosques.isEmpty)
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: AppTheme.slate50,
+                borderRadius: BorderRadius.circular(5),
+                border: Border.all(color: AppTheme.slate200),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    'Belum ada masjid terdata dalam radius ${_mosqueRadiusMeters ~/ 1000} km.',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppTheme.slate600,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: OutlinedButton.icon(
+                      onPressed: () => _openExternalMapUrl(
+                        NearbyMosqueService.googleMapsSearchUrl(
+                          _location.lat,
+                          _location.lng,
+                        ),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppTheme.emerald800,
+                        side: const BorderSide(color: AppTheme.emerald400),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                      ),
+                      icon: const Icon(Icons.map_rounded, size: 16),
+                      label: const Text(
+                        'Cari di Google Maps',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            )
+          else
+            Column(
+              children: [
+                for (var i = 0; i < _nearbyMosques.length; i++) ...[
+                  if (i > 0) const SizedBox(height: 8),
+                  _buildMosqueTile(_nearbyMosques[i]),
+                ],
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMosqueTile(NearbyMosque mosque) {
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: AppTheme.slate50,
+        borderRadius: BorderRadius.circular(5),
+        border: Border.all(color: AppTheme.slate200),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(5),
+              border: Border.all(color: AppTheme.emerald100),
+            ),
+            child: const Icon(
+              Icons.mosque_rounded,
+              size: 18,
+              color: AppTheme.emerald700,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  mosque.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: AppTheme.slate900,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  mosque.address,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: AppTheme.slate500,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppTheme.emerald50,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(
+                    '${mosque.formattedDistance} • ${mosque.directionLabel}',
+                    style: const TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppTheme.emerald800,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          ElevatedButton.icon(
+            onPressed: () =>
+                _openExternalMapUrl(mosque.googleMapsDirectionsUrl),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.emerald700,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(5),
+              ),
+            ),
+            icon: const Icon(Icons.directions_rounded, size: 15),
+            label: const Text(
+              'Rute',
+              style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
             ),
           ),
         ],

@@ -3,6 +3,7 @@ package id.or.tamjid.mobile
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.hardware.Sensor
 import android.hardware.SensorEvent
@@ -11,6 +12,7 @@ import android.hardware.SensorManager
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -62,6 +64,26 @@ class MainActivity : FlutterActivity() {
                         val hasAccel = manager?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) != null
                         val hasMag = manager?.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD) != null
                         result.success(hasRotation || (hasAccel && hasMag))
+                    }
+                    "openExternalUrl" -> {
+                        val url = call.argument<String>("url")
+                        if (url.isNullOrBlank()) {
+                            result.error("INVALID_URL", "URL peta tidak valid.", null)
+                        } else {
+                            try {
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url)).apply {
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                                startActivity(intent)
+                                result.success(true)
+                            } catch (e: Exception) {
+                                result.error(
+                                    "OPEN_URL_FAILED",
+                                    e.message ?: "Tidak dapat membuka aplikasi peta.",
+                                    null
+                                )
+                            }
+                        }
                     }
                     else -> result.notImplemented()
                 }

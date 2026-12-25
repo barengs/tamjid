@@ -32,15 +32,13 @@ class _SplashScreenState extends State<SplashScreen>
       parent: _controller,
       curve: const Interval(0.25, 1.0, curve: Curves.easeOut),
     );
-    _greetingSlide = Tween<Offset>(
-      begin: const Offset(0, 0.14),
-      end: Offset.zero,
-    ).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.25, 1.0, curve: Curves.easeOutCubic),
-      ),
-    );
+    _greetingSlide =
+        Tween<Offset>(begin: const Offset(0, 0.14), end: Offset.zero).animate(
+          CurvedAnimation(
+            parent: _controller,
+            curve: const Interval(0.25, 1.0, curve: Curves.easeOutCubic),
+          ),
+        );
     _controller.forward();
   }
 
@@ -60,10 +58,7 @@ class _SplashScreenState extends State<SplashScreen>
           height: 1,
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                Colors.transparent,
-                goldSoft.withValues(alpha: 0.75),
-              ],
+              colors: [Colors.transparent, goldSoft.withValues(alpha: 0.75)],
             ),
           ),
         ),
@@ -88,10 +83,7 @@ class _SplashScreenState extends State<SplashScreen>
           height: 1,
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                goldSoft.withValues(alpha: 0.75),
-                Colors.transparent,
-              ],
+              colors: [goldSoft.withValues(alpha: 0.75), Colors.transparent],
             ),
           ),
         ),
@@ -160,8 +152,9 @@ class _SplashScreenState extends State<SplashScreen>
                                         color: const Color(0xFFFEF9C3),
                                         shadows: [
                                           Shadow(
-                                            color: Colors.black
-                                                .withValues(alpha: 0.28),
+                                            color: Colors.black.withValues(
+                                              alpha: 0.28,
+                                            ),
                                             offset: const Offset(0, 2),
                                             blurRadius: 6,
                                           ),
@@ -191,7 +184,7 @@ class _SplashScreenState extends State<SplashScreen>
                       ),
                       const SizedBox(height: 24),
                       const Text(
-                        'WLAI PANYEPPEN',
+                        'WALI SANTRI PANYEPPEN',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 30,

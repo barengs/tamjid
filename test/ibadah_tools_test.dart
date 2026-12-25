@@ -8,6 +8,7 @@ import 'package:tamjid/screens/ibadah/prayer_times_screen.dart';
 import 'package:tamjid/screens/ibadah/qibla_compass_screen.dart';
 import 'package:tamjid/services/hijri_calendar_service.dart';
 import 'package:tamjid/services/ibadah_location_service.dart';
+import 'package:tamjid/services/nearby_mosque_service.dart';
 import 'package:tamjid/services/prayer_time_service.dart';
 import 'package:tamjid/services/qibla_service.dart';
 
@@ -15,19 +16,32 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const locationChannel = MethodChannel('id.or.tamjid.mobile/location');
+  final openedUrls = <String>[];
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
+    openedUrls.clear();
+    NearbyMosqueService.debugFetcher = null;
+    NearbyMosqueService.clearCache();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(locationChannel, (call) async {
       if (call.method == 'isCompassAvailable') {
         return false;
+      }
+      if (call.method == 'openExternalUrl') {
+        final args = call.arguments as Map?;
+        if (args?['url'] != null) {
+          openedUrls.add(args!['url'].toString());
+        }
+        return true;
       }
       return null;
     });
   });
 
   tearDown(() {
+    NearbyMosqueService.debugFetcher = null;
+    NearbyMosqueService.clearCache();
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(locationChannel, null);
   });
@@ -177,7 +191,75 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('QiblaCompassScreen handles missing compass sensor gracefully and switches city', (tester) async {
+  test('NearbyMosqueService parses Overpass nodes & ways, computes distance/bearing, and sorts nearest first', () {
+    final parsed = NearbyMosqueService.parseOverpassResponse(
+      {
+        'elements': [
+          {
+            'type': 'way',
+            'id': 200,
+            'center': {'lat': -7.0650, 'lon': 113.4450},
+            'tags': {
+              'name': 'Masjid Agung Jauh',
+              'addr:street': 'Jl. Raya Pamekasan',
+              'addr:city': 'Pamekasan',
+            },
+          },
+          {
+            'type': 'node',
+            'id': 100,
+            'lat': -7.0720,
+            'lon': 113.4350,
+            'tags': {
+              'name': 'Masjid Jami Al-Miftah',
+              'addr:village': 'Palengaan',
+            },
+          },
+        ],
+      },
+      originLat: -7.0750,
+      originLng: 113.4333,
+    );
+
+    expect(parsed.length, 2);
+    expect(parsed[0].name, 'Masjid Jami Al-Miftah');
+    expect(parsed[0].distanceMeters, lessThan(parsed[1].distanceMeters));
+    expect(parsed[0].formattedDistance, endsWith(' m'));
+    expect(parsed[1].formattedDistance, endsWith(' km'));
+    expect(parsed[0].address, 'Palengaan');
+    expect(parsed[1].address, 'Jl. Raya Pamekasan, Pamekasan');
+  });
+
+  testWidgets('QiblaCompassScreen handles missing compass sensor, renders nearby mosques, opens route, and switches city', (tester) async {
+    final fetcherCalls = <(double, double, int)>[];
+    NearbyMosqueService.debugFetcher = (lat, lng, radius) async {
+      fetcherCalls.add((lat, lng, radius));
+      if (lat > -6.5) {
+        return const [
+          NearbyMosque(
+            id: 'node_jkt',
+            name: 'Masjid Istiqlal',
+            address: 'Sawah Besar, Jakarta Pusat',
+            lat: -6.1702,
+            lng: 106.8314,
+            distanceMeters: 1850,
+            bearingDeg: 350,
+          ),
+        ];
+      }
+      return const [
+        NearbyMosque(
+          id: 'node_pmk',
+          name: 'Masjid Jami Panyeppen',
+          address: 'Potoan Laok, Palengaan',
+          lat: -7.0725,
+          lng: 113.4342,
+          distanceMeters: 295,
+          bearingDeg: 20,
+        ),
+      ];
+    };
+
     await tester.pumpWidget(const MaterialApp(home: QiblaCompassScreen()));
     await tester.pumpAndSettle();
 
@@ -187,6 +269,30 @@ void main() {
     expect(find.text("Jarak Ka'bah"), findsOneWidget);
     expect(find.textContaining('Mode Statis'), findsOneWidget);
 
+    // Scroll ke section Masjid Terdekat & uji tampilannya
+    await tester.scrollUntilVisible(
+      find.text('Masjid Jami Panyeppen'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Masjid Terdekat'), findsOneWidget);
+    expect(find.text('Masjid Jami Panyeppen'), findsOneWidget);
+    expect(find.text('295 m • Utara'), findsOneWidget);
+
+    // Ketuk tombol Rute dan pastikan MethodChannel openExternalUrl dipanggil
+    await tester.ensureVisible(find.text('Rute').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Rute').first);
+    await tester.pumpAndSettle();
+    expect(openedUrls.length, 1);
+    expect(openedUrls.first, contains('google.com/maps/dir/'));
+
+    // Ubah radius menjadi 10 km
+    await tester.tap(find.text('10 km'));
+    await tester.pumpAndSettle();
+    expect(fetcherCalls.any((c) => c.$3 == 10000), isTrue);
+
+    // Ganti kota ke Jakarta Pusat & muat ulang masjid terdekat
     await tester.tap(find.byIcon(Icons.location_city_rounded));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Jakarta');
@@ -194,6 +300,12 @@ void main() {
     await tester.tap(find.text('Jakarta Pusat'));
     await tester.pumpAndSettle();
 
+    expect(find.text('Masjid Istiqlal'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Jakarta Pusat'),
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Jakarta Pusat'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

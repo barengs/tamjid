@@ -212,7 +212,7 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                     if (activeStudent != null) ...[
                       const SizedBox(height: 16),
 
-                      // 2. Tombol Cepat: Kepesantrenan, Pendidikan, Presensi, Keuangan, Kamtib
+                      // 2. Tombol Cepat: Biodata, Pendidikan, Presensi, Keuangan, Kamtib
                       StudentQuickActionBar(
                         selectedTab: _selectedTab,
                         onSelect: (tab) {

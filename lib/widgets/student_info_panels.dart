@@ -34,7 +34,7 @@ class StudentQuickActionBar extends StatelessWidget {
       child: Row(
         children: [
           _QuickTabButton(
-            label: 'Kepesantrenan',
+            label: 'Biodata',
             icon: Icons.mosque_rounded,
             accentColor: AppTheme.emerald600,
             isSelected: selectedTab == StudentQuickTab.kepesantrenan,
