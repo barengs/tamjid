@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/notifications/fcm_service.dart';
@@ -7,6 +8,7 @@ import '../../providers/auth_provider.dart';
 import '../../providers/finance_provider.dart';
 import '../../providers/kesantrian_provider.dart';
 import '../../providers/student_provider.dart';
+import '../../services/nearby_mosque_service.dart';
 import '../../widgets/guardian_card_widget.dart';
 import '../registration/history_screen.dart';
 import 'edit_profile_screen.dart';
@@ -197,7 +199,14 @@ class ProfileScreen extends StatelessWidget {
                           ),
                         );
                       },
+                    ),
+                    _MenuRow(
+                      icon: Icons.delete_forever_outlined,
+                      label: 'Hapus Akun',
+                      subtitle: 'Hapus akun akses aplikasi E-Panyeppen Anda',
+                      isDanger: true,
                       isLast: true,
+                      onTap: () => _showDeleteAccountDialog(context, authProvider),
                     ),
                   ],
                 ),
@@ -232,6 +241,12 @@ class ProfileScreen extends StatelessWidget {
                           ),
                         );
                       },
+                    ),
+                    _MenuRow(
+                      icon: Icons.support_agent_rounded,
+                      label: 'Hubungi Admin (WhatsApp)',
+                      subtitle: '+62 851 1141 0197 • Layanan Bantuan E-Panyeppen',
+                      onTap: () => _openAdminWhatsApp(context),
                       isLast: true,
                     ),
                   ],
@@ -287,6 +302,50 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Future<void> _openAdminWhatsApp(BuildContext context) async {
+    const adminPhoneDisplay = '+62 851 1141 0197';
+    const waUrl =
+        'https://wa.me/6285111410197?text=Assalamu%27alaikum%20Admin%20E-Panyeppen%2C%20saya%20butuh%20bantuan.';
+    final opened = await NearbyMosqueService.openExternalUrl(waUrl);
+    if (!opened && context.mounted) {
+      await Clipboard.setData(const ClipboardData(text: adminPhoneDisplay));
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'WhatsApp tidak dapat dibuka. Nomor admin $adminPhoneDisplay telah disalin.',
+          ),
+          backgroundColor: AppTheme.emerald700,
+        ),
+      );
+    }
+  }
+
+  void _showDeleteAccountDialog(
+    BuildContext context,
+    AuthProvider authProvider,
+  ) {
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => _DeleteAccountDialog(
+        authProvider: authProvider,
+        onDeleted: () {
+          context.read<StudentProvider>().reset();
+          context.read<FinanceProvider>().reset();
+          context.read<KesantrianProvider>().reset();
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Akun Anda berhasil dihapus.'),
+              backgroundColor: AppTheme.emerald700,
+            ),
+          );
+          onLogout();
+        },
       ),
     );
   }
@@ -440,6 +499,7 @@ class _MenuRow extends StatelessWidget {
   final String subtitle;
   final VoidCallback onTap;
   final bool isLast;
+  final bool isDanger;
 
   const _MenuRow({
     required this.icon,
@@ -447,10 +507,14 @@ class _MenuRow extends StatelessWidget {
     required this.subtitle,
     required this.onTap,
     this.isLast = false,
+    this.isDanger = false,
   });
 
   @override
   Widget build(BuildContext context) {
+    final accentColor = isDanger ? AppTheme.rose500 : AppTheme.teal600;
+    final labelColor = isDanger ? AppTheme.rose500 : AppTheme.slate900;
+
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -467,7 +531,17 @@ class _MenuRow extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(icon, size: 19, color: AppTheme.teal600),
+              isDanger
+                  ? Container(
+                      width: 28,
+                      height: 28,
+                      decoration: BoxDecoration(
+                        color: AppTheme.rose500.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      child: Icon(icon, size: 18, color: accentColor),
+                    )
+                  : Icon(icon, size: 19, color: accentColor),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -475,10 +549,10 @@ class _MenuRow extends StatelessWidget {
                   children: [
                     Text(
                       label,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: AppTheme.slate900,
+                        color: labelColor,
                       ),
                     ),
                     Text(
@@ -505,6 +579,244 @@ class _MenuRow extends StatelessWidget {
 }
 
 /// Placeholder notifikasi — mengarahkan ke NotificationScreen
+class _DeleteAccountDialog extends StatefulWidget {
+  final AuthProvider authProvider;
+  final VoidCallback onDeleted;
+
+  const _DeleteAccountDialog({
+    required this.authProvider,
+    required this.onDeleted,
+  });
+
+  @override
+  State<_DeleteAccountDialog> createState() => _DeleteAccountDialogState();
+}
+
+class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
+  final _passwordController = TextEditingController();
+  final _reasonController = TextEditingController();
+
+  bool _obscurePassword = true;
+  bool _confirmed = false;
+  bool _isSubmitting = false;
+  String? _errorText;
+
+  @override
+  void dispose() {
+    _passwordController.dispose();
+    _reasonController.dispose();
+    super.dispose();
+  }
+
+  bool get _canSubmit =>
+      !_isSubmitting && _confirmed && _passwordController.text.isNotEmpty;
+
+  Future<void> _submit() async {
+    if (!_canSubmit) return;
+    setState(() {
+      _isSubmitting = true;
+      _errorText = null;
+    });
+
+    final error = await widget.authProvider.deleteAccount(
+      password: _passwordController.text,
+      reason: _reasonController.text,
+    );
+
+    if (!mounted) return;
+
+    if (error != null) {
+      setState(() {
+        _isSubmitting = false;
+        _errorText = error;
+      });
+      return;
+    }
+
+    Navigator.of(context).pop();
+    widget.onDeleted();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+      titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+      contentPadding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+      actionsPadding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+      title: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: AppTheme.rose500.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(5),
+            ),
+            child: const Icon(
+              Icons.warning_amber_rounded,
+              color: AppTheme.rose500,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 10),
+          const Expanded(
+            child: Text(
+              'Hapus Akun?',
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+                color: AppTheme.slate900,
+              ),
+            ),
+          ),
+        ],
+      ),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppTheme.rose500.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(5),
+                border: Border.all(
+                  color: AppTheme.rose500.withValues(alpha: 0.25),
+                ),
+              ),
+              child: const Text(
+                'Akun login E-Panyeppen Anda akan dinonaktifkan secara permanen. '
+                'Data akademik dan kepesantrenan santri tetap tersimpan aman di sistem pesantren.',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppTheme.slate700,
+                  height: 1.4,
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            TextField(
+              controller: _passwordController,
+              obscureText: _obscurePassword,
+              enabled: !_isSubmitting,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(
+                labelText: 'Konfirmasi Password',
+                hintText: 'Masukkan password akun Anda',
+                isDense: true,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                suffixIcon: IconButton(
+                  tooltip: _obscurePassword
+                      ? 'Tampilkan password'
+                      : 'Sembunyikan password',
+                  icon: Icon(
+                    _obscurePassword
+                        ? Icons.visibility_outlined
+                        : Icons.visibility_off_outlined,
+                    size: 18,
+                  ),
+                  onPressed: () =>
+                      setState(() => _obscurePassword = !_obscurePassword),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _reasonController,
+              enabled: !_isSubmitting,
+              maxLines: 2,
+              maxLength: 500,
+              decoration: InputDecoration(
+                labelText: 'Alasan penghapusan (opsional)',
+                hintText: 'Contoh: Sudah tidak digunakan / ganti akun',
+                isDense: true,
+                counterText: '',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(5),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              controlAffinity: ListTileControlAffinity.leading,
+              activeColor: AppTheme.rose500,
+              value: _confirmed,
+              onChanged: _isSubmitting
+                  ? null
+                  : (val) => setState(() => _confirmed = val == true),
+              title: const Text(
+                'Saya memahami bahwa penghapusan akun ini bersifat permanen.',
+                style: TextStyle(
+                  fontSize: 11.8,
+                  color: AppTheme.slate700,
+                  height: 1.3,
+                ),
+              ),
+            ),
+            if (_errorText != null) ...[
+              const SizedBox(height: 6),
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: AppTheme.rose500.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(5),
+                  border: Border.all(
+                    color: AppTheme.rose500.withValues(alpha: 0.35),
+                  ),
+                ),
+                child: Text(
+                  _errorText!,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: AppTheme.rose500,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _isSubmitting ? null : () => Navigator.of(context).pop(),
+          child: const Text('Batal'),
+        ),
+        ElevatedButton(
+          onPressed: _canSubmit ? _submit : null,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppTheme.rose500,
+            foregroundColor: Colors.white,
+            disabledBackgroundColor: AppTheme.slate200,
+            disabledForegroundColor: AppTheme.slate400,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(5),
+            ),
+          ),
+          child: _isSubmitting
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
+                )
+              : const Text(
+                  'Hapus Akun',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+        ),
+      ],
+    );
+  }
+}
+
 class _DummyNotifScreen extends StatelessWidget {
   const _DummyNotifScreen();
 

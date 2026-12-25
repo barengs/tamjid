@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -11,6 +13,7 @@ import 'providers/registration_provider.dart';
 import 'providers/finance_provider.dart';
 import 'providers/kesantrian_provider.dart';
 import 'core/notifications/fcm_service.dart';
+import 'services/adzan_service.dart';
 import 'screens/splash_screen.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/auth/register_screen.dart';
@@ -34,6 +37,7 @@ void main() async {
   } catch (e) {
     debugPrint('PushNotificationService.init error/skipped: $e');
   }
+  unawaited(AdzanService.syncOnStartup());
 
   final authProvider = AuthProvider();
   await authProvider.bootstrap();

@@ -14,6 +14,7 @@ class ApiEndpoints {
   static const String smpLogout = '$smpBase/api/auth/logout';
   static const String smpForgotPassword = '$smpBase/api/auth/forgot-password';
   static const String smpChangePassword = '$smpBase/api/auth/change-password';
+  static const String smpDeleteAccount = '$smpBase/api/auth/account';
 
   // Profil & Santri
   static const String smpParentByNik = '$smpBase/api/main/parent/nik/{nik}/cek';

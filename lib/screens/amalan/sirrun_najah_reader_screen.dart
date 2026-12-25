@@ -141,6 +141,149 @@ class _SirrunNajahReaderScreenState extends State<SirrunNajahReaderScreen> {
     );
   }
 
+  Widget _rtlArabicHighlightedText(
+    String text,
+    List<Map<String, dynamic>> highlights, {
+    TextStyle? style,
+    TextAlign textAlign = TextAlign.right,
+  }) {
+    final baseStyle = style ?? _arabicStyle;
+    if (highlights.isEmpty) {
+      return _rtlArabicText(text, style: baseStyle, textAlign: textAlign);
+    }
+
+    final spans = <InlineSpan>[];
+    var cursor = 0;
+
+    while (cursor < text.length) {
+      int bestStart = -1;
+      String? bestNeedle;
+      String? bestColorKey;
+
+      for (final h in highlights) {
+        final needle = (h['text'] ?? '').toString();
+        if (needle.isEmpty) continue;
+        final idx = text.indexOf(needle, cursor);
+        if (idx >= 0 && (bestStart == -1 || idx < bestStart)) {
+          bestStart = idx;
+          bestNeedle = needle;
+          bestColorKey = (h['color'] ?? 'emerald').toString();
+        }
+      }
+
+      if (bestStart == -1 || bestNeedle == null) {
+        spans.add(TextSpan(text: text.substring(cursor), style: baseStyle));
+        break;
+      }
+
+      if (bestStart > cursor) {
+        spans.add(
+          TextSpan(text: text.substring(cursor, bestStart), style: baseStyle),
+        );
+      }
+
+      final Color fgColor;
+      final Color bgColor;
+      switch (bestColorKey) {
+        case 'amber':
+          fgColor = const Color(0xFFB45309);
+          bgColor = const Color(0xFFFEF3C7);
+          break;
+        case 'indigo':
+          fgColor = const Color(0xFF4338CA);
+          bgColor = const Color(0xFFE0E7FF);
+          break;
+        default:
+          fgColor = AppTheme.emerald700;
+          bgColor = AppTheme.emerald50;
+      }
+
+      spans.add(
+        TextSpan(
+          text: bestNeedle,
+          style: baseStyle.copyWith(
+            color: fgColor,
+            backgroundColor: bgColor,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      );
+
+      cursor = bestStart + bestNeedle.length;
+    }
+
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: SelectableText.rich(
+        TextSpan(style: baseStyle, children: spans),
+        textAlign: textAlign,
+        style: baseStyle,
+      ),
+    );
+  }
+
+  Widget _buildTasbihCounterBar({
+    required String counterKey,
+    required int targetCount,
+    String label = 'Hitungan Bacaan',
+  }) {
+    final currentCount = _dzikirCounts[counterKey] ?? 0;
+    final done = currentCount >= targetCount;
+    return Container(
+      margin: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: done ? AppTheme.emerald50 : AppTheme.slate50,
+        borderRadius: BorderRadius.circular(5),
+        border: Border.all(
+          color: done ? AppTheme.emerald400 : AppTheme.slate200,
+        ),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              '$label: $currentCount / $targetCount',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: done ? AppTheme.emerald800 : AppTheme.slate700,
+              ),
+            ),
+          ),
+          if (currentCount > 0)
+            IconButton(
+              tooltip: 'Reset hitungan',
+              visualDensity: VisualDensity.compact,
+              icon: const Icon(
+                Icons.refresh_rounded,
+                size: 18,
+                color: AppTheme.slate500,
+              ),
+              onPressed: () => setState(() => _dzikirCounts[counterKey] = 0),
+            ),
+          ElevatedButton(
+            onPressed: () =>
+                setState(() => _dzikirCounts[counterKey] = currentCount + 1),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.emerald600,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+              minimumSize: const Size(0, 32),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(5),
+              ),
+            ),
+            child: const Text(
+              '+1 Baca',
+              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _showQuickTocSheet() {
     showModalBottomSheet(
       context: context,
@@ -988,6 +1131,7 @@ class _SirrunNajahReaderScreenState extends State<SirrunNajahReaderScreen> {
     final surahName = ayah['surah_name']?.toString();
     final surahNum = (ayah['surah'] as num?)?.toInt();
     final prefix = ayah['prefix']?.toString();
+    final note = ayah['note']?.toString();
 
     final badgeText = subtitleOverride ??
         (surahName != null && ayahNum != null
@@ -1073,6 +1217,10 @@ class _SirrunNajahReaderScreenState extends State<SirrunNajahReaderScreen> {
           ],
           const SizedBox(height: 10),
           _rtlArabicText(formattedArabic),
+          if (note != null && note.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            _buildInfoNoteBox(note, isWarning: true),
+          ],
           if (_showTranslation && translation.isNotEmpty) ...[
             const SizedBox(height: 10),
             const Divider(height: 1, color: AppTheme.slate100),
@@ -1167,6 +1315,7 @@ class _SirrunNajahReaderScreenState extends State<SirrunNajahReaderScreen> {
         final title = (g['title'] ?? '').toString();
         final pageRange = (g['page_range'] ?? '').toString();
         final note = g['note']?.toString();
+        final groupBasmalah = g['bismillah']?.toString();
         final prefixMap = g['prefix'] is Map
             ? Map<String, dynamic>.from(g['prefix'] as Map)
             : null;
@@ -1256,6 +1405,10 @@ class _SirrunNajahReaderScreenState extends State<SirrunNajahReaderScreen> {
                       ],
                     ),
                   ),
+                ],
+                if (groupBasmalah != null && groupBasmalah.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  _buildBasmalahBanner(groupBasmalah),
                 ],
                 const SizedBox(height: 10),
                 for (final rawAyah in (g['ayahs'] as List? ?? []))
@@ -1561,6 +1714,12 @@ class _SirrunNajahReaderScreenState extends State<SirrunNajahReaderScreen> {
                 const SizedBox(height: 12),
               ],
               _rtlArabicText(arabic),
+              if (repeat != null && repeat > 1)
+                _buildTasbihCounterBar(
+                  counterKey: '${sec.id}_doa_${item['id'] ?? title ?? arabic.hashCode}',
+                  targetCount: repeat,
+                  label: 'Hitungan Bacaan',
+                ),
               if (note != null && note.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 _buildInfoNoteBox(note, isWarning: true),
@@ -1596,10 +1755,17 @@ class _SirrunNajahReaderScreenState extends State<SirrunNajahReaderScreen> {
       final item = Map<String, dynamic>.from(rawItem);
       final partNum = (item['number'] as num?)?.toInt() ?? 0;
       final repeat = (item['repeat'] as num?)?.toInt() ?? 1;
+      final tasbihTarget = (item['tasbih_target'] as num?)?.toInt() ?? repeat;
       final arabic = (item['arabic'] ?? '').toString();
       final note = item['note']?.toString();
       final instPegon = item['instruction_pegon']?.toString();
       final instInd = item['instruction_indonesian']?.toString();
+      final rawHighlights = item['highlights'] as List?;
+      final highlights = rawHighlights
+              ?.whereType<Map>()
+              .map((e) => Map<String, dynamic>.from(e))
+              .toList() ??
+          const <Map<String, dynamic>>[];
 
       widgets.add(
         Container(
@@ -1640,11 +1806,21 @@ class _SirrunNajahReaderScreenState extends State<SirrunNajahReaderScreen> {
                 ],
               ),
               const SizedBox(height: 12),
-              _rtlArabicText(arabic),
+              highlights.isNotEmpty
+                  ? _rtlArabicHighlightedText(arabic, highlights)
+                  : _rtlArabicText(arabic),
               if (note != null && note.isNotEmpty) ...[
                 const SizedBox(height: 10),
                 _buildInfoNoteBox(note),
               ],
+              if (tasbihTarget > 1)
+                _buildTasbihCounterBar(
+                  counterKey: '${sec.id}_hizib_$partNum',
+                  targetCount: tasbihTarget,
+                  label: repeat > 1
+                      ? 'Hitungan Tasbih'
+                      : 'Hitungan Lafaz (حٰم)',
+                ),
               if ((instPegon != null && instPegon.isNotEmpty) ||
                   (instInd != null && instInd.isNotEmpty)) ...[
                 const SizedBox(height: 10),

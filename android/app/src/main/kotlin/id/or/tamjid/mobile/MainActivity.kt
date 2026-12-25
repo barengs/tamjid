@@ -2,6 +2,8 @@ package id.or.tamjid.mobile
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.AlarmManager
+import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -12,6 +14,7 @@ import android.hardware.SensorManager
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -32,12 +35,17 @@ class MainActivity : FlutterActivity() {
     companion object {
         private const val COMPASS_CHANNEL = "id.or.tamjid.mobile/compass"
         private const val LOCATION_CHANNEL = "id.or.tamjid.mobile/location"
+        private const val ADZAN_CHANNEL = "id.or.tamjid.mobile/adzan"
         private const val LOCATION_PERMISSION_REQUEST_CODE = 1042
+        private const val NOTIFICATION_PERMISSION_REQUEST_CODE = 1043
+        private const val ADZAN_ALARM_ID_START = 2001
+        private const val ADZAN_ALARM_ID_END = 2015
     }
 
     private var pendingLocationResult: MethodChannel.Result? = null
     private var sensorManager: SensorManager? = null
     private var compassListener: SensorEventListener? = null
+    private var adzanMediaPlayer: MediaPlayer? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -88,6 +96,192 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, ADZAN_CHANNEL)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "playAdzanPreview" -> {
+                        stopAdzanPreviewInternal()
+                        try {
+                            val player = MediaPlayer.create(this, R.raw.adzan)
+                            if (player == null) {
+                                result.error("AUDIO_LOAD_FAILED", "Gagal memuat audio adzan.", null)
+                            } else {
+                                adzanMediaPlayer = player
+                                player.setOnCompletionListener {
+                                    stopAdzanPreviewInternal()
+                                }
+                                player.start()
+                                result.success(true)
+                            }
+                        } catch (e: Exception) {
+                            stopAdzanPreviewInternal()
+                            result.error("AUDIO_PLAY_FAILED", e.message ?: "Gagal memutar adzan.", null)
+                        }
+                    }
+                    "stopAdzanPreview" -> {
+                        stopAdzanPreviewInternal()
+                        try {
+                            val stopIntent = Intent(this, AdzanPlaybackService::class.java).apply {
+                                action = AdzanPlaybackService.ACTION_STOP_ADZAN
+                            }
+                            stopService(stopIntent)
+                        } catch (_: Exception) {
+                        }
+                        result.success(true)
+                    }
+                    "isAdzanPlaying" -> {
+                        result.success(adzanMediaPlayer?.isPlaying == true)
+                    }
+                    "syncAdzanConfig" -> {
+                        val adzanEnabled = call.argument<Boolean>("enabled") ?: false
+                        val stickyEnabled = call.argument<Boolean>("stickyBarEnabled") ?: false
+                        val locationName = call.argument<String>("locationName") ?: "Pamekasan (Panyeppen)"
+                        val lat = (call.argument<Number>("lat"))?.toDouble() ?: -7.0750
+                        val lng = (call.argument<Number>("lng"))?.toDouble() ?: 113.4333
+                        val tzOffset = (call.argument<Number>("tzOffset"))?.toDouble() ?: 7.0
+                        @Suppress("UNCHECKED_CAST")
+                        val rawPrayerMap = call.argument<Map<String, Boolean>>("prayerEnabled") ?: emptyMap()
+
+                        if (adzanEnabled || stickyEnabled) {
+                            requestNotificationPermissionIfNeeded()
+                        }
+
+                        AdzanScheduler.saveConfig(
+                            context = this,
+                            adzanEnabled = adzanEnabled,
+                            stickyEnabled = stickyEnabled,
+                            locationName = locationName,
+                            lat = lat,
+                            lng = lng,
+                            tzOffset = tzOffset,
+                            prayerEnabled = rawPrayerMap
+                        )
+                        val count = AdzanScheduler.rescheduleAll(this)
+                        result.success(count)
+                    }
+                    "schedulePrayerAlarms" -> {
+                        requestNotificationPermissionIfNeeded()
+                        val rawAlarms = call.argument<List<Map<String, Any?>>>("alarms") ?: emptyList()
+                        val count = schedulePrayerAlarms(rawAlarms)
+                        result.success(count)
+                    }
+                    "cancelAllPrayerAlarms" -> {
+                        cancelAllPrayerAlarms()
+                        AdzanScheduler.cancelAll(this)
+                        result.success(true)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    private fun stopAdzanPreviewInternal() {
+        val player = adzanMediaPlayer
+        adzanMediaPlayer = null
+        if (player != null) {
+            try {
+                if (player.isPlaying) {
+                    player.stop()
+                }
+            } catch (_: Exception) {
+            }
+            try {
+                player.release()
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    private fun requestNotificationPermissionIfNeeded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val granted = ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                    NOTIFICATION_PERMISSION_REQUEST_CODE
+                )
+            }
+        }
+    }
+
+    private fun cancelAllPrayerAlarms() {
+        val am = getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
+        val pendingFlags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        } else {
+            PendingIntent.FLAG_UPDATE_CURRENT
+        }
+        for (alarmId in ADZAN_ALARM_ID_START..ADZAN_ALARM_ID_END) {
+            val intent = Intent(this, AdzanAlarmReceiver::class.java)
+            val pi = PendingIntent.getBroadcast(this, alarmId, intent, pendingFlags)
+            am.cancel(pi)
+        }
+    }
+
+    private fun schedulePrayerAlarms(alarms: List<Map<String, Any?>>): Int {
+        cancelAllPrayerAlarms()
+        val am = getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return 0
+        val nowMs = System.currentTimeMillis()
+        val canExact = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            am.canScheduleExactAlarms()
+        } else {
+            true
+        }
+        val pendingFlags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        } else {
+            PendingIntent.FLAG_UPDATE_CURRENT
+        }
+
+        var scheduled = 0
+        for (item in alarms) {
+            val id = (item["id"] as? Number)?.toInt() ?: continue
+            val triggerAtMs = (item["triggerAtMs"] as? Number)?.toLong() ?: continue
+            if (triggerAtMs <= nowMs) continue
+
+            val prayerName = item["prayerName"]?.toString() ?: "Sholat"
+            val timeText = item["timeText"]?.toString() ?: ""
+            val locationName = item["locationName"]?.toString() ?: ""
+
+            val intent = Intent(this, AdzanAlarmReceiver::class.java).apply {
+                putExtra(AdzanAlarmReceiver.EXTRA_ALARM_ID, id)
+                putExtra(AdzanAlarmReceiver.EXTRA_PRAYER_NAME, prayerName)
+                putExtra(AdzanAlarmReceiver.EXTRA_TIME_TEXT, timeText)
+                putExtra(AdzanAlarmReceiver.EXTRA_LOCATION_NAME, locationName)
+            }
+            val pi = PendingIntent.getBroadcast(this, id, intent, pendingFlags)
+
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    if (canExact) {
+                        am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMs, pi)
+                    } else {
+                        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMs, pi)
+                    }
+                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+                    am.setExact(AlarmManager.RTC_WAKEUP, triggerAtMs, pi)
+                } else {
+                    am.set(AlarmManager.RTC_WAKEUP, triggerAtMs, pi)
+                }
+                scheduled++
+            } catch (_: SecurityException) {
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMs, pi)
+                    } else {
+                        am.set(AlarmManager.RTC_WAKEUP, triggerAtMs, pi)
+                    }
+                    scheduled++
+                } catch (_: Exception) {
+                }
+            }
+        }
+        return scheduled
     }
 
     private fun startCompassUpdates(events: EventChannel.EventSink) {
@@ -398,6 +592,7 @@ class MainActivity : FlutterActivity() {
 
     override fun onDestroy() {
         stopCompassUpdates()
+        stopAdzanPreviewInternal()
         super.onDestroy()
     }
 }

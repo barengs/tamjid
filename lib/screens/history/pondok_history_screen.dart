@@ -9,6 +9,7 @@ class _LineageEntry {
   final String role;
   final String relation;
   final String description;
+  final List<String> subPoints;
   final Color accentColor;
   final bool isFounder;
 
@@ -18,6 +19,7 @@ class _LineageEntry {
     required this.role,
     required this.relation,
     required this.description,
+    this.subPoints = const [],
     required this.accentColor,
     this.isFounder = false,
   });
@@ -36,58 +38,73 @@ class _PondokHistoryScreenState extends State<PondokHistoryScreen> {
 
   static const List<_LineageEntry> _lineageList = [
     _LineageEntry(
-      name: 'RKH. Itsbat (Bujuk Itsbat)',
-      period: 'Leluhur Utama',
-      role: 'Sesepuh Bani Itsbat',
-      relation: 'Ayahanda Pendiri Panyeppen',
-      description:
-          'Ulama sepuh kharismatik di Madura dan pendiri Pondok Pesantren Banyuanyar, Pamekasan. Beliau yang memerintahkan putranya, RKH. Nashruddin, untuk merintis wilayah dakwah baru yang diisyaratkan sebagai "pusar gunung".',
-      accentColor: AppTheme.teal600,
-    ),
-    _LineageEntry(
-      name: 'RKH. Nashruddin bin Itsbat',
-      period: '1827 – 1909 M',
-      role: 'Pendiri & Pengasuh I',
+      name: 'RKH. Moh. Nashruddin bin Itsbat',
+      period: '1827 – 1909 M (82 Tahun)',
+      role: 'Pendiri Pertama & Pengasuh I',
       relation: 'Putra RKH. Itsbat',
       description:
-          'Membabat alas dan mendirikan Pondok Pesantren Miftahul Ulum Panyeppen pada tahun 1827 M setelah bertirakat (nyeppeh). Mengasuh pesantren selama ±82 tahun serta merintis beberapa pesantren lain seperti PP. Miftahul Ulum Bettet Pamekasan dan PP. Miftahul Ulum Banyuputih Kidul Lumajang.',
+          'Pendiri dan Pengasuh PP. Miftahul Ulum Panyeppen dari Tahun 1827 - 1909 M (82 Tahun). Beliau wafat di usia 130 Tahun dan termasuk salah satu hobi/kesukaan beliau adalah membina Pesantren dan Lembaga-lembaga Pendidikan.',
       accentColor: AppTheme.emerald700,
       isFounder: true,
     ),
     _LineageEntry(
-      name: 'RKH. Shirojuddin bin Nashruddin',
-      period: '1909 – 1912 M',
+      name: 'RKH. Moh. Sirojuddin bin Moh. Nashruddin bin Itsbat',
+      period: '1909 – 1912 M (3 Tahun)',
       role: 'Pengasuh II',
-      relation: 'Putra RKH. Nashruddin',
+      relation: 'Putra RKH. Moh. Nashruddin',
       description:
-          'Melanjutkan estafet kepemimpinan Pondok Pesantren Miftahul Ulum Panyeppen selama ±3 tahun sebelum kemudian hijrah ke Pamekasan untuk mengasuh Pondok Pesantren Miftahul Ulum Bettet.',
+          'Pengasuh PP. Miftahul Ulum Panyeppen dari Tahun 1909 - 1912 M (3 Tahun). Selanjutnya ditugaskan membina/mengasuh PP. Miftahul Ulum Bettet Pamekasan oleh ayahnya RKH. Moh. Nashruddin bin Itsbat sampai beliau wafat di PP. Miftahul Ulum Bettet Pamekasan.',
       accentColor: AppTheme.emerald600,
     ),
     _LineageEntry(
-      name: 'RKH. Badruddin bin Nashruddin',
-      period: '1912 – 1957 M',
+      name: 'RKH. Moh. Badruddin bin Moh. Nashruddin bin Itsbat',
+      period: '1912 – 1963 M (51 Tahun)',
       role: 'Pengasuh III',
-      relation: 'Putra RKH. Nashruddin',
+      relation: 'Putra RKH. Moh. Nashruddin',
       description:
-          'Memimpin dan mengembangkan Panyeppen selama ±45 tahun. Pada masa beliau sistem pendidikan klasikal (madrasah tingkat ibtidaiyah) mulai dirintis, serta turut membidani lahirnya PP. Kebun Baru (Palengaan) dan PP. Karang Durin (Sampang).',
+          'Pengasuh PP. Miftahul Ulum Panyeppen dari Tahun 1912 - 1963 M (51 Tahun).',
       accentColor: AppTheme.indigo500,
     ),
     _LineageEntry(
-      name: "RKH. Asy'ari Bashiruddin",
-      period: '1957 – 1971 M',
+      name: 'RKH. Moh. Sholeh bin Moh. Badruddin',
+      period: '1958 – 1963 M (5 Tahun)',
       role: 'Pengasuh IV',
-      relation: 'Menantu RKH. Badruddin',
+      relation: 'Putra RKH. Moh. Badruddin',
       description:
-          'Menjalankan amanah kepengasuhan sementara menjelang wafatnya RKH. Badruddin hingga putra RKH. Badruddin selesai menuntut ilmu, lalu beliau melanjutkan dakwah mengasuh Pondok Pesantren Kebun Baru.',
+          'Pengasuh PP. Miftahul Ulum Panyeppen Tahun 1958 - 1963 M (5 Tahun). Selanjutnya ditugaskan membina/mengasuh PP. Miftahul Ulum Karang Durin Tlambah Karang Penang Sampang oleh ayahnya RKH. Moh. Badruddin Bin Moh. Nashruddin sampai beliau wafat, kemudian dilanjutkan oleh putranya RKH. Ahmad Zaini Sholeh Badruddin.',
+      accentColor: AppTheme.teal600,
+    ),
+    _LineageEntry(
+      name: "RKH. Moh. Asy'ari bin Moh. Bashiruddin",
+      period: '1963 – 1971 M (8 Tahun)',
+      role: 'Pengasuh V',
+      relation: 'Menantu RKH. Moh. Badruddin',
+      description:
+          'Pengasuh PP. Miftahul Ulum Panyeppen dari Tahun 1963 - 1971 M (8 Tahun). Kemudian beliau ditugaskan membina/mengasuh PP. Miftahul Ulum Kebun Baru Kacok Palengaan Pamekasan. Beliau adalah menantu RKH. Moh. Badruddin Bin Moh. Nashruddin.',
       accentColor: AppTheme.amber500,
     ),
     _LineageEntry(
-      name: 'RKH. Moh. Muddatstsir Badruddin',
-      period: '1971 M – Sekarang',
-      role: 'Pengasuh V',
-      relation: 'Putra RKH. Badruddin',
+      name: "RKH. Abdul Mu'thi bin Moh. Badruddin",
+      period: '1971 – 1992 M (21 Tahun)',
+      role: 'Pengasuh VI',
+      relation: 'Putra RKH. Moh. Badruddin',
       description:
-          'Setelah menimba ilmu di Pondok Pesantren Sidogiri Pasuruan, beliau memimpin pengembangan pesantren secara menyeluruh — mulai dari penataan kelembagaan, pendidikan formal, perguruan tinggi, hingga pemberdayaan ekonomi umat.',
+          'Pengasuh PP. Miftahul Ulum Panyeppen dari Tahun 1971 - 1992 M (21 Tahun).',
+      accentColor: AppTheme.emerald700,
+    ),
+    _LineageEntry(
+      name: 'RKH. Moh. Muddatstsir bin Moh. Badruddin',
+      period: '1971 M – Sekarang',
+      role: 'Pengasuh VII',
+      relation: 'Putra RKH. Moh. Badruddin',
+      description:
+          "Pengasuh PP. Miftahul Ulum Panyeppen dari Tahun 1971 mendampingi sang kakak yaitu RKH. Abdul Mu'thi bin Moh. Badruddin dan melanjutkannya setelah beliau wafat sampai sekarang.",
+      subPoints: [
+        'RKH. Moh. Badruddin bin Moh. Muddatstsir yang juga kemudian mengasuh dan membina Pondok Pesantren Miftahul Ulum Sumber Kebun Pangereman, Ketapang, Sampang.',
+        'RKH. Achmad Shofi Sholeh (Ponakan sekaligus menantu beliau) yang kemudian juga mengasuh dan membina Pondok Pesantren Miftahul Ulum Kaliglagah, Sumber Baru, Jember.',
+        'RKH. Abdul Majid bin Moh. Muddatstsir, beliau juga kemudian membina dan mengasuh Pondok Pesantren Miftahul Ulum Syaikhina Ismail Al-Zain, Sekarjoho, Prigen, Pasuruan.',
+        "Dan untuk di pusat, baik putra dan putri Kepengasuhan atau yang juga turut ikut membina dibantu langsung oleh Putra (Menantu) beliau dan putri beliau, RKH. Mohammad Khoirul Wafa Wafir dan Ny. Hj. Jauharotun Nafi'ah Muddatstsir.",
+      ],
       accentColor: AppTheme.emerald800,
     ),
   ];
@@ -269,7 +286,7 @@ class _PondokHistoryScreenState extends State<PondokHistoryScreen> {
                           ),
                           const SizedBox(width: 6),
                           Text(
-                            'Silsilah Pendiri',
+                            'Silsilah Kepengasuhan',
                             style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: _selectedTab == 1
@@ -407,7 +424,7 @@ class _PondokHistoryScreenState extends State<PondokHistoryScreen> {
               SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'Sanad keluarga dan estafet kepengasuhan Pondok Pesantren Miftahul Ulum Panyeppen berasal dari dzurriyah Bani Itsbat dari masa ke masa.',
+                  'Silsilah Kepengasuhan Pondok Pesantren Miftahul Ulum Panyeppen dari masa ke masa (dzurriyah Bani Itsbat).',
                   style: TextStyle(
                     fontSize: 12,
                     color: AppTheme.emerald900,
@@ -544,6 +561,58 @@ class _PondokHistoryScreenState extends State<PondokHistoryScreen> {
                             height: 1.45,
                           ),
                         ),
+                        if (entry.subPoints.isNotEmpty) ...[
+                          const SizedBox(height: 10),
+                          Container(
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: AppTheme.emerald50,
+                              borderRadius: BorderRadius.circular(5),
+                              border: Border.all(color: AppTheme.emerald100),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'Perjuangan dan misi dakwah beliau juga dibantu oleh Putra-Putranya:',
+                                  style: TextStyle(
+                                    fontSize: 11.8,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppTheme.emerald900,
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                for (var sp = 0; sp < entry.subPoints.length; sp++)
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 5),
+                                    child: Row(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          '${sp + 1}. ',
+                                          style: const TextStyle(
+                                            fontSize: 11.8,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppTheme.emerald800,
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Text(
+                                            entry.subPoints[sp],
+                                            style: const TextStyle(
+                                              fontSize: 11.8,
+                                              color: AppTheme.slate700,
+                                              height: 1.4,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ],
                     ),
                   ),

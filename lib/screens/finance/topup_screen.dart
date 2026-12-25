@@ -74,8 +74,17 @@ class _TopUpScreenState extends State<TopUpScreen> {
   String _selectedProgramKey = 'kubar';
   PaymentPackageBrief? _selectedPackage;
   final Set<int> _selectedAddonIds = {};
+  bool _includeAutoInfaq = true;
+  int _autoInfaqAmount = 5000;
+  static const List<int> _infaqPresets = [2500, 5000, 10000, 20000];
   File? _proofFile;
   final ImagePicker _picker = ImagePicker();
+
+  bool _isInfaqAddon(TransactionItemAddon addon) =>
+      addon.itemName.toLowerCase().contains('infaq');
+
+  bool _hasBackendInfaqAddon(List<TransactionItemAddon> addons) =>
+      addons.any(_isInfaqAddon);
 
   final List<int> _presetAmounts = [50000, 100000, 200000, 500000, 1000000];
 
@@ -121,7 +130,21 @@ class _TopUpScreenState extends State<TopUpScreen> {
         }
       });
 
-      fp.fetchAvailableAddons(studentId: sId);
+      fp.fetchAvailableAddons(studentId: sId).then((_) {
+        if (!mounted) return;
+        final infaqIds = fp.availableAddons
+            .where(_isInfaqAddon)
+            .map((a) => a.id)
+            .toList();
+        if (infaqIds.isNotEmpty) {
+          setState(() {
+            _selectedAddonIds.addAll(infaqIds);
+            if (_serviceType == 1) {
+              _recalculateTotalAmount();
+            }
+          });
+        }
+      });
     });
   }
 
@@ -146,7 +169,12 @@ class _TopUpScreenState extends State<TopUpScreen> {
       }
     }
 
-    final total = pkgAmount + addonTotal;
+    final double autoInfaq =
+        (!_hasBackendInfaqAddon(fp.availableAddons) && _includeAutoInfaq)
+            ? _autoInfaqAmount.toDouble()
+            : 0.0;
+
+    final total = pkgAmount + addonTotal + autoInfaq;
     _amountController.text = total.toInt().toString();
   }
 
@@ -255,6 +283,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
       return;
     }
 
+    final fp = context.read<FinanceProvider>();
     final isPackage = _serviceType == 1;
     final packageId = isPackage ? _selectedPackage?.id : null;
     final addonIds = isPackage && _selectedAddonIds.isNotEmpty
@@ -263,14 +292,25 @@ class _TopUpScreenState extends State<TopUpScreen> {
 
     final amount = double.tryParse(_amountController.text.trim()) ?? 0;
 
-    final result = await context.read<FinanceProvider>().submitBankTransferTopUp(
+    var finalNotes = _notesController.text.trim();
+    if (isPackage &&
+        !_hasBackendInfaqAddon(fp.availableAddons) &&
+        _includeAutoInfaq &&
+        _autoInfaqAmount > 0) {
+      final infaqNote =
+          '[Add-On Otomatis: Infaq Pengembangan Aplikasi Pesantren ${_currencyFormat.format(_autoInfaqAmount)}]';
+      finalNotes =
+          finalNotes.isEmpty ? infaqNote : '$finalNotes\n$infaqNote';
+    }
+
+    final result = await fp.submitBankTransferTopUp(
           studentId: student.id,
           accountNumber: student.nis,
           paymentPackageId: packageId,
           addonItemIds: addonIds,
           amount: amount,
           filePath: _proofFile!.path,
-          notes: _notesController.text.trim(),
+          notes: finalNotes,
         );
 
     if (!mounted) return;
@@ -979,7 +1019,143 @@ class _TopUpScreenState extends State<TopUpScreen> {
               }).toList(),
             ),
           ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 14),
+
+        // Add-On Otomatis: Infaq Pengembangan Aplikasi Pesantren (jika belum ada di backend)
+        if (!fp.isLoadingAddons && !_hasBackendInfaqAddon(addons)) ...[
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: _includeAutoInfaq ? AppTheme.emerald50 : Colors.white,
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(
+                color: _includeAutoInfaq
+                    ? AppTheme.emerald400
+                    : AppTheme.slate200,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Checkbox(
+                      value: _includeAutoInfaq,
+                      activeColor: AppTheme.emerald600,
+                      visualDensity: VisualDensity.compact,
+                      onChanged: (checked) {
+                        setState(() {
+                          _includeAutoInfaq = checked == true;
+                          _recalculateTotalAmount();
+                        });
+                      },
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 4,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              const Text(
+                                'Infaq Pengembangan Aplikasi Pesantren',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppTheme.slate900,
+                                ),
+                              ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: AppTheme.emerald700,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: const Text(
+                                  'Otomatis',
+                                  style: TextStyle(
+                                    fontSize: 9.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 2),
+                          const Text(
+                            'Disertakan otomatis pada pembayaran paket untuk mendukung pengembangan layanan digital E-Panyeppen.',
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: AppTheme.slate600,
+                              height: 1.35,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (_includeAutoInfaq)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 6, top: 8),
+                        child: Text(
+                          _currencyFormat.format(_autoInfaqAmount),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.emerald800,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                if (_includeAutoInfaq) ...[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: _infaqPresets.map((nominal) {
+                      final selected = _autoInfaqAmount == nominal;
+                      return ChoiceChip(
+                        label: Text(_currencyFormat.format(nominal)),
+                        selected: selected,
+                        selectedColor: AppTheme.emerald700,
+                        backgroundColor: Colors.white,
+                        side: BorderSide(
+                          color: selected
+                              ? AppTheme.emerald700
+                              : AppTheme.slate300,
+                        ),
+                        labelStyle: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: selected ? Colors.white : AppTheme.slate700,
+                        ),
+                        showCheckmark: false,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                        onSelected: (_) {
+                          setState(() {
+                            _autoInfaqAmount = nominal;
+                            _recalculateTotalAmount();
+                          });
+                        },
+                      );
+                    }).toList(),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+        ] else
+          const SizedBox(height: 18),
 
         // Total Pembayaran Terkalkulasi
         Container(
@@ -1007,7 +1183,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                   ),
                   SizedBox(height: 2),
                   Text(
-                    'Paket + Add-On Terpilih',
+                    'Paket + Add-On & Infaq Pengembangan Aplikasi',
                     style: TextStyle(color: Colors.white38, fontSize: 10),
                   ),
                 ],

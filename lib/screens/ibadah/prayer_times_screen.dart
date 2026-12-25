@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../services/adzan_service.dart';
 import '../../services/hijri_calendar_service.dart';
 import '../../services/ibadah_location_service.dart';
 import '../../services/prayer_time_service.dart';
@@ -24,6 +25,9 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
   DateTime _now = DateTime.now();
   int _hijriOffset = 0;
   bool _isLoadingGps = false;
+  AdzanSettings _adzanSettings = AdzanSettings.defaults();
+  int _scheduledAlarmCount = 0;
+  bool _isPlayingAdzan = false;
   Timer? _ticker;
 
   @override
@@ -47,21 +51,66 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
   @override
   void dispose() {
     _ticker?.cancel();
+    if (_isPlayingAdzan) {
+      AdzanService.stopPreview();
+    }
     super.dispose();
   }
 
   Future<void> _loadInitialData() async {
     final loc = await IbadahLocationService.loadSavedLocation();
+    final adzanSettings = await AdzanService.loadSettings();
     var offset = 0;
     try {
       final prefs = await SharedPreferences.getInstance();
       offset = (prefs.getInt('hijri_day_offset') ?? 0).clamp(-2, 2);
     } catch (_) {}
+    final alarmCount = (adzanSettings.enabled || adzanSettings.stickyBarEnabled)
+        ? await AdzanService.syncScheduledAlarms(
+            location: loc,
+            settings: adzanSettings,
+          )
+        : 0;
     if (!mounted) return;
     setState(() {
       _location = loc;
       _hijriOffset = offset;
+      _adzanSettings = adzanSettings;
+      _scheduledAlarmCount = alarmCount;
     });
+  }
+
+  Future<void> _updateAdzanSettings(AdzanSettings updated) async {
+    setState(() => _adzanSettings = updated);
+    await AdzanService.saveSettings(updated);
+    final count = await AdzanService.syncScheduledAlarms(
+      location: _location,
+      settings: updated,
+    );
+    if (!mounted) return;
+    setState(() => _scheduledAlarmCount = count);
+  }
+
+  Future<void> _toggleAdzanPreview() async {
+    if (_isPlayingAdzan) {
+      await AdzanService.stopPreview();
+      if (!mounted) return;
+      setState(() => _isPlayingAdzan = false);
+      return;
+    }
+
+    final started = await AdzanService.playPreview();
+    if (!mounted) return;
+    if (started) {
+      setState(() => _isPlayingAdzan = true);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Audio adzan tidak dapat diputar di perangkat ini.'),
+          backgroundColor: AppTheme.rose500,
+        ),
+      );
+    }
   }
 
   Future<void> _useGpsLocation() async {
@@ -75,13 +124,34 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
         _location = gpsLoc;
       }
     });
+    if (gpsLoc != null &&
+        (_adzanSettings.enabled || _adzanSettings.stickyBarEnabled)) {
+      final count = await AdzanService.syncScheduledAlarms(
+        location: gpsLoc,
+        settings: _adzanSettings,
+      );
+      if (mounted) {
+        setState(() => _scheduledAlarmCount = count);
+      }
+    }
   }
 
   void _openCityPicker() {
     showIbadahLocationPicker(
       context: context,
       currentLocation: _location,
-      onSelected: (loc) => setState(() => _location = loc),
+      onSelected: (loc) async {
+        setState(() => _location = loc);
+        if (_adzanSettings.enabled || _adzanSettings.stickyBarEnabled) {
+          final count = await AdzanService.syncScheduledAlarms(
+            location: loc,
+            settings: _adzanSettings,
+          );
+          if (mounted) {
+            setState(() => _scheduledAlarmCount = count);
+          }
+        }
+      },
       onGpsRequested: _useGpsLocation,
     );
   }
@@ -192,6 +262,8 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
           ),
           const SizedBox(height: 12),
           _buildDateSelector(isToday),
+          const SizedBox(height: 12),
+          _buildAdzanControlCard(),
           const SizedBox(height: 12),
           _buildPrayerListCard(
             schedule: schedule,
@@ -455,6 +527,170 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
     );
   }
 
+  Widget _buildAdzanControlCard() {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(
+          color: _adzanSettings.enabled
+              ? AppTheme.emerald400
+              : AppTheme.slate200,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: _adzanSettings.enabled
+                      ? AppTheme.emerald700
+                      : AppTheme.emerald50,
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Icon(
+                  _adzanSettings.enabled
+                      ? Icons.notifications_active_rounded
+                      : Icons.notifications_outlined,
+                  size: 19,
+                  color: _adzanSettings.enabled
+                      ? Colors.white
+                      : AppTheme.emerald700,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Audio & Notifikasi Adzan',
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w800,
+                        color: AppTheme.slate900,
+                      ),
+                    ),
+                    Text(
+                      _adzanSettings.enabled
+                          ? (_scheduledAlarmCount > 0
+                              ? '$_scheduledAlarmCount pengingat waktu sholat terjadwal'
+                              : 'Aktif untuk waktu sholat wajib berikutnya')
+                          : 'Nonaktif — aktifkan untuk pengingat suara adzan',
+                      style: const TextStyle(
+                        fontSize: 11.2,
+                        color: AppTheme.slate600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Switch(
+                value: _adzanSettings.enabled,
+                activeThumbColor: AppTheme.emerald700,
+                onChanged: (val) => _updateAdzanSettings(
+                  _adzanSettings.copyWith(enabled: val),
+                ),
+              ),
+            ],
+          ),
+          const Divider(height: 18, color: AppTheme.slate100),
+          Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: _adzanSettings.stickyBarEnabled
+                      ? AppTheme.teal600
+                      : AppTheme.slate100,
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Icon(
+                  Icons.vertical_align_top_rounded,
+                  size: 19,
+                  color: _adzanSettings.stickyBarEnabled
+                      ? Colors.white
+                      : AppTheme.slate600,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Tampilkan Jadwal di Top Bar',
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w800,
+                        color: AppTheme.slate900,
+                      ),
+                    ),
+                    Text(
+                      _adzanSettings.stickyBarEnabled
+                          ? 'Aktif — tampil permanen dengan hitung mundur di status bar'
+                          : 'Tampilkan waktu sholat berikutnya permanen di top bar',
+                      style: const TextStyle(
+                        fontSize: 11.2,
+                        color: AppTheme.slate600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Switch(
+                value: _adzanSettings.stickyBarEnabled,
+                activeThumbColor: AppTheme.teal600,
+                onChanged: (val) => _updateAdzanSettings(
+                  _adzanSettings.copyWith(stickyBarEnabled: val),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            height: 38,
+            child: OutlinedButton.icon(
+              onPressed: _toggleAdzanPreview,
+              icon: Icon(
+                _isPlayingAdzan
+                    ? Icons.stop_circle_outlined
+                    : Icons.play_circle_outline_rounded,
+                size: 18,
+              ),
+              label: Text(
+                _isPlayingAdzan ? 'Hentikan Audio Adzan' : 'Putar Audio Adzan',
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: _isPlayingAdzan
+                    ? AppTheme.rose500
+                    : AppTheme.emerald700,
+                side: BorderSide(
+                  color: _isPlayingAdzan
+                      ? AppTheme.rose500
+                      : AppTheme.emerald400,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(5),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildPrayerListCard({
     required PrayerSchedule schedule,
     required String? activeKey,
@@ -571,6 +807,42 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
               color: isNext ? AppTheme.emerald800 : AppTheme.slate900,
             ),
           ),
+          if (AdzanSettings.wajibKeys.contains(entry.key)) ...[
+            const SizedBox(width: 6),
+            IconButton(
+              tooltip: _adzanSettings.isPrayerEnabled(entry.key)
+                  ? 'Matikan notifikasi adzan ${entry.name}'
+                  : 'Aktifkan notifikasi adzan ${entry.name}',
+              visualDensity: VisualDensity.compact,
+              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+              padding: EdgeInsets.zero,
+              icon: Icon(
+                _adzanSettings.enabled &&
+                        _adzanSettings.isPrayerEnabled(entry.key)
+                    ? Icons.notifications_active_rounded
+                    : Icons.notifications_off_outlined,
+                size: 19,
+                color: _adzanSettings.enabled &&
+                        _adzanSettings.isPrayerEnabled(entry.key)
+                    ? AppTheme.emerald700
+                    : AppTheme.slate400,
+              ),
+              onPressed: () {
+                final updatedMap =
+                    Map<String, bool>.from(_adzanSettings.prayerEnabled);
+                final current = _adzanSettings.isPrayerEnabled(entry.key);
+                updatedMap[entry.key] = !current;
+                _updateAdzanSettings(
+                  _adzanSettings.copyWith(
+                    enabled: !_adzanSettings.enabled && !current
+                        ? true
+                        : _adzanSettings.enabled,
+                    prayerEnabled: updatedMap,
+                  ),
+                );
+              },
+            ),
+          ],
         ],
       ),
     );

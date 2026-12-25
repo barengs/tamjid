@@ -1,11 +1,11 @@
 {
   "metadata": {
     "id": "sirrun-najah-wa-salamah",
-    "title": "Sirrun Najah Wa Salamah",
+    "title": "Rahasia Sukses dan Selamat",
     "arabic_title": "سِرُّ النَّجَاحِ وَالسَّلَامَةِ فِي بَعْضِ كَيْفِيَّةِ الرِّيَاضَةِ بِقِرَاءَةِ سُورَةِ يس وَالرَّحْمَنِ وَالْوَاقِعَةِ وَتَبَارَكَ مِنَ الْقُرْآنِ الْعَظِيمِ",
     "author": "RKH. Moh. Muddatstsir Badruddin",
     "author_arabic": "رَاجِي غُفْرَانِ الرَّبِّ الْكَرِيمِ الْحَاجُّ مُحَمَّدٌ مُدَثِّرُ بَدْرُ الدِّينِ",
-    "institution": "Pondok Pesantren Miftahul Ulum Panyeppen, Pamekasan, Madura",
+    "institution": "Pondok Pesantren Miftahul Ulum Panyeppen, Palengaan, Pamekasan, Madura",
     "institution_arabic": "مَعْهَدُ مِفْتَاحِ الْعُلُومِ بَانِيبِّينْ بَمِيكَاسَانْ مَدُورَا",
     "total_pages": 206,
     "quran_source": "api.alquran.cloud (quran-uthmani, id.indonesian)"
@@ -14,15 +14,15 @@
     {
       "id": "riyadlah-empat-surat",
       "number": 1,
-      "title": "Riyadlah Empat Surat (Yasin, Ar-Rahman, Al-Waqi'ah, Al-Mulk)",
+      "title": "Salah satu Kaifiyah amalan Yâsîn, Ar-Rohmân, Wâqi'ah dan Tabârok",
       "arabic_title": "بَعْضُ كَيْفِيَّةِ الرِّيَاضَةِ بِقِرَاءَةِ سُورَةِ يس وَالرَّحْمَنِ وَالْوَاقِعَةِ وَتَبَارَكَ",
       "page_range": "1-100",
       "sections": [
         {
           "id": "kaifiyah-yasin",
           "type": "instruction",
-          "title": "Kaifiyah / Tata Cara Riyadlah Surat Yasin",
-          "arabic_title": "كَتَرَاغَانْ دَانْ كَيْفِيَّةُ قِرَاءَةِ سُورَةِ يس",
+          "title": "Kaifiyah dan Khasiat amalan Surat Yâsîn",
+          "arabic_title": "كَيْفِيَّةُ وَخَاصِيَّةُ سُورَةِ يٰسٓ",
           "page_range": "2-4",
           "items": [
             {
@@ -90,8 +90,8 @@
         {
           "id": "tawasul-hadhoroh",
           "type": "tawasul",
-          "title": "Hadhoroh / Tawasul Al-Fatihah",
-          "arabic_title": "الْحَضْرَةُ وَالتَّوَسُّلُ بِسُورَةِ الْفَاتِحَةِ",
+          "title": "Tawassul Al-Fatihah",
+          "arabic_title": "التَّوَسُّلُ بِسُورَةِ الْفَاتِحَةِ",
           "page_range": "5-10",
           "items": [
             {
@@ -120,6 +120,12 @@
             },
             {
               "number": 5,
+              "title": "Asma'ul Masyayikh Ma'had Miftahul Ulum Panyeppen Pamekasan",
+              "arabic": "أَسْمَاءُ الْمَشَايِخِ مَعْهَدِ مِفْتَاحِ الْعُلُومِ بَانِيبِّينْ بَمِيكَاسَانْ :\n١. كياهى عبد الرحمن\n٢. ياهى ميسرة بنت كياهى عبد الرحمن\n٣. كياهى حسن بن ياهى ميسرة\n٤. كياهى إسحاق بن كياهى حسن\n٥. كياهى إثبات بن كياهى إسحاق\n٦. كياهى نصرالدين بن كياهى إثبات\n٧. كياهى سراج الدين بن كياهى نصر الدين\n٨. كياهى بدرالدين بن كياهى نصرالدين\n٩. ياهى صالحة بنت كياهى نصر الدين\n١٠. ياهى مليحة بنت كياهى نصر الدين\n١١. كياهى محد بكري بن كياهى نصر الدين\n١٢. ياهى حليمة بنت كياهى نصر الدين\n١٣. كياهى عبد المعطى بن كياهى بدرالدين\n١٤. كياهى مرشيد بن كياهى بدرالدين\n١٥. كياهى محمد صالح بن كياهى بدرالدين\n١٦. كياهى أشعارى بن كياهى بشيرالدين\n١٧. ياهى نفيسة بنت كياهى محمد طيب\n١٨. ياهى أسيا بنت كياهى محمد طيب\n١٩. ياهى حمديا\n٢٠. ياهى محبوبة بنت كياهى بدرالدين\n٢١. ياهى حنيفة بنت كياهى بدرالدين\n٢٢. ياهى حذيفة بنت كياهى بدر الدين\n٢٣. ياهى فريدة بنت كياهى بيضاوي\n٢٤. كياهى بدرالدين بن كياهى محمد مدثر\n٢٥. ياهى مجيدة القرشيه بنت كياهى مفتاح الأخيار\n٢٦. كياهى احمد صافى بن كياهى محمد صالح\n٢٧. كياهى توفيق بن كياهى هاشيم\n٢٨. ياهى أميرة مودة بنت كياهى احمد صافي\nالْفَاتِحَةُ",
+              "translation": "Nama-nama para Masyayikh dan Dzurriyah Pondok Pesantren Miftahul Ulum Panyeppen, Pamekasan (28 nama). Al-Fatihah."
+            },
+            {
+              "number": 6,
               "title": "Kedua Orang Tua, Guru, Murid, dan Kaum Muslimin",
               "arabic": "ثُمَّ إِلَى حَضْرَةِ رُوحَى وَالِدَيَّ (سبوت نما كدوا أوراغ توايا) ثُمَّ إِلَى أَرْوَاحِ جَمِيعِ مَشَايِخِي وَأَسَاتِذَتِي وَمُعَلِّمِي وَمُرَبِّي وَتَلَامِيذِي وَتَلَامِيذَاتِي وَمَنْ أَحَبَّنِي فِي اللَّهِ وَمَنْ أَوْصَانِي وَاسْتَوْصَانِي بِالْفَاتِحَةِ وَالدَّعَوَاتِ الْخَيْرَاتِ وَمَنْ لَهُ حَقٌّ عَلَيَّ وَعَلَيْهِمْ وَإِلَى جَمِيعِ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ. الفاتحة",
               "translation": "Kemudian kepada arwah kedua orang tua (sebutkan nama kedua orang tua), seluruh guru, ustadz, pendidik, murid laki-laki dan perempuan, orang yang mencintaiku karena Allah, yang berpesan dan meminta doa kebaikan serta Al-Fatihah, dan seluruh kaum muslimin dan muslimat yang masih hidup maupun yang telah wafat. Al-Fatihah."
@@ -147,7 +153,8 @@
               "surah": 36,
               "ayah": 1,
               "arabic": "يسٓ",
-              "translation": "Yaa siin"
+              "translation": "Yaa siin",
+              "note": "Dibaca 7 kali tanpa nafas."
             },
             {
               "surah": 36,
@@ -189,13 +196,15 @@
               "surah": 36,
               "ayah": 8,
               "arabic": "إِنَّا جَعَلْنَا فِىٓ أَعْنَٰقِهِمْ أَغْلَٰلًۭا فَهِىَ إِلَى ٱلْأَذْقَانِ فَهُم مُّقْمَحُونَ",
-              "translation": "Sesungguhnya Kami telah memasang belenggu dileher mereka, lalu tangan mereka (diangkat) ke dagu, maka karena itu mereka tertengadah."
+              "translation": "Sesungguhnya Kami telah memasang belenggu dileher mereka, lalu tangan mereka (diangkat) ke dagu, maka karena itu mereka tertengadah.",
+              "note": "Ayat 8 dan 9 dibaca 3 kali tanpa nafas."
             },
             {
               "surah": 36,
               "ayah": 9,
               "arabic": "وَجَعَلْنَا مِنۢ بَيْنِ أَيْدِيهِمْ سَدًّۭا وَمِنْ خَلْفِهِمْ سَدًّۭا فَأَغْشَيْنَٰهُمْ فَهُمْ لَا يُبْصِرُونَ",
-              "translation": "Dan Kami adakan di hadapan mereka dinding dan di belakang mereka dinding (pula), dan Kami tutup (mata) mereka sehingga mereka tidak dapat melihat."
+              "translation": "Dan Kami adakan di hadapan mereka dinding dan di belakang mereka dinding (pula), dan Kami tutup (mata) mereka sehingga mereka tidak dapat melihat.",
+              "note": "Ayat 8 dan 9 dibaca 3 kali tanpa nafas."
             },
             {
               "surah": 36,
@@ -489,7 +498,8 @@
               "surah": 36,
               "ayah": 58,
               "arabic": "سَلَٰمٌۭ قَوْلًۭا مِّن رَّبٍّۢ رَّحِيمٍۢ",
-              "translation": "(Kepada mereka dikatakan): \"Salam\", sebagai ucapan selamat dari Tuhan Yang Maha Penyayang."
+              "translation": "(Kepada mereka dikatakan): \"Salam\", sebagai ucapan selamat dari Tuhan Yang Maha Penyayang.",
+              "note": "Dibaca 7 kali."
             },
             {
               "surah": 36,
@@ -865,7 +875,8 @@
               "surah": 55,
               "ayah": 35,
               "arabic": "يُرْسَلُ عَلَيْكُمَا شُوَاظٌۭ مِّن نَّارٍۢ وَنُحَاسٌۭ فَلَا تَنتَصِرَانِ",
-              "translation": "Kepada kamu, (jin dan manusia) dilepaskan nyala api dan cairan tembaga maka kamu tidak dapat menyelamatkan diri (dari padanya)."
+              "translation": "Kepada kamu, (jin dan manusia) dilepaskan nyala api dan cairan tembaga maka kamu tidak dapat menyelamatkan diri (dari padanya).",
+              "note": "Dibaca 3 kali tanpa nafas."
             },
             {
               "surah": 55,
@@ -1926,7 +1937,7 @@
         {
           "id": "shalawat-doa-utama",
           "type": "doa",
-          "title": "Shalawat & Doa Utama Setelah Empat Surat",
+          "title": "Sholawat dan Doa Surat Yâsîn",
           "arabic_title": "الصَّلَاةُ وَالدُّعَاءُ بَعْدَ قِرَاءَةِ السُّوَرِ الْأَرْبَعِ",
           "page_range": "50-57",
           "instruction": {
@@ -1945,7 +1956,7 @@
               "id": "doa-hamdalah-ibrahimiyah",
               "title": "Pembukaan Doa (Hamdalah & Shalawat Ibrahimiyah)",
               "repeat": 1,
-              "arabic": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ . اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ، حَمْدًا يُوَافِي نِعَمَهُ وَيُكَافِئُ مَزِيدَهُ، يَارَبَّنَا لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِكَ وَجْهِكَ الْكَرِيمِ وَعَظِيمِ سُلْطَانِكَ يَاذَا الْجَلَالِ وَالْإِكْرَامِ. اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى أَلِ سَيِّدِنَا مُحَمَّدٍ كَمَا صَلَّيْتَ وَسَلَّمْتَ وَبَارَكْتَ عَلَى سَيِّدِنَا إِبْرَاهِيمَ وَعَلَى أَلِ سَيِّدِنَا إِبْرَاهِيمَ فِي الْعَالَمِينَ إِنَّكَ حَمِيدٌ مَجِيدٌ .",
+              "arabic": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ . اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ، حَمْدًا يُوَافِي نِعَمَهُ وَيُكَافِئُ مَزِيدَهُ، يَارَبَّنَا لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ الْكَرِيمِ وَعَظِيمِ سُلْطَانِكَ يَاذَا الْجَلَالِ وَالْإِكْرَامِ. اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى أَلِ سَيِّدِنَا مُحَمَّدٍ كَمَا صَلَّيْتَ وَسَلَّمْتَ وَبَارَكْتَ عَلَى سَيِّدِنَا إِبْرَاهِيمَ وَعَلَى أَلِ سَيِّدِنَا إِبْرَاهِيمَ فِي الْعَالَمِينَ إِنَّكَ حَمِيدٌ مَجِيدٌ .",
               "translation": "Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang. Segala puji bagi Allah Tuhan semesta alam dengan pujian yang menyamai nikmat-nikmat-Nya dan menandingi tambahan karunia-Nya. Ya Tuhan kami, bagi-Mu segala puji sebagaimana layak bagi keagungan Dzat-Mu yang Mulia dan kebesaran kekuasaan-Mu. Ya Allah, limpahkanlah rahmat, salam, dan berkah kepada junjungan kami Muhammad dan keluarganya sebagaimana Engkau melimpahkan kepada Ibrahim dan keluarganya di semesta alam."
             },
             {
@@ -2012,6 +2023,14 @@
               "title": "Doa Tambahan Agama, Ilmu, Kesehatan, & Husnul Khatimah",
               "arabic": "اللّٰهُمَّ إِنَّا نَسْأَلُكَ زِيَادَةً فِي الدِّينِ وَفَهْمًا فِي الْعِلْمِ وَقُوَّةً فِي الْحِفْظِ وَبَرَكَةً فِي الْعُمْرِ وَصِحَّةً فِي الْجَسَدِ وَعَافِيَةً فِي الْبَدَنِ وَسَعَةً فِي الرِّزْقِ وَتَوْبَةً قَبْلَ الْمَوْتِ وَرَاحَةً عِنْدَ الْمَوْتِ وَشَهَادَةً عِنْدَ الْمَوْتِ وَهَوْنًا عِنْدَ سَكَرَةِ الْمَوْتِ وَمَغْفِرَةً بَعْدَ الْمَوْتِ وَعَفْوًا عِنْدَ الْحِسَابِ وَأَمَانًا مِنَ الْعَذَابِ وَنَصِيبًا مِنَ الْجَنَّةِ وَارْزُقْنَا النَّظَرَ إِلَى وَجْهِكَ الْكَرِيمِ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ.",
               "translation": "Ya Allah, kami memohon kepada-Mu tambahan dalam agama, pemahaman dalam ilmu, kekuatan dalam hafalan, keberkahan dalam umur, kesehatan jasmani, keluasan rezeki, taubat sebelum mati, ketenangan dan syahadat saat wafat, keringanan saat sakaratul maut, ampunan setelah mati, maaf saat hisab, keamanan dari azab, bagian dari surga, serta kenikmatan memandang wajah-Mu Yang Mulia."
+            },
+            {
+              "id": "doa-penutup-3x",
+              "title": "Doa Penutup",
+              "repeat": 3,
+              "arabic": "سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ، وَسَلَامٌ عَلَى الْمُرْسَلِينَ، وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ.",
+              "note": "Dibaca 3 kali.",
+              "translation": "Maha Suci Tuhanmu Yang memiliki keagungan dari apa yang mereka sifatkan. Kesejahteraan atas para rasul, dan segala puji bagi Allah Tuhan semesta alam."
             }
           ]
         },
@@ -2076,19 +2095,19 @@
                   "code": "ز",
                   "title": "Kisah Syaikhona Muhammad Kholil Bangkalan",
                   "arabic_quote": "",
-                  "summary": "Riwayat dari KH. Ahmad Sa'dullah Nawawi Sidogiri tentang Syaikhona Muhammad Kholil Bangkalan yang setiap pulang mengaji berjalan kaki dari Kebon Candi ke Sidogiri (±7 km) selalu bersandar di sebatang pohon dan menyelesaikan 1 bacaan Yasin setiap hari hingga genap 40 kali membekas sandaran beliau pada pohon tersebut."
+                  "summary": "Al-Faqir (RKH. Moh. Muddatstsir Badruddin) penyusun risalah ini sewaktu mondok di Sidogiri, KH. Ahmad Sa'doellah Nawawi pernah berkata: \"Tidak heran kalau Syaikhona Muhammad Kholil Bangkalan menjadi Waliyullah terkemuka. Sebab sewaktu mengaji ke Sidogiri berjalan kaki dari Kebun Candi timurnya Warung Dawu kira-kira 7 km dari Sidogiri. Dan ketika pulangnya beliau duduk menyandar di suatu pohon, menyelesaikan satu Yasin agar mencapai 40 kali. Setiap hari demikian sehingga membekas sandarannya di pohon tersebut.\""
                 },
                 {
                   "code": "ح",
                   "title": "Sanad Ijazah Penulis (Sidogiri, Pasuruan, Sumenep, Madinah)",
                   "arabic_quote": "",
-                  "summary": "Kisah RKH. Moh. Muddatstsir Badruddin saat hendak boyong dari Sidogiri memohon ijazah kepada KH. Muhammad Kholil Nawawi (pengamal Ayat Kursi 11x ba'da Subuh & Maghrib dari ayahandanya KH. Nawawi dari Syaikhona Kholil Bangkalan, serta pengamal Yasin tanpa hitungan). Kemudian diarahkan menghadap KH. Abdul Hamid Kebonsari Pasuruan yang menunjuk amalan Surat Yasin. Juga kisah ziarah penulis menjelang Pemilu tahun 1977 M kepada KH. Asymuni Tarate Sumenep (sahabat ayah & paman penulis di Makkah: KH. M. Badruddin, KH. Sirojuddin, KH. Abdul Majid, dan KH. Baidhawi) bersama H. Jalaluddin Koilih; beliau berpesan agar menjadikan tubuh sendiri azimat melalui Yasin 3x pagi & sore (terbukti dalam maksimal 3 bulan hajat tercapai dan mendapat penjagaan Allah). Ditambah kisah umrah bersama KH. Ahmad Muthomthom Damanhuri Dua Pote Sampang dengan mendapat ijazah Yasin, Ar-Rahman, Al-Waqi'ah, dan Tabarak dari Syaikh Abdul Majid al-Madini di Masjid Nabawi Madinah."
+                  "summary": "Pada saat Al-Faqir (RKH. Moh. Muddatstsir Badruddin) akan boyong dari Sidogiri, mohon ijazah Aurod (wirid) kepada Shohibul Fadhilah KH. Moh. Kholil Nawawi, Sidogiri. Beliau menjawab: \"Saya sendiri senang sekali dengan amalan Ayat Kursi 11 kali setiap Ba'da Subuh dan Maghrib. Saya diberi Aba Saya KH. Nawawi, Sidogiri. Beliau dari Syaikhona Muhammad Kholil Bangkalan, tapi KH. Nawawi sendiri sangat senang mengamalkan Yâsîn tanpa hitungan dan tanpa menentukan waktu tertentu.\"\n\nLalu pada saat saya mendekati pulang, oleh beliau disuruh menghadap KH. Abdul Hamid, Kebun Sari, Pasuruan untuk minta mengaji kitab apa saja yang dikehendaki, demikian juga ijazah Aurod (wirid). Lalu KH. Abdul Hamid menunjukkan pada amalan Surat Yâsîn.\n\nPada saat menjelang pemilu Tahun 1977 M saya berziaroh kepada KH. Usymuni, Tarate Sumenep, mohon untuk membeli 'azimat yang terkenal bisa dicoba dan kebal segala senjata. Ba'da sholat Maghrib saya diterima bersama H. Jalaluddin, Konyeleh dengan sangat luas dan panjang lebar. Beliau menjelaskan bahwa orang tua saya dan paman-paman saya, yaitu KH. Moh. Badruddin bin Moh. Nashruddin, KH. Sirojuddin bin Moh. Nashruddin, KH. Abdul Majid bin Abdul Hamid dan KH. Baidhowi bin Abdul Hamid adalah teman-teman beliau sewaktu belajar di Makkah. Lalu beliau menjelaskan bahwa karena itu tidak akan menjual 'azimat kepada saya dengan nilai uang karena menganggap seperti keluarga, tapi beliau meminta agar tubuh saya dijadikan 'azimat. Kata beliau: \"Kalau hanya 'azimat atau hijab bisa hilang dan kalau tertinggal di satu tempat khasiatnya bisa ikut tertinggal pula.\"\n\nAdapun untuk menjadikan tubuh kita sendiri menjadi 'azimat adalah dengan membaca Yâsîn tiga kali pagi dan sore seperti tersebut di muka (Kaifiyah dan Khasiat Amalan Surat Yâsîn), bahkan kata beliau amalan tersebut akan melebihi 'azimat asalkan memenuhi syarat dan Istiqomah. Beliau berkata: \"Buktikan di dalam waktu paling lama 3 bulan, senjata atau sihir macam apapun tidak akan mempan. Demikian juga segala macam hajat yang diridhoi Alloh pasti berhasil dengan tahapan-tahapan dan sesuai ridho Alloh SWT.\"\n\nPada beberapa tahun berikutnya Al-Faqir ke Makkah untuk melakukan Umroh berkesempatan ziaroh ke Madinah Rosululloh Saw, bersama KH. Ahmad Muthomthom Damanhuri, Duwe' Pote, Sampang. Di Masjid Nabawi Al-Faqir mendapat ijazah Yâsîn, Ar-Rohmân, Al-Wâqi'ah dan Tabârok dari salah satu ulama yang biasa mengajar Al-Qur'an secara rutin di Masjid Nabawi. Kalau tidak salah nama beliau Syeikh Abdul Majid Al Madini. Kata beliau sangat besar manfaatnya untuk semua hajat terutama kecerdasan akal dengan syarat dibaca pagi sore tanpa berbicara dan tanpa dicampur bacaan lain di tengah-tengahnya selain sholawat dan Doa setelahnya."
                 },
                 {
                   "code": "ط",
                   "title": "Khasiat Khusus & Pentingnya Sanad Guru",
                   "arabic_quote": "",
-                  "summary": "Faedah Surat Yasin untuk kelapangan dari tahanan/penjara, menghilangkan rasa takut dan kezaliman, memudahkan pelunasan maupun penagihan hutang, serta penekanan pentingnya izin/ijazah guru agar dalam mengamalkan tidak seperti mengarungi lautan tanpa keahlian dan perahu."
+                  "summary": "Selain itu Yâsîn bisa digunakan secara khusus untuk lepas dari tahanan atau penjara, atau menghilangkan rasa ketakutan atau menghilangkan kedzaliman / munkarot dan untuk bisa membayar hutang atau menagih hutang supaya bisa dibayar dan lain sebagainya."
                 }
               ]
             }
@@ -2109,12 +2128,6 @@
             },
             {
               "number": 2,
-              "title": "Penutup Doa",
-              "arabic": "سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ، وَسَلَامٌ عَلَى الْمُرْسَلِينَ، وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ.",
-              "translation": "Maha Suci Tuhanmu Yang memiliki keagungan dari apa yang mereka sifatkan. Kesejahteraan atas para rasul, dan segala puji bagi Allah Tuhan semesta alam."
-            },
-            {
-              "number": 3,
               "title": "Amalan Safar Ulama Yaman (Menghadapi Begal / Penjahat)",
               "arabic": "فَاضْرِبْ لَهُمْ طَرِيقًا فِي الْبَحْرِ يَبَسًا لَا تَخَافُ دَرَكًا وَلَا تَخْشَى. لَا تَخَافَا إِنَّنِي مَعَكُمَا أَسْمَعُ وَأَرَى. وَجَعَلْنَا مِنْ بَيْنِ أَيْدِيهِمْ سَدًّا وَمِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَهُمْ فَهُمْ لَا يُبْصِرُونَ.",
               "translation": "Amalan ulama Hadramaut/Yaman ketika berhadapan dengan peperangan atau perampok/begal dalam perjalanan: membaca Surat Az-Zalzalah (99), memukulkan tangan ke tanah lalu melempar debu ke arah musuh dan mengusapkan sisa debu ke kepala sambil membaca ayat di atas.",
@@ -2174,7 +2187,7 @@
               }
             },
             {
-              "number": 4,
+              "number": 3,
               "title": "Amalan Hasbunallah 450x Imam Abul Hasan Asy-Syadzili (As-Sirrul Jalil)",
               "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ (٤٥٠×). فَانقَلَبُوا بِنِعْمَةٍ مِنَ اللَّهِ وَفَضْلٍ لَمْ يَمْسَسْهُمْ سُوءٌ (٦×). فَانقَلَبُوا بِنِعْمَةٍ مِنَ اللَّهِ وَفَضْلٍ لَمْ يَمْسَسْهُمْ سُوءٌ وَاتَّبَعُوا رِضْوَانَ اللَّهِ، وَاللَّهُ ذُو فَضْلٍ عَظِيمٍ (١×). عَزِيزٌ كَافٍ قَوِيٌّ لَطِيفٌ (٤٥٠×).",
               "translation": "Nasihat Imam Abul Hasan asy-Syadzili dalam kitab As-Sirrul Jalil fi Tafsir Hasbunallah wa Ni'mal Wakil: membaca 'Hasbunallahu wa ni'mal wakil' 450 kali pagi dan malam, lalu QS Ali Imran: 174 separuh awal 6 kali dan pada bacaan ke-7 dilanjutkan hingga akhir ayat. Untuk menolak kesulitan berat, ditambah wirid 'Azizun Kafin Qawiyyun Lathif' 450 kali."
@@ -2184,7 +2197,7 @@
         {
           "id": "adab-dan-syarat-doa",
           "type": "article",
-          "title": "Adab, Syarat Terkabulnya Doa, Pendukung, dan Penghambatnya",
+          "title": "Adab-adab Berdoa dan Syarat Terkabulnya Doa",
           "arabic_title": "آدَابُ الدُّعَاءِ وَشُرُوطُ الْإِجَابَةِ",
           "page_range": "86-99",
           "subsections": [
@@ -2368,13 +2381,13 @@
           "points": [
             "Penyempurnaan susunan ayat mengikuti urutan mushaf Al-Qur'an serta menyempurnakan penggalan ayat (seperti Surat Al-Lahab lengkap di bagian akhir).",
             "Hadits keutamaan membaca 3 kali 'A'udzu billahis sami'il 'alimi minasy syaithanir rajim' diikuti 3 ayat terakhir Surat Al-Hasyr: didoakan oleh 70.000 malaikat hingga petang/pagi, dan bila wafat pada hari itu dicatat sebagai syahid.",
-            "Kisah Syaikh Muhammad bin Sirin bersama rombongan yang dihadang komplotan perampok di tepi sungai: lebih dari 70 kali perampok gagal mendekat karena melihat pagar besi kokoh yang membentengi rombongan berkat mengamalkan Ayat 30 dari hadits Ibnu Umar RA."
+            "Faidah Ayatul Hirzi wal Hars\nAdalah untuk menghilangkan rasa takut dan kaget dari perampok atau penyamun/begal. Seperti dikatakan Ba'dus Sholihin tentang Asy-Syeikh Muhammad Ibnu Sirin, diceritakan oleh sebagian ulama; bahwa pada suatu ketika ada satu rombongan berhenti istirahat di pinggir sebuah sungai, lalu datanglah segerombolan orang dan berkata: \"Siapa saja yang berhenti di tempat ini pasti dibunuh dan dirampas hartanya.\"\n\nMaka berangkatlah semua rombongan tersebut dengan ketakutan, tapi Muhammad Ibnu Sirin bertahan tidak ikut berangkat karena beliau ingat pada suatu hadits riwayat Ibnu 'Amar dari Nabi Muhammad Saw.; Barangsiapa membaca 30 ayat dari Al-Qur'an (Ayatul Hirzi wal Hars) pasti dia selamat pada malam itu dari hewan buas yang berbahaya dan dari penyamun/perampok dan diselamatkan dirinya, keluarganya dan hartanya sampai waktu pagi. Maka ketika waktu malam tiba, beliau (Muhammad Ibnu Sirin) membaca dan tidak tidur sampai betul-betul datang padanya gerombolan orang dengan membawa pedang, mereka hendak mendekati beliau tapi tidak sampai. Pagi harinya datang kepada beliau orang tua dengan mengendarai kuda dan berkata kepada beliau: \"Adakah engkau manusia atau jin?\" Beliau menjawab: \"Saya adalah manusia biasa keturunan Adam.\" Lalu orang tua itu berkata lagi: \"Apa sebetulnya yang dimiliki kamu, karena gerombolan kami telah mendatangimu semalam lebih dari 70 kali untuk membunuhmu dan merampas hartamu. Tapi kami dihadang oleh pagar besi sehingga kami sangat heran atas kejadian tersebut.\" Beliau menjawab dengan menerangkan hadits Ibnu 'Amar tersebut.\n\nSetelah mendengarkan keterangan itu, lalu orang tua tersebut turun dari kudanya dan menghancurkan panahnya, lalu mencium kepala beliau dan berjanji tidak akan melakukan kejahatan selama-lamanya."
           ]
         },
         {
           "id": "bacaan-ayatul-hirzi",
           "type": "verses",
-          "title": "Bacaan Ayatul Hirzi wal Harsi (18 Rangkaian Ayat)",
+          "title": "Bacaan Ayatul Hirzi wal Harsi",
           "arabic_title": "أَيَاتُ الْحِرْزِ وَالْحَرْسِ",
           "page_range": "110-129",
           "groups": [
@@ -2462,7 +2475,8 @@
                   "arabic": "أُو۟لَٰٓئِكَ عَلَىٰ هُدًۭى مِّن رَّبِّهِمْ ۖ وَأُو۟لَٰٓئِكَ هُمُ ٱلْمُفْلِحُونَ",
                   "translation": "Mereka itulah yang tetap mendapat petunjuk dari Tuhan mereka, dan merekalah orang-orang yang beruntung."
                 }
-              ]
+              ],
+              "bismillah": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ"
             },
             {
               "number": 3,
@@ -2705,7 +2719,8 @@
                   "arabic": "فَٱسْتَفْتِهِمْ أَهُمْ أَشَدُّ خَلْقًا أَم مَّنْ خَلَقْنَآ ۚ إِنَّا خَلَقْنَٰهُم مِّن طِينٍۢ لَّازِبٍۭ",
                   "translation": "Maka tanyakanlah kepada mereka (musyrik Mekah): \"Apakah mereka yang lebih kukuh kejadiannya ataukah apa yang telah Kami ciptakan itu?\" Sesungguhnya Kami telah menciptakan mereka dari tanah liat."
                 }
-              ]
+              ],
+              "bismillah": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ"
             },
             {
               "number": 11,
@@ -2778,7 +2793,8 @@
                   "arabic": "يُولِجُ ٱلَّيْلَ فِى ٱلنَّهَارِ وَيُولِجُ ٱلنَّهَارَ فِى ٱلَّيْلِ ۚ وَهُوَ عَلِيمٌۢ بِذَاتِ ٱلصُّدُورِ",
                   "translation": "Dialah yang memasukkan malam ke dalam siang dan memasukkan siang ke dalam malam. Dan Dia Maha Mengetahui segala isi hati."
                 }
-              ]
+              ],
+              "bismillah": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ"
             },
             {
               "number": 13,
@@ -2862,7 +2878,8 @@
                   "arabic": "وَأَنَّهُمْ ظَنُّوا۟ كَمَا ظَنَنتُمْ أَن لَّن يَبْعَثَ ٱللَّهُ أَحَدًۭا",
                   "translation": "Dan sesungguhnya mereka (jin) menyangka sebagaimana persangkaan kamu (orang-orang kafir Mekah), bahwa Allah sekali-kali tidak akan membangkitkan seorang (rasul)pun,"
                 }
-              ]
+              ],
+              "bismillah": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ"
             },
             {
               "number": 15,
@@ -2899,7 +2916,8 @@
                   "arabic": "فِى جِيدِهَا حَبْلٌۭ مِّن مَّسَدٍۭ",
                   "translation": "Yang di lehernya ada tali dari sabut."
                 }
-              ]
+              ],
+              "bismillah": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ"
             },
             {
               "number": 16,
@@ -2930,7 +2948,8 @@
                   "arabic": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
                   "translation": "dan tidak ada seorangpun yang setara dengan Dia\"."
                 }
-              ]
+              ],
+              "bismillah": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ"
             },
             {
               "number": 17,
@@ -2967,7 +2986,8 @@
                   "arabic": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
                   "translation": "dan dari kejahatan pendengki bila ia dengki\"."
                 }
-              ]
+              ],
+              "bismillah": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ"
             },
             {
               "number": 18,
@@ -3010,7 +3030,8 @@
                   "arabic": "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
                   "translation": "dari (golongan) jin dan manusia."
                 }
-              ]
+              ],
+              "bismillah": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ"
             }
           ]
         },
@@ -3093,14 +3114,14 @@
         {
           "id": "hikmah-santri",
           "type": "article",
-          "title": "Hikmah As-Santri",
+          "title": "Makna Santri",
           "arabic_title": "السَّنْتَرِي",
           "page_range": "136-138",
           "items": [
             {
-              "title": "Makna As-Santri",
-              "arabic": "السَّنْتَرِي: مَنْ يَتَمَسَّكُ بِحَبْلِ اللَّهِ وَسُنَّةِ رَسُولِهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ وَلَا يَمِيلُ يَمِينًا وَلَا شِمَالًا أَبَدًا.",
-              "indonesian": "Santri adalah orang yang berpegang teguh pada tali agama Allah dan sunnah Rasulullah SAW tanpa pernah condong ke kanan maupun ke kiri selamanya."
+              "title": "Makna Santri",
+              "arabic": "السنتري\nبشاهد حاله هو من يعتصم بحبل الله المتين ويتبع سنة الرسول الأمين صلى الله عليه وسلم ولا يميل يمنة ولا يسرة في كل وقت وحين. هذا معناه بالسيرة والحقيقة لا يبدل ولا يغير قديما وحديثا. والله أعلم بنفس الأمر وحقيقة الحال.",
+              "indonesian": "Berdasarkan tinjauan perilakunya adalah orang yang berpegang teguh pada agama Alloh SWT, yang berdasarkan Al-Qur'an dan mengikuti Sunnah Rasululloh Sholallohu Alaihi wa Sallam, teguh pendiriannya tidak memihak (condong) ke kanan maupun ke kiri selama-lamanya. Itulah pandangan berdasarkan sejarah dan kenyataan yang tidak dapat diganti atau dirubah sejak dahulu sampai sekarang. Dan Alloh lah yang Mengetahui atas duduk persoalan dan kenyataannya."
             },
             {
               "title": "Hikmah Syaikh KH. Hasani Nawawi Sidogiri",
@@ -3228,19 +3249,29 @@
               "repeat": 3,
               "arabic": "أَعُوذُ بِوَجْهِ اللَّهِ الْكَرِيمِ الَّذِي لَيْسَ شَيْءٌ أَعْظَمَ مِنْهُ، وَبِكَلِمَاتِ اللَّهِ التَّآمَّاتِ الَّتِي لَا يُجَاوِزُهُنَّ بَرٌّ وَلَا فَاجِرٌ وَبِأَسْمَاءِ اللَّهِ الْحُسْنَى كُلِّهَا مَا عَلِمْتُ مِنْهَا وَمَا لَمْ أَعْلَمْ مِنْ شَرِّ مَا خَلَقَ وَذَرَأَ وَبَرَأَ",
               "translation": "Aku berlindung dengan Dzat Allah Yang Mulia, kalimat-kalimat-Nya yang sempurna, serta seluruh Asmaul Husna dari kejahatan segala yang Dia ciptakan dan tebarkan."
-            },
+            }
+          ]
+        },
+        {
+          "id": "sayyidul-istighfar-dan-istighfar",
+          "type": "wirid",
+          "title": "Sayyidul Istighfar dan Istighfar",
+          "arabic_title": "سَيِّدُ الْإِسْتِغْفَارِ وَالْإِسْتِغْفَارُ",
+          "page_range": "146-147",
+          "items": [
             {
-              "number": 15,
+              "number": 1,
               "repeat": 1,
               "title": "Sayyidul Istighfar",
               "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.",
               "translation": "Ya Allah, Engkau Tuhanku, tiada Tuhan selain Engkau. Engkau menciptakanku dan aku hamba-Mu; aku menetapi janji-Mu semampuku. Aku mengakui nikmat-Mu dan mengakui dosaku, maka ampunilah aku karena tiada pengampun dosa selain Engkau."
             },
             {
-              "number": 16,
+              "number": 2,
               "repeat": 27,
               "arabic": "أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلٰهَ إِلَّا هُوَ الرَّحْمٰنُ الرَّحِيمُ الْحَيُّ الْقَيُّومُ الَّذِي لَا يَمُوتُ وَأَتُوبُ إِلَيْهِ رَبِّ اغْفِرْ لِي",
-              "translation": "Aku memohon ampun kepada Allah yang tiada Tuhan selain Dia, Yang Maha Pengasih lagi Maha Penyayang, Yang Maha Hidup lagi terus-menerus mengurus makhluk-Nya dan tidak pernah mati, dan aku bertaubat kepada-Nya. Ya Tuhanku, ampunilah aku."
+              "translation": "Aku memohon ampun kepada Allah yang tiada Tuhan selain Dia, Yang Maha Pengasih lagi Maha Penyayang, Yang Maha Hidup lagi terus-menerus mengurus makhluk-Nya dan tidak pernah mati, dan aku bertaubat kepada-Nya. Ya Tuhanku, ampunilah aku.",
+              "title": "Istighfar"
             }
           ]
         },
@@ -3260,7 +3291,14 @@
             {
               "number": 2,
               "repeat": 1,
-              "arabic": "اَللّٰهُمَّ بِحَقِّ كَهٰيَعٰصَ إِكْفِنَا هَمَّ الْعِدَا وَلَقِّهِمُ الرَّدَى وَاجْعَلْهُمْ لِكُلِّ حَبِيبٍ فِدَا وَسَلِّطْ عَلَيْهِمْ عَاجِلَ النِّقْمَةِ الْيَوْمَ وَالْغَدَا،"
+              "arabic": "اَللّٰهُمَّ بِحَقِّ كَهٰيَعٰصَ إِكْفِنَا هَمَّ الْعِدَا وَلَقِّهِمُ الرَّدَى وَاجْعَلْهُمْ لِكُلِّ حَبِيبٍ فِدَا وَسَلِّطْ عَلَيْهِمْ عَاجِلَ النِّقْمَةِ الْيَوْمَ وَالْغَدَا،",
+              "highlights": [
+                {
+                  "text": "كَهٰيَعٰصَ",
+                  "color": "amber"
+                }
+              ],
+              "note": "Pada lafadz كَهٰيَعٰصَ: menggenggam tangan kanan dimulai dengan hitungan jari jempol dari huruf kaf sampai shod."
             },
             {
               "number": 3,
@@ -3281,7 +3319,18 @@
               "number": 6,
               "repeat": 1,
               "arabic": "حٰم (٧×) حُمَّ الْأَمْرُ وَجَاءَ النَّصْرُ فَعَلَيْنَا لَا يُنْصَرُونَ، حٰم عٰسٰق حِمَايَتُنَا مِمَّا نَخَافُ.",
-              "note": "Lafaz حٰم dibaca 7 kali."
+              "note": "1. Pada lafadz حٰم (dibaca 7 kali): menunjuk ke depan, kanan, belakang, kiri dan memutarkan jari sampai bacaan ketujuh.\n2. Pada lafadz حٰم عٰسٰق: tangan kiri menggenggam dimulai dengan hitungan dari ibu jari dari huruf ha' sampai qof.",
+              "highlights": [
+                {
+                  "text": "حٰم (٧×)",
+                  "color": "emerald"
+                },
+                {
+                  "text": "حٰم عٰسٰق",
+                  "color": "indigo"
+                }
+              ],
+              "tasbih_target": 7
             },
             {
               "number": 7,
@@ -3661,7 +3710,7 @@
               "title": "Hizbus Sakran (Wird Imam Abu Bakar bin Abdurrahman As-Saqqaf)",
               "sanad": "Imam Abu Bakar bin Abdurrahman As-Saqqaf",
               "page_range": "195-200",
-              "arabic": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ. (صلواة) اَللّٰهُمَّ إِنِّي احْتَطْتُ بِدَرْبِ اللهِ، طُولُهُ مَاشَاءَ اللهُ، قُفْلُهُ لَا إِلَهَ إِلَّا اللهُ، بَابُهُ مُحَمَّدٌ رَسُولُ اللهِ صلى الله عليه وسلم، سَقْفُهُ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، أَحَاطَ بِنَا مِنْ بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ، الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ، الرَّحْمٰنِ الرَّحِيمِ... إلى أخر الفاتحة (سُورٌ ٣× تنفا برنفس، سمبيل مموتر تاغن كانن دغن نية مماكاري أفا يغ فرلو دي فاكاري) ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ بِنَا اسْتَدَارَتْ كَمَا اسْتَدَارَتِ الْمَلَائِكَةُ بِمَدِينَةِ الرَّسُولِ بِلَا خَنْدَقٍ وَلَا سُورٍ مِنْ كُلِّ قَدَرٍ مَقْدُورٍ وَحَذَرٍ مَحْذُورٍ وَمِنْ جَمِيعِ الشُّرُورِ (تَتَرَّسْنَا بِاللهِ ٣× سمبيل مندوروغكن تاغنيا ٣× كدفان دغن نية مناغكيس سموا سراغن) مِنْ عَدُوِّنَا وَعَدُوِّ اللهِ مِنْ سَاقِ عَرْشِ اللهِ إِلَى قَاعِ أَرْضِ اللهِ بِمِائَةِ أَلْفِ أَلْفِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، عَزِيمَتُهُ لَا تَنْشَقُّ بِمِائَةِ أَلْفِ أَلْفِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، صَنْعَتُهُ لَا تَنْقَطِعُ بِمِائَةِ أَلْفِ أَلْفِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، اَللّٰهُمَّ إِنْ أَحَدٌ أَرَادَنَا بِسُوءٍ مِنَ الْجِنِّ وَالْإِنْسِ وَالْوُحُوشِ مِنْ بَشَرٍ أَوْ شَيْطَانٍ أَوْ سُلْطَانٍ أَوْ وَسْوَاسٍ فَارْدُدْ نَظَرَهُمْ فِي انْتِكَاسٍ وَقُلُوبَهُمْ فِي وَسْوَاسٍ وَأَيْدِيَهُمْ فِي إِفْلَاسٍ وَأَوْبِقْهُمْ مِنَ الرِّجْلِ إِلَى الرَّأْسِ لَا فِي سَهْلٍ يَجْدَعُ وَلَا جَبَلٍ يَطْلُعُ بِمِائَةِ أَلْفِ أَلْفِ أَلْفِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ.",
+              "arabic": "بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ. (صلواة) اَللّٰهُمَّ إِنِّي احْتَطْتُ بِدَرْبِ اللهِ، طُولُهُ مَاشَاءَ اللهُ، قُفْلُهُ لَا إِلَهَ إِلَّا اللهُ، بَابُهُ مُحَمَّدٌ رَسُولُ اللهِ صلى الله عليه وسلم، سَقْفُهُ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، أَحَاطَ بِنَا مِنْ بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ، الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ، الرَّحْمٰنِ الرَّحِيمِ... إلى أخر الفاتحة (سُورٌ ٣× تنفا برنفس، سمبيل مموتر تاغن كانن دغن نية مماكاري أفا يغ فرلو دي فاكاري) ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ بِنَا اسْتَدَارَتْ كَمَا اسْتَدَارَتِ الْمَلَائِكَةُ بِمَدِينَةِ الرَّسُولِ بِلَا خَنْدَقٍ وَلَا سُورٍ مِنْ كُلِّ قَدَرٍ مَقْدُورٍ وَحَذَرٍ مَحْذُورٍ وَمِنْ جَمِيعِ الشُّرُورِ (تَتَرَّسْنَا بِاللهِ ٣× سمبيل مندوروغكن تاغنيا ٣× كدفان دغن نية مناغكيس سموا سراغن) مِنْ عَدُوِّنَا وَعَدُوِّ اللهِ مِنْ سَاقِ عَرْشِ اللهِ إِلَى قَاعِ أَرْضِ اللهِ بِمِائَةِ أَلْفِ أَلْفِ أَلْفِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، عَزِيمَتُهُ لَا تَنْشَقُّ بِمِائَةِ أَلْفِ أَلْفِ أَلْفِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، صَنْعَتُهُ لَا تَنْقَطِعُ بِمِائَةِ أَلْفِ أَلْفِ أَلْفِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، اَللّٰهُمَّ إِنْ أَحَدٌ أَرَادَنَا بِسُوءٍ مِنَ الْجِنِّ وَالْإِنْسِ وَالْوُحُوشِ مِنْ بَشَرٍ أَوْ شَيْطَانٍ أَوْ سُلْطَانٍ أَوْ وَسْوَاسٍ فَارْدُدْ نَظَرَهُمْ فِي انْتِكَاسٍ وَقُلُوبَهُمْ فِي وَسْوَاسٍ وَأَيْدِيَهُمْ فِي إِفْلَاسٍ وَأَوْبِقْهُمْ مِنَ الرِّجْلِ إِلَى الرَّأْسِ لَا فِي سَهْلٍ يَجْدَعُ وَلَا جَبَلٍ يَطْلُعُ بِمِائَةِ أَلْفِ أَلْفِ أَلْفِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيمِ، وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ.",
               "fatihah_text": "﻿بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ مَٰلِكِ يَوْمِ ٱلدِّينِ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
               "kaifiyah_indonesian": "Setelah membaca Surat Al-Fatihah, baca 'Surun' 3x tanpa bernapas sambil memutar tangan kanan dengan niat memagari hal-hal yang perlu dipagari; lalu pada kalimat 'Tatarrasna billah' 3x sambil mendorongkan tangan 3x ke depan dengan niat menangkis semua serangan."
             },

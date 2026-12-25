@@ -293,6 +293,44 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  /// Hapus akun wali santri (memerlukan konfirmasi password).
+  /// Mengembalikan `null` jika berhasil, atau pesan error jika gagal.
+  Future<String?> deleteAccount({
+    required String password,
+    String? reason,
+  }) async {
+    try {
+      try {
+        await PushNotificationService().unregisterToken();
+      } catch (_) {}
+
+      final dio = DioClient().dio;
+      final response = await dio.delete(
+        ApiEndpoints.smpDeleteAccount,
+        data: {
+          'password': password,
+          if (reason != null && reason.trim().isNotEmpty)
+            'reason': reason.trim(),
+        },
+      );
+
+      if (response.statusCode == 200) {
+        await SessionStore().clearSession();
+        _currentUser = null;
+        _status = AuthStatus.unauthenticated;
+        _errorMessage = null;
+        notifyListeners();
+        return null;
+      }
+
+      throw Exception(response.data?['message'] ?? 'Gagal menghapus akun.');
+    } on DioException catch (e) {
+      return _parseDioError(e);
+    } catch (e) {
+      return e.toString().replaceAll('Exception: ', '');
+    }
+  }
+
   /// Logout wali santri
   Future<void> logout() async {
     try {

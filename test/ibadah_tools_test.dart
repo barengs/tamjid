@@ -309,4 +309,61 @@ void main() {
     expect(find.text('Jakarta Pusat'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('PrayerTimesScreen renders Audio & Notifikasi Adzan, sticky top bar toggle, and prayer bell toggles', (tester) async {
+    const adzanChannel = MethodChannel('id.or.tamjid.mobile/adzan');
+    final calls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(adzanChannel, (call) async {
+      calls.add(call);
+      if (call.method == 'syncAdzanConfig') return 5;
+      return true;
+    });
+    addTearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(adzanChannel, null);
+    });
+
+    await tester.pumpWidget(const MaterialApp(home: PrayerTimesScreen()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Audio & Notifikasi Adzan'), findsOneWidget);
+    expect(find.text('Tampilkan Jadwal di Top Bar'), findsOneWidget);
+    expect(find.text('Putar Audio Adzan'), findsOneWidget);
+    expect(find.byType(Switch), findsNWidgets(2));
+
+    // Toggle master switch ON -> syncAdzanConfig
+    await tester.tap(find.byType(Switch).first);
+    await tester.pumpAndSettle();
+    expect(calls.any((c) => c.method == 'syncAdzanConfig'), isTrue);
+    expect(find.textContaining('5 pengingat waktu sholat terjadwal'), findsOneWidget);
+
+    // Toggle sticky top bar switch ON -> syncAdzanConfig with stickyBarEnabled: true
+    await tester.tap(find.byType(Switch).at(1));
+    await tester.pumpAndSettle();
+    expect(
+      calls.any(
+        (c) =>
+            c.method == 'syncAdzanConfig' &&
+            (c.arguments as Map)['stickyBarEnabled'] == true,
+      ),
+      isTrue,
+    );
+    expect(
+      find.text('Aktif — tampil permanen dengan hitung mundur di status bar'),
+      findsOneWidget,
+    );
+
+    // Preview play & stop
+    await tester.tap(find.text('Putar Audio Adzan'));
+    await tester.pumpAndSettle();
+    expect(calls.any((c) => c.method == 'playAdzanPreview'), isTrue);
+    expect(find.text('Hentikan Audio Adzan'), findsOneWidget);
+
+    await tester.tap(find.text('Hentikan Audio Adzan'));
+    await tester.pumpAndSettle();
+    expect(calls.any((c) => c.method == 'stopAdzanPreview'), isTrue);
+
+    expect(tester.takeException(), isNull);
+  });
 }
