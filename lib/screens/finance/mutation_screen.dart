@@ -8,11 +8,17 @@ import '../../models/santri.dart';
 import '../../providers/finance_provider.dart';
 import '../../providers/student_provider.dart';
 
-/// Halaman Riwayat Mutasi Rekening Santri (Semua, Masuk / Kredit, Keluar / Debit)
+/// Halaman Riwayat Mutasi Rekening Santri
+/// Menampilkan riwayat maksimal 7 hari terakhir dengan filter rentang tanggal.
 class MutationScreen extends StatefulWidget {
   final Student? student;
+  final DateTime? initialNow;
 
-  const MutationScreen({super.key, this.student});
+  const MutationScreen({
+    super.key,
+    this.student,
+    this.initialNow,
+  });
 
   @override
   State<MutationScreen> createState() => _MutationScreenState();
@@ -25,11 +31,37 @@ class _MutationScreenState extends State<MutationScreen> {
     decimalDigits: 0,
   );
 
+  static const List<String> _fallbackMonths = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'Mei',
+    'Jun',
+    'Jul',
+    'Agu',
+    'Sep',
+    'Okt',
+    'Nov',
+    'Des',
+  ];
+
   String _filter = 'all'; // all | credit | debit
+  late DateTime _today;
+  late DateTime _minAllowedDate;
+  late DateTime _startDate;
+  late DateTime _endDate;
+  String _selectedPreset = '7d'; // 7d | 3d | 1d | custom
 
   @override
   void initState() {
     super.initState();
+    final now = widget.initialNow ?? DateTime.now();
+    _today = DateTime(now.year, now.month, now.day);
+    _minAllowedDate = _today.subtract(const Duration(days: 6));
+    _startDate = _minAllowedDate;
+    _endDate = _today;
+
     WidgetsBinding.instance.addPostFrameCallback((_) => _load());
   }
 
@@ -39,7 +71,114 @@ class _MutationScreenState extends State<MutationScreen> {
   void _load() {
     final student = _targetStudent;
     if (student != null && student.nis.isNotEmpty) {
-      context.read<FinanceProvider>().fetchMovements(student.nis);
+      context.read<FinanceProvider>().fetchMovements(
+            student.nis,
+            startDate: _startDate,
+            endDate: _endDate,
+          );
+    }
+  }
+
+  void _applyPreset(String preset) {
+    setState(() {
+      _selectedPreset = preset;
+      _endDate = _today;
+      switch (preset) {
+        case '1d':
+          _startDate = _today;
+          break;
+        case '3d':
+          _startDate = _today.subtract(const Duration(days: 2));
+          break;
+        default:
+          _startDate = _minAllowedDate;
+      }
+    });
+    _load();
+  }
+
+  Future<void> _pickDateRange() async {
+    final picked = await showDateRangePicker(
+      context: context,
+      firstDate: _minAllowedDate,
+      lastDate: _today,
+      initialDateRange: DateTimeRange(start: _startDate, end: _endDate),
+      helpText: 'Pilih Rentang (Maks. 7 Hari Terakhir)',
+      saveText: 'Terapkan',
+      cancelText: 'Batal',
+      builder: (context, child) => Theme(
+        data: Theme.of(context).copyWith(
+          colorScheme: Theme.of(context).colorScheme.copyWith(
+                primary: AppTheme.emerald600,
+                onPrimary: Colors.white,
+              ),
+        ),
+        child: child!,
+      ),
+    );
+
+    if (picked == null || !mounted) return;
+
+    final start = DateTime(
+      picked.start.year,
+      picked.start.month,
+      picked.start.day,
+    );
+    final end = DateTime(picked.end.year, picked.end.month, picked.end.day);
+
+    setState(() {
+      _startDate = start.isBefore(_minAllowedDate) ? _minAllowedDate : start;
+      _endDate = end.isAfter(_today) ? _today : end;
+      if (_startDate == _today && _endDate == _today) {
+        _selectedPreset = '1d';
+      } else if (_startDate == _today.subtract(const Duration(days: 2)) &&
+          _endDate == _today) {
+        _selectedPreset = '3d';
+      } else if (_startDate == _minAllowedDate && _endDate == _today) {
+        _selectedPreset = '7d';
+      } else {
+        _selectedPreset = 'custom';
+      }
+    });
+    _load();
+  }
+
+  String _formatShortDate(DateTime dt, {bool withYear = false}) {
+    try {
+      return DateFormat(
+        withYear ? 'dd MMM yyyy' : 'dd MMM',
+        'id_ID',
+      ).format(dt);
+    } catch (_) {
+      final d = dt.day.toString().padLeft(2, '0');
+      final m = _fallbackMonths[(dt.month - 1).clamp(0, 11)];
+      return withYear ? '$d $m ${dt.year}' : '$d $m';
+    }
+  }
+
+  String get _rangeLabel {
+    if (_startDate == _endDate) {
+      return _formatShortDate(_startDate, withYear: true);
+    }
+    final sameYear = _startDate.year == _endDate.year;
+    return '${_formatShortDate(_startDate, withYear: !sameYear)} – '
+        '${_formatShortDate(_endDate, withYear: true)}';
+  }
+
+  bool _isWithinRange(AccountMovementItem item) {
+    if (item.createdAt.isEmpty) return false;
+    try {
+      final dt = DateTime.parse(item.createdAt).toLocal();
+      final day = DateTime(dt.year, dt.month, dt.day);
+      if (day.isBefore(_minAllowedDate) || day.isAfter(_today)) {
+        return false;
+      }
+      if (day.isBefore(_startDate) || day.isAfter(_endDate)) {
+        return false;
+      }
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 
@@ -49,6 +188,7 @@ class _MutationScreenState extends State<MutationScreen> {
     final movements = financeProvider.movements;
 
     final filtered = movements.where((m) {
+      if (!_isWithinRange(m)) return false;
       if (_filter == 'credit') return m.isCredit;
       if (_filter == 'debit') return m.isDebit;
       return true;
@@ -74,7 +214,126 @@ class _MutationScreenState extends State<MutationScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Filter Chips (Scrollable horizontal agar tidak overflow di device kecil)
+              // Filter Rentang Tanggal (dibatasi maksimal 7 hari terakhir)
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: AppTheme.slate200),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.date_range_rounded,
+                          size: 18,
+                          color: AppTheme.emerald700,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Rentang Tanggal',
+                                style: TextStyle(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppTheme.slate500,
+                                ),
+                              ),
+                              Text(
+                                _rangeLabel,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppTheme.slate900,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        OutlinedButton(
+                          onPressed: _pickDateRange,
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppTheme.emerald700,
+                            side: const BorderSide(color: AppTheme.emerald400),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 6,
+                            ),
+                            minimumSize: const Size(0, 32),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                          ),
+                          child: const Text(
+                            'Pilih Tanggal',
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          _FilterChip(
+                            label: '7 Hari Terakhir',
+                            selected: _selectedPreset == '7d',
+                            onTap: () => _applyPreset('7d'),
+                          ),
+                          const SizedBox(width: 8),
+                          _FilterChip(
+                            label: '3 Hari Terakhir',
+                            selected: _selectedPreset == '3d',
+                            onTap: () => _applyPreset('3d'),
+                          ),
+                          const SizedBox(width: 8),
+                          _FilterChip(
+                            label: 'Hari Ini',
+                            selected: _selectedPreset == '1d',
+                            onTap: () => _applyPreset('1d'),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    const Row(
+                      children: [
+                        Icon(
+                          Icons.info_outline_rounded,
+                          size: 13,
+                          color: AppTheme.slate400,
+                        ),
+                        SizedBox(width: 5),
+                        Expanded(
+                          child: Text(
+                            'Riwayat mutasi hanya ditampilkan untuk 7 hari terakhir.',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              color: AppTheme.slate500,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+
+              // Filter Chips Jenis Mutasi
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
@@ -173,7 +432,7 @@ class _MutationScreenState extends State<MutationScreen> {
           ),
           const SizedBox(height: 6),
           const Text(
-            'Tidak ada riwayat perbankan yang sesuai dengan filter yang dipilih.',
+            'Tidak ada riwayat mutasi dalam rentang tanggal (maks. 7 hari terakhir) yang dipilih.',
             textAlign: TextAlign.center,
             style: TextStyle(color: AppTheme.slate400, fontSize: 12),
           ),

@@ -222,15 +222,41 @@ class FinanceProvider extends ChangeNotifier {
     return false;
   }
 
-  /// Ambil mutasi transaksi santri berdasarkan NIS
-  Future<bool> fetchMovements(String nis) async {
+  /// Ambil mutasi transaksi santri berdasarkan NIS.
+  /// Secara default dibatasi untuk 7 hari terakhir (inklusif).
+  Future<bool> fetchMovements(
+    String nis, {
+    DateTime? startDate,
+    DateTime? endDate,
+  }) async {
     if (nis.isEmpty) return false;
     _isLoadingMovements = true;
     notifyListeners();
 
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final effectiveEnd = endDate != null
+        ? DateTime(endDate.year, endDate.month, endDate.day)
+        : today;
+    final effectiveStart = startDate != null
+        ? DateTime(startDate.year, startDate.month, startDate.day)
+        : effectiveEnd.subtract(const Duration(days: 6));
+
+    String fmt(DateTime d) =>
+        '${d.year.toString().padLeft(4, '0')}-'
+        '${d.month.toString().padLeft(2, '0')}-'
+        '${d.day.toString().padLeft(2, '0')}';
+
     try {
       final url = ApiEndpoints.bankAccountTransactions.replaceAll('{nis}', nis);
-      final response = await _dio.get(url, queryParameters: {'per_page': 30});
+      final response = await _dio.get(
+        url,
+        queryParameters: {
+          'per_page': 100,
+          'start_date': fmt(effectiveStart),
+          'end_date': fmt(effectiveEnd),
+        },
+      );
 
       if (response.statusCode == 200 && response.data['data'] != null) {
         final data = response.data['data'];

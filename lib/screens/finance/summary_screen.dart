@@ -586,7 +586,22 @@ class _FinanceSummaryScreenState extends State<FinanceSummaryScreen> {
     Student student,
     FinanceProvider fp,
   ) {
-    final movements = fp.movements.take(5).toList();
+    final now = DateTime.now();
+    final minDate = DateTime(now.year, now.month, now.day)
+        .subtract(const Duration(days: 6));
+    final movements = fp.movements
+        .where((m) {
+          if (m.createdAt.isEmpty) return false;
+          try {
+            final dt = DateTime.parse(m.createdAt).toLocal();
+            final day = DateTime(dt.year, dt.month, dt.day);
+            return !day.isBefore(minDate);
+          } catch (_) {
+            return false;
+          }
+        })
+        .take(5)
+        .toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

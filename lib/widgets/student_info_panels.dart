@@ -1196,7 +1196,19 @@ class StudentKeuanganPanel extends StatelessWidget {
         ) ??
         financeProvider.currentAccount;
     final billSummary = financeProvider.billSummary;
-    final movements = financeProvider.movements;
+    final now = DateTime.now();
+    final minDate = DateTime(now.year, now.month, now.day)
+        .subtract(const Duration(days: 6));
+    final movements = financeProvider.movements.where((m) {
+      if (m.createdAt.isEmpty) return false;
+      try {
+        final dt = DateTime.parse(m.createdAt).toLocal();
+        final day = DateTime(dt.year, dt.month, dt.day);
+        return !day.isBefore(minDate);
+      } catch (_) {
+        return false;
+      }
+    }).toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

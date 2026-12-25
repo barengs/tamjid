@@ -71,7 +71,8 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
         _nearbyMosques = results;
         _isLoadingMosques = false;
       });
-    } catch (_) {
+    } catch (e) {
+      debugPrint('NearbyMosqueService error: $e');
       if (!mounted || reqId != _mosqueRequestId) return;
       setState(() {
         _mosqueError =
