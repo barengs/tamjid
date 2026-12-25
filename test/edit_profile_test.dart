@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
+import 'package:tamjid/core/api/api_endpoints.dart';
 import 'package:tamjid/models/wali_user.dart';
 import 'package:tamjid/providers/auth_provider.dart';
+import 'package:tamjid/providers/finance_provider.dart';
+import 'package:tamjid/providers/kesantrian_provider.dart';
+import 'package:tamjid/providers/student_provider.dart';
 import 'package:tamjid/screens/profile/edit_profile_screen.dart';
+import 'package:tamjid/screens/profile/profile_screen.dart';
 
 class MockAuthProvider extends AuthProvider {
   final WaliUser? mockUser;
@@ -120,10 +125,93 @@ void main() {
     await tester.pumpAndSettle();
 
     // Tap Simpan Perubahan
-    await tester.tap(find.text('Simpan Perubahan'));
+    final saveBtn = find.text('Simpan Perubahan');
+    await tester.ensureVisible(saveBtn);
+    await tester.pumpAndSettle();
+    await tester.tap(saveBtn);
     await tester.pumpAndSettle();
 
     // Verify validation error
     expect(find.text('Nama lengkap tidak boleh kosong'), findsOneWidget);
+  });
+
+  test('ParentProfile.photoUrl resolves relative, storage, absolute, and empty values', () {
+    final baseProfile = ParentProfile(
+      id: 1,
+      userId: 10,
+      firstName: 'Ahmad',
+      photo: 'parents/photos/abc.webp',
+    );
+    expect(
+      baseProfile.photoUrl,
+      '${ApiEndpoints.smpBase}/storage/parents/photos/abc.webp',
+    );
+
+    expect(
+      baseProfile.copyWith(photo: '/storage/parents/photos/xyz.jpg').photoUrl,
+      '${ApiEndpoints.smpBase}/storage/parents/photos/xyz.jpg',
+    );
+    expect(
+      baseProfile.copyWith(photo: 'https://cdn.example.com/a.png').photoUrl,
+      'https://cdn.example.com/a.png',
+    );
+    expect(baseProfile.copyWith(photo: '   ').photoUrl, isNull);
+    expect(
+      ParentProfile(id: 2, userId: 10, firstName: 'Budi').photoUrl,
+      isNull,
+    );
+  });
+
+  testWidgets('EditProfileScreen displays Foto Profil Wali and opens picker sheet', (tester) async {
+    final mockAuth = MockAuthProvider(mockUser: testUser);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ChangeNotifierProvider<AuthProvider>.value(
+          value: mockAuth,
+          child: const EditProfileScreen(initialTab: 0),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Foto Profil Wali'), findsOneWidget);
+    expect(find.text('Ubah Foto'), findsOneWidget);
+
+    await tester.tap(find.text('Ubah Foto'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pilih Sumber Foto Wali'), findsOneWidget);
+    expect(find.text('Kamera'), findsOneWidget);
+    expect(find.text('Galeri Foto'), findsOneWidget);
+  });
+
+  testWidgets('ProfileScreen camera badge opens Pilih Sumber Foto Wali sheet', (tester) async {
+    final mockAuth = MockAuthProvider(mockUser: testUser);
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<AuthProvider>.value(value: mockAuth),
+          ChangeNotifierProvider(create: (_) => StudentProvider()),
+          ChangeNotifierProvider(create: (_) => FinanceProvider()),
+          ChangeNotifierProvider(create: (_) => KesantrianProvider()),
+        ],
+        child: MaterialApp(
+          home: ProfileScreen(onLogout: () {}),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final badgeFinder = find.byTooltip('Ubah Foto Wali');
+    expect(badgeFinder, findsOneWidget);
+
+    await tester.tap(badgeFinder);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pilih Sumber Foto Wali'), findsOneWidget);
+    expect(find.text('Kamera'), findsOneWidget);
+    expect(find.text('Galeri Foto'), findsOneWidget);
   });
 }

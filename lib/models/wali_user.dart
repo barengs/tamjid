@@ -1,3 +1,5 @@
+import '../core/api/api_endpoints.dart';
+
 class ParentProfile {
   final int id;
   final int userId;
@@ -34,6 +36,43 @@ class ParentProfile {
   });
 
   String get fullName => '$firstName ${lastName ?? ''}'.trim();
+
+  String? get photoUrl {
+    final raw = photo?.trim();
+    if (raw == null || raw.isEmpty) return null;
+    if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
+    var cleaned = raw.startsWith('/') ? raw.substring(1) : raw;
+    if (cleaned.startsWith('storage/')) {
+      cleaned = cleaned.substring('storage/'.length);
+    }
+    return '${ApiEndpoints.smpBase}/storage/$cleaned';
+  }
+
+  ParentProfile copyWith({
+    String? photo,
+    String? firstName,
+    String? lastName,
+    String? email,
+    String? phone,
+  }) {
+    return ParentProfile(
+      id: id,
+      userId: userId,
+      code: code,
+      firstName: firstName ?? this.firstName,
+      lastName: lastName ?? this.lastName,
+      nik: nik,
+      kk: kk,
+      email: email ?? this.email,
+      phone: phone ?? this.phone,
+      address: address,
+      cardAddress: cardAddress,
+      domicileAddress: domicileAddress,
+      photo: photo ?? this.photo,
+      parentAs: parentAs,
+      gender: gender,
+    );
+  }
 
   factory ParentProfile.fromJson(Map<String, dynamic> json) {
     return ParentProfile(
@@ -88,6 +127,20 @@ class WaliUser {
     required this.username,
     this.profile,
   });
+
+  WaliUser copyWith({
+    String? name,
+    String? email,
+    ParentProfile? profile,
+  }) {
+    return WaliUser(
+      id: id,
+      name: name ?? this.name,
+      email: email ?? this.email,
+      username: username,
+      profile: profile ?? this.profile,
+    );
+  }
 
   factory WaliUser.fromJson(Map<String, dynamic> json) {
     return WaliUser(

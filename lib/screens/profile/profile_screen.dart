@@ -10,8 +10,11 @@ import '../../providers/kesantrian_provider.dart';
 import '../../providers/student_provider.dart';
 import '../../services/nearby_mosque_service.dart';
 import '../../widgets/guardian_card_widget.dart';
+import '../../widgets/parent_photo_picker.dart';
 import '../registration/history_screen.dart';
 import 'edit_profile_screen.dart';
+import 'faq_screen.dart';
+import 'terms_screen.dart';
 
 /// Halaman Profil Wali Santri (Tab ke-4 pada bottom navigation)
 class ProfileScreen extends StatelessWidget {
@@ -59,17 +62,9 @@ class ProfileScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  CircleAvatar(
-                    radius: 38,
-                    backgroundColor: Colors.white.withValues(alpha: 0.16),
-                    child: Text(
-                      initial,
-                      style: const TextStyle(
-                        fontSize: 32,
-                        fontWeight: FontWeight.w900,
-                        color: Colors.white,
-                      ),
-                    ),
+                  _ProfileHeaderAvatar(
+                    photoUrl: profile?.photoUrl,
+                    initial: initial,
                   ),
                   const SizedBox(height: 12),
                   Text(
@@ -243,6 +238,33 @@ class ProfileScreen extends StatelessWidget {
                       },
                     ),
                     _MenuRow(
+                      icon: Icons.help_outline_rounded,
+                      label: 'FAQ (Tanya Jawab)',
+                      subtitle: 'Pertanyaan umum seputar aplikasi E-Panyeppen',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const FaqScreen(),
+                          ),
+                        );
+                      },
+                    ),
+                    _MenuRow(
+                      icon: Icons.description_outlined,
+                      label: 'Syarat & Ketentuan',
+                      subtitle:
+                          'Ketentuan penggunaan layanan & privasi E-Panyeppen',
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const TermsScreen(),
+                          ),
+                        );
+                      },
+                    ),
+                    _MenuRow(
                       icon: Icons.support_agent_rounded,
                       label: 'Hubungi Admin (WhatsApp)',
                       subtitle: '+62 851 1141 0197 • Layanan Bantuan E-Panyeppen',
@@ -381,6 +403,45 @@ class ProfileScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ProfileHeaderAvatar extends StatefulWidget {
+  final String? photoUrl;
+  final String initial;
+
+  const _ProfileHeaderAvatar({
+    required this.photoUrl,
+    required this.initial,
+  });
+
+  @override
+  State<_ProfileHeaderAvatar> createState() => _ProfileHeaderAvatarState();
+}
+
+class _ProfileHeaderAvatarState extends State<_ProfileHeaderAvatar> {
+  bool _isUploading = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return buildParentAvatar(
+      photoUrl: widget.photoUrl,
+      initial: widget.initial,
+      radius: 38,
+      isUploading: _isUploading,
+      onEditTap: () {
+        final auth = context.read<AuthProvider>();
+        pickAndUploadParentPhoto(
+          context: context,
+          onUpload: (path) => auth.updateParentPhoto(filePath: path),
+          onUploadingChanged: (val) {
+            if (mounted) {
+              setState(() => _isUploading = val);
+            }
+          },
+        );
+      },
     );
   }
 }

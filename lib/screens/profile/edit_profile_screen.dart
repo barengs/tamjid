@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../providers/auth_provider.dart';
+import '../../widgets/parent_photo_picker.dart';
 
 /// Screen untuk mengedit data profil wali santri (Nama, Email, No. Telepon)
 /// dan mengubah password akun.
@@ -25,6 +26,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
   late TextEditingController _emailController;
   late TextEditingController _phoneController;
   bool _isSavingProfile = false;
+  bool _isUploadingPhoto = false;
 
   // Controllers Password
   final _passwordFormKey = GlobalKey<FormState>();
@@ -231,6 +233,113 @@ class _EditProfileScreenState extends State<EditProfileScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Kartu Foto Profil Wali
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: AppTheme.slate200),
+              ),
+              child: Row(
+                children: [
+                  buildParentAvatar(
+                    photoUrl: profile?.photoUrl,
+                    initial: (profile != null && profile.fullName.isNotEmpty)
+                        ? profile.fullName[0]
+                        : (user?.name.isNotEmpty == true ? user!.name[0] : 'W'),
+                    radius: 34,
+                    backgroundColor: AppTheme.emerald600,
+                    isUploading: _isUploadingPhoto,
+                    onEditTap: () {
+                      final auth = context.read<AuthProvider>();
+                      pickAndUploadParentPhoto(
+                        context: context,
+                        onUpload: (path) =>
+                            auth.updateParentPhoto(filePath: path),
+                        onUploadingChanged: (val) {
+                          if (mounted) {
+                            setState(() => _isUploadingPhoto = val);
+                          }
+                        },
+                      );
+                    },
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Foto Profil Wali',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.slate900,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        const Text(
+                          'Format JPG/PNG/WebP, maks. 2 MB. Tampil di beranda & Kartu Wali.',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            color: AppTheme.slate500,
+                            height: 1.35,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        SizedBox(
+                          height: 34,
+                          child: OutlinedButton.icon(
+                            onPressed: _isUploadingPhoto
+                                ? null
+                                : () {
+                                    final auth = context.read<AuthProvider>();
+                                    pickAndUploadParentPhoto(
+                                      context: context,
+                                      onUpload: (path) => auth
+                                          .updateParentPhoto(filePath: path),
+                                      onUploadingChanged: (val) {
+                                        if (mounted) {
+                                          setState(
+                                            () => _isUploadingPhoto = val,
+                                          );
+                                        }
+                                      },
+                                    );
+                                  },
+                            icon: const Icon(
+                              Icons.camera_alt_outlined,
+                              size: 16,
+                            ),
+                            label: Text(
+                              _isUploadingPhoto ? 'Mengunggah...' : 'Ubah Foto',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppTheme.emerald700,
+                              side:
+                                  const BorderSide(color: AppTheme.emerald400),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 12),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+
             // Kartu Identitas Non-editable (NIK & Peran)
             Container(
               width: double.infinity,

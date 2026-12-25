@@ -264,6 +264,55 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  /// Unggah / perbarui foto profil wali santri.
+  /// Menggunakan endpoint `POST /api/main/parent/{userId}/update-photo`
+  /// dengan field multipart `photo`.
+  Future<String?> updateParentPhoto({required String filePath}) async {
+    final user = _currentUser;
+    if (user == null) return 'Sesi tidak valid. Silakan login kembali.';
+
+    try {
+      final dio = DioClient().dio;
+      final fileName = filePath.split('/').last;
+      final formData = FormData.fromMap({
+        'photo': await MultipartFile.fromFile(filePath, filename: fileName),
+      });
+
+      final url = ApiEndpoints.smpUpdateParentPhoto.replaceFirst(
+        '{id}',
+        user.id.toString(),
+      );
+      final response = await dio.post(url, data: formData);
+
+      if (response.statusCode == 200) {
+        final newPhoto = response.data?['photo']?.toString();
+        if (newPhoto != null && newPhoto.isNotEmpty && user.profile != null) {
+          _currentUser = user.copyWith(
+            profile: user.profile!.copyWith(photo: newPhoto),
+          );
+          if (SessionStore().token != null) {
+            await SessionStore().saveSession(
+              token: SessionStore().token!,
+              userData: _currentUser!.toJson(),
+            );
+          }
+          notifyListeners();
+        }
+        // Sinkronisasi penuh profil di latar belakang
+        await fetchProfile();
+        return null;
+      }
+
+      throw Exception(
+        response.data?['message'] ?? 'Gagal memperbarui foto wali.',
+      );
+    } on DioException catch (e) {
+      return _parseDioError(e);
+    } catch (e) {
+      return e.toString().replaceAll('Exception: ', '');
+    }
+  }
+
   /// Ganti password wali.
   Future<String?> changePassword({
     required String currentPassword,
